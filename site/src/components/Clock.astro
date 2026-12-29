@@ -1,0 +1,45 @@
+---
+// A live clock for one city. The dial is white by day and black by night in that city.
+// src/scripts/clocks.ts sets the hands and the words; the props are what shows without JavaScript.
+interface Props { city: string; zone: string; hour: number; time: string; night?: boolean; ahead?: boolean }
+const { city, zone, hour, time, night = false, ahead = false } = Astro.props;
+const numerals: [string, number, number][] = [['12', 100, 41], ['3', 161, 101], ['6', 100, 161], ['9', 39, 101]];
+---
+
+<div class:list={['clock', { night }]} data-clock={zone}>
+  <svg viewBox="0 0 200 200" aria-hidden="true">
+    <circle class="rim" cx="100" cy="100" r="99" />
+    <circle class="face" cx="100" cy="100" r="89" />
+    {Array.from({ length: 60 }, (_, i) => (
+      <line class={i % 5 ? 'tick' : 'tick hour'} x1="100" y1="17" x2="100" y2={i % 5 ? 21 : 26} transform={`rotate(${i * 6} 100 100)`} />
+    ))}
+    {numerals.map(([n, x, y]) => <text x={x} y={y} text-anchor="middle" dominant-baseline="central">{n}</text>)}
+    <line class="hand h" data-h x1="100" y1="108" x2="100" y2="58" style={`transform: rotate(${hour * 30}deg)`} />
+    <line class="hand m" data-m x1="100" y1="110" x2="100" y2="32" />
+    <g class="hand s" data-s><line x1="100" y1="120" x2="100" y2="25" /><circle cx="100" cy="100" r="6" /></g>
+    <circle class="pin" cx="100" cy="100" r="2" />
+  </svg>
+  <p class="city">{city}</p>
+  <p class="time"><time data-time>{time}</time></p>
+  <p class="day"><span data-day></span>{ahead && <span data-ahead></span>}</p>
+</div>
+
+<style>
+  .clock { --face: var(--white); --mark: var(--navy); --sec: var(--violet); text-align: center; min-width: 0; }
+  .clock.night { --face: #1a1a1a; --mark: var(--white); --sec: var(--lime); }
+  svg { display: block; width: 100%; height: auto; margin-bottom: 1.25rem; }
+  .rim { fill: var(--navy); }
+  .face { fill: var(--face); transition: fill .6s ease; }
+  .tick { stroke: var(--mark); stroke-width: 1.2; stroke-linecap: round; opacity: .45; }
+  .tick.hour { stroke-width: 3; opacity: 1; }
+  text { fill: var(--mark); font: 800 19px/1 var(--font-body); }
+  .hand { transform-box: view-box; transform-origin: 50% 50%; stroke: var(--mark); stroke-linecap: round; }
+  .h { stroke-width: 7.5; }
+  .m { stroke-width: 4.5; }
+  .s { stroke: var(--sec); stroke-width: 2; fill: var(--sec); transition: transform .18s cubic-bezier(.3, 1.8, .5, 1); }
+  .pin { fill: var(--face); }
+  p { margin: 0; color: var(--navy); }
+  .city { font-weight: 800; font-size: clamp(1rem, .9rem + .5vw, 1.25rem); line-height: 1.2; }
+  .time { font-family: var(--font-shout); font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.15; text-transform: uppercase; white-space: nowrap; }
+  .day { font-weight: 600; font-size: clamp(.85rem, .8rem + .25vw, 1rem); line-height: 1.35; min-height: 1.35em; }
+</style>

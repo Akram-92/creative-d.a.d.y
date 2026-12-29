@@ -1,0 +1,58 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/white-label-ai-automation/crm-integration#webpage",
+      "url": "https://www.thecreativedady.com/white-label-ai-automation/crm-integration",
+      "name": "White Label CRM Integration for Agencies | Creative D.A.D.Y",
+      "description": "White label CRM integration for US agencies. Connect client websites and forms to HubSpot or GoHighLevel, with clean data and lead sources. Tell us the setup.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.thecreativedady.com/white-label-ai-automation/crm-integration#service",
+      "name": "White Label CRM Integration",
+      "serviceType": "White Label CRM Integration",
+      "description": "White label CRM integration for US agencies. Connect client websites and forms to HubSpot or GoHighLevel, with clean data and lead sources. Tell us the setup.",
+      "url": "https://www.thecreativedady.com/white-label-ai-automation/crm-integration",
+      "provider": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Marketing agencies"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "White Label AI Automation",
+          "item": "https://www.thecreativedady.com/white-label-ai-automation/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "White Label CRM Integration",
+          "item": "https://www.thecreativedady.com/white-label-ai-automation/crm-integration"
+        }
+      ]
+    }
+  ]
+}

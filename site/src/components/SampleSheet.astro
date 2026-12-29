@@ -1,0 +1,53 @@
+---
+// The sheet of paper in a green folder: a small drawn sample of one service, 300 x 175.
+// These are illustrations, not client work, so they carry no names and no figures.
+// The web design page's four are drawn here; the rest are in data/samples.ts.
+import { samples, type SampleName } from '../data/samples';
+interface Props { name: 'landing' | 'system' | 'portal' | 'tracking' | SampleName }
+const { name } = Astro.props;
+const N = '#0b0b0b', V = '#4338ca', L = '#cdff1a', S = '#a5b4fc', G = '#e4e4e4';
+---
+<svg viewBox="0 0 300 175" aria-hidden="true">
+  {name === 'landing' && <>
+    <rect x="16" y="16" width="58" height="10" fill={N} /><rect x="226" y="16" width="58" height="10" rx="5" fill={G} />
+    <text class="shout" x="16" y="70" font-size="29" fill={N}>One offer.</text>
+    <text class="shout" x="16" y="102" font-size="29" fill={V}>One next step.</text>
+    <rect x="16" y="115" width="130" height="6" fill={G} /><rect x="16" y="126" width="104" height="6" fill={G} />
+    <rect x="16" y="141" width="92" height="23" rx="11.5" fill={L} /><text x="62" y="156.5" font-size="10.5" text-anchor="middle" fill={N}>Get a quote</text>
+    <rect x="190" y="42" width="94" height="122" fill={V} />
+    <rect x="201" y="55" width="50" height="7" fill="#fff" />
+    {[72, 93, 114].map((y) => <rect x="201" y={y} width="72" height="14" rx="2" fill="#fff" />)}
+    <rect x="201" y="138" width="72" height="16" rx="8" fill={L} />
+  </>}
+  {name === 'system' && <>
+    <text class="shout" x="16" y="78" font-size="62" style="text-transform: none" fill={N}>Aa</text>
+    <rect x="16" y="94" width="70" height="6" fill={G} /><rect x="16" y="105" width="52" height="6" fill={G} />
+    {[N, V, S, L].map((c, i) => <rect x={106 + i * 46} y="18" width="40" height="60" fill={c} />)}
+    <rect x="106" y="92" width="84" height="24" rx="12" fill={N} /><text x="148" y="108" font-size="10.5" text-anchor="middle" fill={L}>Button</text>
+    <rect x="201" y="93" width="82" height="22" rx="11" fill="none" stroke={N} stroke-width="2" /><text x="242" y="108" font-size="10.5" text-anchor="middle" fill={N}>Button</text>
+    <rect x="16" y="133" width="78" height="26" rx="3" fill="none" stroke={N} stroke-width="2" /><path d="M25 141v10" stroke={V} stroke-width="2" />
+    <rect x="106" y="135" width="42" height="22" rx="11" fill={V} /><circle cx="137" cy="146" r="7.5" fill="#fff" />
+    <rect x="162" y="135" width="22" height="22" rx="3" fill={L} /><path d="M167 146l4 4 8-8" fill="none" stroke={N} stroke-width="2.5" />
+    <circle cx="209" cy="146" r="10" fill="none" stroke={N} stroke-width="2" /><circle cx="209" cy="146" r="5" fill={V} />
+    <path d="M234 146h50" stroke={G} stroke-width="5" /><path d="M234 146h28" stroke={V} stroke-width="5" /><circle cx="262" cy="146" r="7" fill={N} />
+  </>}
+  {name === 'portal' && <>
+    <rect width="62" height="175" fill={N} />
+    <rect x="14" y="16" width="34" height="9" fill={L} />
+    {[46, 64, 82, 100].map((y, i) => <rect x="14" y={y} width={[34, 26, 30, 22][i]} height="6" fill={i ? '#5c5c5c' : '#fff'} />)}
+    <text x="78" y="32" font-size="15" fill={N}>Welcome back</text><circle cx="272" cy="26" r="11" fill={S} />
+    {['Quotes', 'Orders', 'Files'].map((t, i) => <g transform={`translate(${78 + i * 70} 48)`}><rect width="64" height="42" fill={i ? '#f0f0f0' : V} /><text x="9" y="17" font-size="10" fill={i ? N : '#fff'}>{t}</text><rect x="9" y="25" width="28" height="7" fill={i ? N : L} /></g>)}
+    {[104, 128, 152].map((y, i) => <g><rect x="78" y={y} width={[84, 66, 76][i]} height="7" fill={N} /><rect x="186" y={y} width="34" height="7" fill={G} /><rect x="244" y={y - 4} width="38" height="15" rx="7.5" fill={[L, S, L][i]} /><path d={`M78 ${y + 15.5}h204`} stroke={G} /></g>)}
+  </>}
+  {name === 'tracking' && <>
+    <text x="16" y="32" font-size="15" fill={N}>Leads by source</text><rect x="226" y="19" width="58" height="16" rx="8" fill={G} />
+    {([['Search ad', 178, V], ['Landing page', 138, L], ['Email', 92, S], ['Social ad', 58, N]] as const).map(([t, w, c], i) => <g><text x="16" y={64 + i * 29} font-size="10.5" fill={N}>{t}</text><rect x="100" y={52 + i * 29} width="184" height="17" fill="#f0f0f0" /><rect x="100" y={52 + i * 29} width={w} height="17" fill={c} /></g>)}
+  </>}
+  {name in samples && <Fragment set:html={samples[name as SampleName]} />}
+</svg>
+
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  svg :global(text) { font-family: var(--font-body); font-weight: 800; }
+  svg :global(.shout) { font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; }
+</style>

@@ -1,0 +1,52 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/white-label-web-design/#webpage",
+      "url": "https://www.thecreativedady.com/white-label-web-design/",
+      "name": "White Label Web Design for US Agencies | Creative D.A.D.Y",
+      "description": "White label web design for US agencies. Custom websites, landing pages and web apps built from scratch under your brand, never from templates. Get a quote.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.thecreativedady.com/white-label-web-design/#service",
+      "name": "White Label Web Design and Development",
+      "serviceType": "White Label Web Design and Development",
+      "description": "White label web design for US agencies. Custom websites, landing pages and web apps built from scratch under your brand, never from templates. Get a quote.",
+      "url": "https://www.thecreativedady.com/white-label-web-design/",
+      "provider": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Marketing agencies"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "White Label Web Design and Development",
+          "item": "https://www.thecreativedady.com/white-label-web-design/"
+        }
+      ]
+    }
+  ]
+}

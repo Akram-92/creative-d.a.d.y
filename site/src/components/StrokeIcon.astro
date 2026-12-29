@@ -1,0 +1,12 @@
+---
+// One icon from data/icons.ts. The detail takes the text colour around it; --icon sets the main lines (white if unset).
+import { icons, type IconName } from '../data/icons';
+interface Props { name: IconName }
+const [lines, detail] = icons[Astro.props.name];
+---
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d={lines} /><path class="detail" d={detail} /></svg>
+
+<style>
+  svg { width: 100%; fill: none; stroke: var(--icon, var(--white)); stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
+  .detail { stroke: currentColor; }
+</style>

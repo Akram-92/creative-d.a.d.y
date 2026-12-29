@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://www.thecreativedady.com/contact-us#webpage",
+      "url": "https://www.thecreativedady.com/contact-us",
+      "name": "Book a White Label Partner Call | Creative D.A.D.Y",
+      "description": "Talk to Creative D.A.D.Y about white label web design, AI automation or AI-search SEO for your agency's clients. Send a brief or book a free partner call.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Book a White Label Partner Call",
+          "item": "https://www.thecreativedady.com/contact-us"
+        }
+      ]
+    }
+  ]
+}

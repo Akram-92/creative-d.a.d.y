@@ -1,0 +1,58 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/white-label-web-design/ui-ux-design-systems#webpage",
+      "url": "https://www.thecreativedady.com/white-label-web-design/ui-ux-design-systems",
+      "name": "White Label UI/UX Design & Figma Systems | Creative D.A.D.Y",
+      "description": "White label UI/UX design for US agencies. Custom Figma design systems, user flows and developer-ready screens in your client's brand. Start a design project.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.thecreativedady.com/white-label-web-design/ui-ux-design-systems#service",
+      "name": "White Label UI/UX Design",
+      "serviceType": "White Label UI/UX Design",
+      "description": "White label UI/UX design for US agencies. Custom Figma design systems, user flows and developer-ready screens in your client's brand. Start a design project.",
+      "url": "https://www.thecreativedady.com/white-label-web-design/ui-ux-design-systems",
+      "provider": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Marketing agencies"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "White Label Web Design and Development",
+          "item": "https://www.thecreativedady.com/white-label-web-design/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "White Label UI/UX Design",
+          "item": "https://www.thecreativedady.com/white-label-web-design/ui-ux-design-systems"
+        }
+      ]
+    }
+  ]
+}

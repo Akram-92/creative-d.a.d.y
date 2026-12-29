@@ -1,0 +1,801 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const SITE = 'https://www.thecreativedady.com';
+const CONTACT = `${SITE}/contact-us`;
+
+const services = [
+  {
+    n: '01', title: 'Conversion-Engineered Landing Pages', tone: 'lime', art: 'landing',
+    text: 'Fast landing pages matched to the ad that sent the click, with conversion tracking and CRM wiring built in.',
+    href: `${SITE}/white-label-landing-pages/`, link: 'white label landing pages for agencies',
+  },
+  {
+    n: '02', title: 'AI Workflow and Site Integration', tone: 'violet', art: 'ai',
+    text: 'Your AI ideas turned into working features on live client sites: chatbots, lead routing, CRM syncs and reports.',
+    href: `${SITE}/white-label-ai-integration/`, link: 'white label AI integration',
+  },
+  {
+    n: '03', title: 'AI-Search (GEO) Ready Websites', tone: 'white', art: 'geo',
+    text: 'Sites built so ChatGPT, Perplexity and Google AI Overviews can read, trust and cite your clients.',
+    href: `${SITE}/geo-ready-web-development/`, link: 'GEO-ready web development',
+  },
+  {
+    n: '04', title: 'Interactive Lead-Gen Tools', tone: 'lime', art: 'calc',
+    text: 'ROI calculators, cost estimators, quizzes and instant audits that visitors actually want to use.',
+    href: `${SITE}/interactive-lead-generation-tools/`, link: 'interactive lead generation tools',
+  },
+];
+
+const promises = [
+  ['Your brand only.', 'No Creative D.A.D.Y logo, footer credit, code comment or link on anything we deliver.'],
+  ['No client contact.', 'We never email, call or pitch your clients. If they reach us, we send them back to you.'],
+  ['NDA before details.', 'We sign your non-disclosure agreement before you share client names or files.'],
+  ['Your accounts, your files.', 'We work inside your hosting, CRM, Figma and project tools, and hand over every file.'],
+  ['A fixed quote before work starts.', 'You know the cost and the date before you price it for your client.'],
+  ['Calls in your morning.', 'Live calls are booked at the start of the US working day.'],
+];
+
+const projects = [
+  { client: 'CoBuild Technologies', what: 'WordPress development', where: 'Apple Valley, Minnesota, USA', shape: 'circle' },
+  { client: 'Tsquared Training', what: 'Webflow design and build', where: 'Vancouver, Canada', shape: 'half' },
+  { client: 'Kleo', what: 'Webflow development', where: 'Winchester, UK', shape: 'diamond' },
+  { client: "The Hedge Man", what: 'Customer portal back-office screens', where: 'Adelaide, Australia', shape: 'ring' },
+];
+
+const ways = [
+  {
+    title: 'Partner Program', shape: 'circle',
+    text: 'Send us builds as they come. One fixed quote per project, your brand on everything.',
+    pre: 'See our', href: `${SITE}/white-label-partner-program`, link: 'white label partner program', post: '.',
+  },
+  {
+    title: 'Outsource Development to Pakistan', shape: 'half',
+    text: 'Why agencies move production to Pakistan, and what to check before you choose a team.',
+    pre: 'Read about', href: `${SITE}/outsource-web-development-pakistan`, link: 'outsourcing web development to Pakistan', post: '.',
+  },
+  {
+    title: 'Dedicated Developer', shape: 'diamond',
+    text: "A developer who works only on your agency's projects, every month.",
+    pre: 'See how a', href: `${SITE}/dedicated-developer-for-marketing-agencies`, link: 'dedicated developer for marketing agencies', post: ' works.',
+  },
+];
+
+const steps = [
+  ['Partner call.', '20 minutes to learn your agency, your clients and where leads are being lost.'],
+  ['Brief.', 'You send the ad, the offer, the CRM and the goal. We ask the missing questions in one message.'],
+  ['Fixed quote and dates.', 'You get a price and a delivery date before anything starts.'],
+  ['Build on a staging link.', 'A private test version you can show your client as your own work.'],
+  ['Test every lead path.', 'We submit real test leads and check they land in the CRM and in your tracking.'],
+  ['Launch and hand over.', 'Files, logins and a short guide, ready for you to present as your own.'],
+];
+
+const faqs = [
+  ['What does white label development mean?', 'It means a partner builds for your clients while you sell and manage the work under your own brand. The client pays you and talks to you. The partner stays invisible.'],
+  ['Why outsource to Pakistan instead of hiring in the US?', 'You get a trained design and development team without US salaries, benefits or hiring time. Pakistan has a large English-speaking tech workforce, and the time difference lets work move overnight. You keep control of the client and the price.'],
+  ['Will my clients find out I outsource?', 'Not from us. We put no credit or link on your work, we never contact your clients, and we sign your NDA before you share details.'],
+  ['How do you charge?', 'A fixed price per project, agreed before work starts, or a monthly fee for a dedicated developer. You invoice your client whatever you choose.'],
+  ['Which platforms do you work in?', 'Figma for design. WordPress, Webflow and Shopify for websites, plus React and Next.js for custom builds. n8n, Make, Zapier, GoHighLevel and HubSpot for integrations.'],
+  ['Can we start with one small project?', 'Yes. Most agencies start with one landing page or one calculator to test our quality and speed before sending more.'],
+];
+
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE}/#business`,
+  name: 'Creative D.A.D.Y',
+  url: `${SITE}/`,
+  description: 'White label landing pages, AI integration, AI-search ready websites and interactive lead generation tools for marketing agencies in the United States.',
+  telephone: '+923061109291',
+  email: 'info@thecreativedady.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Park Avenue, Suite # 714, Shahrah-e-Faisal, Block 6 P.E.C.H.S.',
+    addressLocality: 'Karachi',
+    postalCode: '75400',
+    addressCountry: 'PK',
+  },
+  areaServed: { '@type': 'Country', name: 'United States' },
+  audience: { '@type': 'BusinessAudience', audienceType: 'Marketing agencies' },
+  knowsLanguage: 'en',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'White label services for agencies',
+    itemListElement: [
+      'Conversion-Engineered Landing Pages',
+      'AI Workflow and Site Integration',
+      'AI-Search (GEO) Ready Web Architecture',
+      'Interactive Lead-Gen Tools and Calculators',
+    ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+
+const marquee = ['landing pages', 'ai integration', 'geo-ready sites', 'lead-gen tools', 'your brand only', 'built overnight'];
+---
+
+<Layout
+  title="White Label Builds for Marketing Agencies | Creative D.A.D.Y"
+  description="White label landing pages, AI integration, GEO-ready sites and lead-gen tools for US marketing agencies. Built under your brand. Book a partner call."
+  canonical={`${SITE}/`}
+  schema={[businessSchema, faqSchema]}
+>
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero on-navy">
+    <div class="container hero-copy">
+      <h1>White Label Landing Pages, AI Integration and Lead-Gen Tools <span class="hl">for US Marketing Agencies</span></h1>
+      <p class="lead">We design and build <strong>landing pages, AI integrations, GEO-ready sites and lead-gen tools</strong>. Then we peel our name off, so your clients only ever see yours.</p>
+      <div class="btn-row">
+        <a class="btn btn--lime" href={CONTACT}>
+          Book a 20-minute partner call
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#services">See what we build</a>
+      </div>
+    </div>
+
+    <svg class="word" viewBox="0 10 1000 185" aria-hidden="true">
+      <defs>
+        <text id="word-creative" x="10" y="172" textLength="960" lengthAdjust="spacingAndGlyphs" font-family="Figtree, 'Figtree Fallback', Arial, sans-serif" font-size="222" font-weight="900" letter-spacing="-6">creative</text>
+        <!-- sunset gradient for the outline on hover: coral, hot pink, magenta, violet, teal -->
+        <linearGradient id="word-sunset" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="200" spreadMethod="reflect">
+          <stop offset="0" stop-color="#ff5a5f" />
+          <stop offset=".22" stop-color="#ff3d9a" />
+          <stop offset=".45" stop-color="#c03cff" />
+          <stop offset=".68" stop-color="#7b3cff" />
+          <stop offset=".86" stop-color="#3fd0d4" />
+          <stop offset="1" stop-color="#ffb36b" />
+          <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1000 200" dur="7s" repeatCount="indefinite" />
+        </linearGradient>
+      </defs>
+      <g class="word-depth">
+        {Array.from({ length: 14 }, (_, i) => <use href="#word-creative" x={i + 1} y={(i + 1) * 1.1} />)}
+      </g>
+      <use class="word-face" href="#word-creative" />
+      <use class="word-edge" href="#word-creative" />
+    </svg>
+  </section>
+
+  <script>
+    // Size the word so exactly 70% of it shows on the first screen at any window size:
+    // as wide as the page allows, but no taller than the space left under the buttons.
+    const hero = document.querySelector<HTMLElement>('.hero');
+    const copy = hero?.querySelector<HTMLElement>('.hero-copy');
+    const word = hero?.querySelector<SVGSVGElement>('.word');
+    const RATIO = 0.185;   // word height / width, from its viewBox
+    const SHOWN = 0.7;     // share of the word visible on the first screen
+    const fit = () => {
+      if (!hero || !copy || !word) return;
+      const cs = getComputedStyle(hero);
+      const padB = parseFloat(cs.paddingBottom) || 0;
+      const gap = parseFloat(cs.rowGap) || 40;
+      const heroTop = hero.getBoundingClientRect().top + window.scrollY;
+      const screen = window.innerHeight - heroTop;               // first view, under the header
+      const copyBottom = copy.offsetTop + copy.offsetHeight;      // inside the hero
+      word.style.width = '';                                      // back to the CSS width: full page width
+      const maxByWidth = word.getBoundingClientRect().width * RATIO;
+      const maxByHeight = (screen - copyBottom - gap) / SHOWN;
+      const h = Math.max(80, Math.min(maxByWidth, maxByHeight));
+      word.style.width = `${h / RATIO}px`;
+      hero.style.minHeight = `${screen + (1 - SHOWN) * h + padB}px`;
+    };
+    // Respect reduced motion: hold the gradient still.
+    if (word && matchMedia('(prefers-reduced-motion: reduce)').matches) word.pauseAnimations();
+
+    fit();
+    document.fonts?.ready.then(fit);
+    window.addEventListener('resize', fit);
+    window.visualViewport?.addEventListener('resize', fit);
+  </script>
+
+  <!-- marquee band -->
+  <div class="marquee on-violet" aria-hidden="true">
+    <div class="track">
+      {[0, 1].map(() => (
+        <div class="run">
+          {marquee.map((m) => (
+            <span>{m}<svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#cdff1a"/></svg></span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- ============ 2. DIRECT ANSWER ============ -->
+  <section class="section on-white answer">
+    <div class="container answer-grid">
+      <div class="reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          the short answer
+        </p>
+        <h2>What Does a White Label Build Partner Do for an Agency?</h2>
+      </div>
+      <div class="answer-copy reveal">
+        <p class="big"><strong>A white label build partner is a technical team that builds for your agency's clients while your agency keeps its own name on the work.</strong> You own the client, the relationship and the price. We build the landing pages, AI features, websites and lead tools behind the scenes. Your client sees your logo, your email and your invoice. They never see ours.</p>
+        <p>Most US agencies hit the same wall. The ads are good and the traffic is real, but the client's site does not convert it. The landing page is slow, the form goes nowhere, nobody knows which ad produced which lead, and the client blames the agency. Fixing that needs developers, and hiring them full time is slow and expensive.</p>
+        <p>Creative D.A.D.Y is a design and development studio in Karachi, Pakistan. Our name stands for <strong>Design, Art, Development, Yield</strong>. Yield is the point of everything we build: more of your clients' clicks turned into qualified leads, so your client renews and your margin holds.</p>
+      </div>
+    </div>
+
+    <ul class="container dady reveal" aria-label="What D.A.D.Y stands for">
+      <li class="t-navy"><span class="letter">D</span><span class="word">Design</span></li>
+      <li class="t-violet"><span class="letter">A</span><span class="word">Art</span></li>
+      <li class="t-navy"><span class="letter">D</span><span class="word">Development</span></li>
+      <li class="t-lime"><span class="letter">Y</span><span class="word">Yield <em>the point of it all</em></span></li>
+    </ul>
+  </section>
+
+  <!-- ============ 3. SERVICES ============ -->
+  <section id="services" class="section on-navy services">
+    <svg class="deco deco-dots" viewBox="0 0 200 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#0d0f2b" stroke="#2c3170" stroke-width="2"/>
+      <path d="M150 2a48 48 0 0 1 0 96z" fill="#4f2bff"/>
+      <path d="M150 2a48 48 0 0 0 0 96" fill="none" stroke="#cdff1a" stroke-width="4"/>
+    </svg>
+    <div class="container">
+      <div class="head reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          four things to resell
+        </p>
+        <h2>What Can Your Agency <span class="hl-lime">Resell</span> With Us?</h2>
+      </div>
+
+      <ul class="svc-grid">
+        {services.map((s) => (
+          <li class={`svc reveal tone-${s.tone}`}>
+            <div class="svc-art" aria-hidden="true">
+              {s.art === 'landing' && (
+                <svg viewBox="0 0 240 150">
+                  <rect x="30" y="18" width="180" height="120" rx="14" fill="#fff" stroke="#0d0f2b" stroke-width="3"/>
+                  <circle cx="46" cy="32" r="4" fill="#0d0f2b"/><circle cx="58" cy="32" r="4" fill="#0d0f2b"/>
+                  <rect x="46" y="50" width="90" height="10" rx="5" fill="#0d0f2b"/>
+                  <rect x="46" y="66" width="64" height="10" rx="5" fill="#0d0f2b"/>
+                  <rect x="46" y="94" width="70" height="24" rx="12" fill="#4f2bff"/>
+                  <circle cx="170" cy="86" r="26" fill="#4f2bff"/>
+                  <path d="M160 86l7 7 13-15" fill="none" stroke="#cdff1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="4" y="6" width="56" height="22" rx="11" fill="#0d0f2b"/>
+                  <text x="32" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="#cdff1a">AD</text>
+                </svg>
+              )}
+              {s.art === 'ai' && (
+                <svg viewBox="0 0 240 150">
+                  <rect x="20" y="20" width="120" height="44" rx="18" fill="#fff"/>
+                  <rect x="34" y="34" width="80" height="8" rx="4" fill="#0d0f2b"/><rect x="34" y="46" width="52" height="8" rx="4" fill="#0d0f2b"/>
+                  <rect x="90" y="78" width="130" height="44" rx="18" fill="#cdff1a"/>
+                  <rect x="104" y="92" width="90" height="8" rx="4" fill="#0d0f2b"/><rect x="104" y="104" width="60" height="8" rx="4" fill="#0d0f2b"/>
+                  <g fill="#0d0f2b" stroke="#fff" stroke-width="3"><circle cx="190" cy="36" r="12"/><circle cx="214" cy="56" r="8"/><circle cx="44" cy="112" r="10"/></g>
+                  <path d="M190 48l20 6M54 112h30" stroke="#fff" stroke-width="3"/>
+                </svg>
+              )}
+              {s.art === 'geo' && (
+                <svg viewBox="0 0 240 150">
+                  <rect x="24" y="16" width="192" height="118" rx="16" fill="#0d0f2b"/>
+                  <path d="M44 40l6-12 6 12 12 6-12 6-6 12-6-12-12-6z" fill="#cdff1a"/>
+                  <rect x="76" y="34" width="120" height="8" rx="4" fill="#fff"/><rect x="76" y="48" width="96" height="8" rx="4" fill="#fff"/>
+                  <rect x="44" y="72" width="152" height="8" rx="4" fill="#8f7bff"/><rect x="44" y="86" width="120" height="8" rx="4" fill="#8f7bff"/>
+                  <rect x="44" y="106" width="104" height="18" rx="9" fill="#cdff1a"/>
+                  <text x="96" y="119" text-anchor="middle" font-size="10" font-weight="900" fill="#0d0f2b">cited: yourclient.com</text>
+                </svg>
+              )}
+              {s.art === 'calc' && (
+                <svg viewBox="0 0 240 150">
+                  <rect x="30" y="14" width="180" height="124" rx="16" fill="#fff" stroke="#0d0f2b" stroke-width="3"/>
+                  <text x="48" y="40" font-size="12" font-weight="900" fill="#0d0f2b">ROI calculator</text>
+                  <rect x="48" y="52" width="144" height="6" rx="3" fill="#e4e1ff"/><rect x="48" y="52" width="92" height="6" rx="3" fill="#4f2bff"/>
+                  <circle cx="140" cy="55" r="9" fill="#cdff1a" stroke="#0d0f2b" stroke-width="3"/>
+                  <rect x="56" y="100" width="22" height="24" rx="4" fill="#8f7bff"/>
+                  <rect x="88" y="86" width="22" height="38" rx="4" fill="#4f2bff"/>
+                  <rect x="120" y="72" width="22" height="52" rx="4" fill="#0d0f2b"/>
+                  <rect x="152" y="66" width="30" height="20" rx="10" fill="#cdff1a" stroke="#0d0f2b" stroke-width="2"/>
+                  <text x="167" y="80" text-anchor="middle" font-size="10" font-weight="900" fill="#0d0f2b">+3x</text>
+                </svg>
+              )}
+            </div>
+            <div class="svc-body">
+              <span class="num" aria-hidden="true">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <p class="svc-link">See <a href={s.href}>{s.link}</a>.</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="shout" aria-hidden="true">yield</p>
+  </section>
+
+  <!-- ============ 4. PROMISES ============ -->
+  <section id="promises" class="section on-violet promises">
+    <div class="container promise-grid">
+      <div class="promise-head reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          the white label promise
+        </p>
+        <h2>How Do We Protect Your Agency and <span class="hl-lime">Your Clients?</span></h2>
+        <svg class="folder" viewBox="0 0 260 200" role="img" aria-label="Unbranded white label delivery for marketing agencies">
+          <path d="M20 40a14 14 0 0 1 14-14h62l18 20h112a14 14 0 0 1 14 14v116a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14z" fill="#cdff1a" stroke="#0d0f2b" stroke-width="4"/>
+          <path d="M20 74h220" stroke="#0d0f2b" stroke-width="4"/>
+          <rect x="70" y="100" width="120" height="50" rx="10" fill="none" stroke="#0d0f2b" stroke-width="3" stroke-dasharray="8 6"/>
+          <text x="130" y="131" text-anchor="middle" font-size="15" font-weight="900" fill="#0d0f2b">your logo here</text>
+          <circle cx="226" cy="36" r="22" fill="#0d0f2b"/>
+          <path d="M216 36l7 7 13-14" fill="none" stroke="#cdff1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <ul class="promise-list">
+        {promises.map(([t, d], i) => (
+          <li class="reveal" style={`--d:${i * 60}ms`}>
+            <span class="tick" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <p><strong>{t}</strong> {d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 5. TIME ZONE ============ -->
+  <section class="section on-lime tz">
+    <div class="container tz-grid">
+      <div class="reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          we work while you sleep
+        </p>
+        <h2>How Does the Time Difference Work for US Agencies?</h2>
+        <p class="big"><strong>Karachi is 10 hours ahead of New York in winter and 9 hours ahead in summer.</strong> Pakistan does not change its clocks. Our studio day runs from 10 AM to 7 PM Karachi time, which is midnight to 9 AM Eastern in winter.</p>
+        <p>That gap works in your favor. Send a brief or a list of fixes at the end of your day. We work on it while your team sleeps, and small changes are usually done when you start the next morning. Live calls are booked at the start of your working day.</p>
+      </div>
+      <div class="clocks reveal">
+        <svg viewBox="0 0 460 360" role="img" aria-label="White label development team in Pakistan working overnight for US agencies">
+          <!-- New York 6 PM -->
+          <g>
+            <circle cx="120" cy="140" r="100" fill="#0d0f2b"/>
+            <circle cx="120" cy="140" r="84" fill="none" stroke="#2c3170" stroke-width="2"/>
+            {Array.from({ length: 12 }).map((_, i) => (
+              <rect x="117" y="54" width="6" height={i % 3 === 0 ? 16 : 9} rx="3" fill="#cdff1a" transform={`rotate(${i * 30} 120 140)`} />
+            ))}
+            <line x1="120" y1="140" x2="120" y2="78" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+            <line x1="120" y1="140" x2="120" y2="190" stroke="#cdff1a" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="120" cy="140" r="9" fill="#cdff1a"/>
+            <text x="120" y="272" text-anchor="middle" font-size="22" font-weight="900" fill="#0d0f2b">New York</text>
+            <text x="120" y="298" text-anchor="middle" font-size="16" font-weight="700" fill="#0d0f2b">6:00 PM, you send the brief</text>
+          </g>
+          <!-- Karachi 4 AM -->
+          <g>
+            <circle cx="350" cy="120" r="88" fill="#4f2bff"/>
+            <circle cx="350" cy="120" r="72" fill="none" stroke="#8f7bff" stroke-width="2"/>
+            {Array.from({ length: 12 }).map((_, i) => (
+              <rect x="347" y="46" width="6" height={i % 3 === 0 ? 14 : 8} rx="3" fill="#fff" transform={`rotate(${i * 30} 350 120)`} />
+            ))}
+            <line x1="350" y1="120" x2="350" y2="66" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+            <line x1="350" y1="120" x2="379" y2="137" stroke="#cdff1a" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="350" cy="120" r="8" fill="#cdff1a"/>
+            <text x="350" y="240" text-anchor="middle" font-size="22" font-weight="900" fill="#0d0f2b">Karachi</text>
+            <text x="350" y="266" text-anchor="middle" font-size="16" font-weight="700" fill="#0d0f2b">4:00 AM, we start building</text>
+          </g>
+          <path d="M210 70c30-50 70-50 80-30" fill="none" stroke="#0d0f2b" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+          <path d="M282 30l10 12-15 4" fill="none" stroke="#0d0f2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="rotate(-4 230 330)">
+            <rect x="110" y="312" width="240" height="40" rx="20" fill="#0d0f2b"/>
+            <text x="230" y="338" text-anchor="middle" font-size="16" font-weight="900" fill="#cdff1a">ready by your morning</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. WORK ============ -->
+  <section id="work" class="section on-navy work">
+    <div class="container">
+      <div class="work-head reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          proof, not promises
+        </p>
+        <h2>What Has Creative D.A.D.Y Built for <span class="hl-lime">Clients Overseas?</span></h2>
+        <p>Our team has delivered for businesses in the United States, Canada, the United Kingdom, Australia, the UAE and India. Recent work includes WordPress development for CoBuild Technologies in Apple Valley, Minnesota, a Webflow design and build for Tsquared Training in Vancouver, Webflow development for Kleo in Winchester, UK, and the back-office screens for The Hedge Man's customer portal in Adelaide, Australia. See the details on our <a class="inline-link" href={`${SITE}/work`}>work page</a>.</p>
+        <ul class="pills" aria-label="Countries we have delivered for">
+          {['United States', 'Canada', 'United Kingdom', 'Australia', 'UAE', 'India'].map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+
+      <ul class="projects">
+        {projects.map((p, i) => (
+          <li class={`project reveal p${i}`}>
+            <div class="thumb" aria-hidden="true">
+              <span class={`shape ${p.shape}`}></span>
+              <span class="bars"><i></i><i></i><i></i></span>
+            </div>
+            <p class="p-what">{p.what}</p>
+            <p class="p-client">{p.client}</p>
+            <p class="p-where">{p.where}</p>
+          </li>
+        ))}
+      </ul>
+
+      <figure class="quote reveal">
+        <svg class="qmark" viewBox="0 0 80 60" aria-hidden="true"><path d="M0 60V34C0 14 10 3 30 0v12c-9 2-14 8-14 18h14v30zm44 0V34C44 14 54 3 74 0v12c-9 2-14 8-14 18h14v30z" fill="#cdff1a"/></svg>
+        <blockquote><p>The team were very punctual, worked well with our busy schedule and were always on top.</p></blockquote>
+        <figcaption><strong>Ather Baig</strong>, Director, Matts Technologies</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 7. THREE WAYS ============ -->
+  <section class="section on-white ways">
+    <div class="container">
+      <div class="head reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          pick your fit
+        </p>
+        <h2>Three Ways to <span class="hl-mark">Work With Us</span></h2>
+      </div>
+      <ul class="ways-grid">
+        {ways.map((w, i) => (
+          <li class="way reveal">
+            <div class="way-top" aria-hidden="true">
+              <span class={`shape ${w.shape}`}></span>
+              <span class="way-n">0{i + 1}</span>
+            </div>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+            <p class="way-link">{w.pre} <a href={w.href}>{w.link}</a>{w.post}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 8. PROCESS ============ -->
+  <section id="process" class="section on-navy process">
+    <div class="container">
+      <div class="head reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          six steps, no surprises
+        </p>
+        <h2>How Does a White Label <span class="hl-lime">Project Work?</span></h2>
+      </div>
+      <div class="path-wrap">
+        <svg class="path" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M60 70 C 250 -20, 330 170, 500 70 S 820 -10, 930 90 C 1020 180, 900 260, 700 260 S 120 250, 70 360 C 30 450, 300 500, 500 450 S 850 380, 950 470" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <ol class="steps">
+          {steps.map(([t, d], i) => (
+            <li class="step reveal">
+              <span class="step-n" aria-hidden="true">{i + 1}</span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. FAQ ============ -->
+  <section id="faq" class="section on-white faq">
+    <div class="container faq-grid">
+      <div class="faq-head reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          frequently asked
+        </p>
+        <h2>Questions US Agencies Ask Before Outsourcing</h2>
+        <div class="qblob" aria-hidden="true"><span>?</span></div>
+      </div>
+      <div class="faq-list">
+        {faqs.map(([q, a], i) => (
+          <details class="reveal" open={i === 0}>
+            <summary><h3>{q}</h3><span class="plus" aria-hidden="true"></span></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. CTA ============ -->
+  <section class="section on-lime cta">
+    <svg class="cta-rings" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke="#4f2bff" stroke-width="8"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="34"/></g>
+    </svg>
+    <svg class="cta-half" viewBox="0 0 200 100" aria-hidden="true"><path d="M0 100a100 100 0 0 1 200 0z" fill="#0d0f2b"/></svg>
+    <div class="container cta-inner reveal">
+      <p class="eyebrow">
+        <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+        start small
+      </p>
+      <h2>Ready to Turn More of Your Clients' Clicks <span class="cta-pop">Into Leads?</span></h2>
+      <p class="big">Send us one landing page or one lead tool. Judge the build, the speed and the communication before you commit to anything more.</p>
+      <div class="btn-row">
+        <a class="btn btn--navy" href={CONTACT}>
+          Book a partner call
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--violet" href="mailto:info@thecreativedady.com">Email info@thecreativedady.com</a>
+        <a class="btn btn--ghost" href="https://wa.me/923061109291">WhatsApp +92 306 1109291</a>
+      </div>
+      <p class="addr"><strong>Creative D.A.D.Y</strong>, Park Avenue, Suite # 714, Shahrah-e-Faisal, Block 6 P.E.C.H.S., Karachi 75400, Pakistan. Phone <a href="tel:+923061109291">+92 306 1109291</a>.</p>
+      <p class="addr">Every page we deliver is built with the <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">W3C Web Content Accessibility Guidelines</a> in mind, which matters to US clients.</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .big { font-size: var(--text-lead); line-height: 1.55; }
+  .head { max-width: 46rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: clip;
+    /* One screen, plus the bottom 30% of the word and the padding under it: so the word is never cut,
+       but only its top 70% shows on the first screen. Word height = its width x 0.185, so 30% = width x 0.0555. */
+    --hero-pad-b: 1.5rem;
+    min-height: calc(100svh - var(--header-h) + (100vw - 2 * var(--pad)) * 0.0555 + var(--hero-pad-b));
+    display: flex; flex-direction: column; justify-content: space-between; gap: clamp(2.5rem, 4vw, 3rem);
+    padding-top: min(clamp(2.5rem, 1.5rem + 4vw, 5.5rem), 7svh); padding-bottom: var(--hero-pad-b);
+  }
+  /* Mosaic background: the glowing triangle band sits behind the "creative" word
+     and fades out toward the top so the headline stays on clean navy.
+     Image is 2807 x 1604 (height = width x 0.5714); its band is centred ~31% of the width from its top. */
+  .hero::before {
+    content: ""; position: absolute; z-index: 0; pointer-events: none;
+    left: 0; right: 0; bottom: -15vw; height: 57.14vw;
+    background: url("/images/bg/hero-texture.svg") center / 100% 100% no-repeat;
+    opacity: .7;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero h1 {
+    color: var(--white); font-weight: 800; margin: 0 0 1.5rem; max-width: 22ch;
+    font-size: min(clamp(2.2rem, 1.2rem + 3vw, 4.25rem), 7svh); letter-spacing: -.045em; line-height: 1;
+  }
+  .hl { color: var(--lime); }
+  .hero .lead { font-size: var(--text-lead); line-height: 1.6; color: var(--muted-dark); max-width: 36rem; margin: 0 0 2.25rem; }
+  .hero .lead strong { color: var(--white); font-weight: 700; }
+
+  /* Giant chunky word: a navy face with a lime outline, sitting on a solid lime extrusion. The viewBox hugs the letters. */
+  .word {
+    display: block; flex: none; width: calc(100% - 2 * var(--pad));
+    height: auto; margin: 0 auto; overflow: visible;
+  }
+  /* Font settings live on the <text> as attributes: <use> copies don't pick up page CSS. */
+  .word-depth use { fill: var(--lime); stroke: var(--lime); stroke-width: 9; stroke-linejoin: round; }
+  .word-face { fill: var(--navy); stroke: var(--lime); stroke-width: 9; stroke-linejoin: round; paint-order: stroke; }
+  /* Hover: only the outline changes, fading from lime to a drifting sunset gradient. */
+  .word-edge {
+    fill: none; stroke: url(#word-sunset); stroke-width: 9; stroke-linejoin: round;
+    opacity: 0; transition: opacity .6s var(--ease);
+  }
+  .word:hover .word-edge { opacity: 1; }
+
+  /* ---------- Marquee ---------- */
+  .marquee { overflow: hidden; padding-block: 1.1rem; border-block: 3px solid var(--navy); }
+  .track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+  .run { display: flex; }
+  .run span {
+    display: inline-flex; align-items: center; gap: 1.5rem; padding-right: 1.5rem;
+    font-family: var(--font-shout); text-transform: uppercase; font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.5rem);
+    color: var(--white); letter-spacing: .01em; line-height: 1;
+  }
+  .run svg { width: 1.6rem; height: 1.6rem; }
+
+  /* ---------- Direct answer ---------- */
+  .answer-grid { display: grid; gap: 2rem; }
+  @media (min-width: 1024px) { .answer-grid { grid-template-columns: 1fr 1.2fr; gap: 4rem; } }
+  .answer-copy strong { color: var(--navy); }
+  .dady {
+    list-style: none; padding: 0; margin-top: clamp(3rem, 6vw, 5rem);
+    display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  .dady li {
+    border-radius: var(--radius); padding: 1.5rem; min-height: 13rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform .3s var(--ease);
+  }
+  .dady li:hover { transform: translateY(-6px) rotate(-1.5deg); }
+  .letter { font-family: var(--font-shout); font-size: 6.5rem; line-height: .85; }
+  .word { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.02em; }
+  .word em { display: block; font-style: normal; font-weight: 700; font-size: .95rem; opacity: .85; }
+  .t-navy { background: var(--navy); color: var(--white); }
+  .t-navy .letter { color: var(--lime); }
+  .t-violet { background: var(--violet); color: var(--white); }
+  .t-violet .letter { color: var(--lime); }
+  .t-lime { background: var(--lime); color: var(--navy); box-shadow: inset 0 0 0 3px var(--navy); }
+  .t-lime .letter { color: var(--violet); }
+
+  /* ---------- Services ---------- */
+  .services { overflow: hidden; }
+  .deco-dots { position: absolute; top: 3rem; right: -2rem; width: clamp(9rem, 18vw, 16rem); z-index: -1; }
+  .svc-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 768px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+  .svc {
+    display: grid; border-radius: var(--radius); overflow: hidden;
+    background: var(--navy-2); border: 2px solid var(--navy-line);
+    transition: transform .3s var(--ease), border-color .2s ease;
+  }
+  .svc:hover { transform: translateY(-6px); border-color: var(--lime); }
+  @media (min-width: 1100px) { .svc { grid-template-columns: 0.9fr 1.1fr; } }
+  .svc-art { display: grid; place-items: center; padding: 1.5rem; min-height: 12rem; }
+  .svc-art svg { width: 100%; max-width: 15rem; transition: transform .4s var(--ease); }
+  .svc:hover .svc-art svg { transform: scale(1.05) rotate(-2deg); }
+  .tone-lime .svc-art { background: var(--lime); }
+  .tone-violet .svc-art { background: var(--violet); }
+  .tone-white .svc-art { background: var(--mist); }
+  .svc-body { padding: 1.75rem; display: flex; flex-direction: column; }
+  .num { font-family: var(--font-shout); font-size: 1.1rem; color: var(--lime); margin-bottom: .5rem; }
+  .svc-body h3 { color: var(--white); }
+  .svc-link { margin-top: auto; margin-bottom: 0; }
+  .svc-link a, .inline-link, .way-link a, .addr a {
+    font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: .2em;
+  }
+  .svc-link a, .inline-link { color: var(--lime); }
+  .svc-link a:hover, .inline-link:hover { color: var(--white); }
+  .shout {
+    position: absolute; left: 50%; bottom: -0.32em; z-index: -1; margin: 0;
+    transform: translateX(-50%) rotate(-4deg);
+    font-family: var(--font-shout); text-transform: uppercase; line-height: 1;
+    font-size: clamp(8rem, 28vw, 24rem); color: var(--lime); opacity: .14;
+    text-shadow: .04em .04em 0 var(--violet);
+    pointer-events: none; user-select: none;
+  }
+
+  /* ---------- Promises ---------- */
+  .promises { overflow: hidden; }
+  .promise-grid { display: grid; gap: 3rem; }
+  @media (min-width: 1024px) { .promise-grid { grid-template-columns: 1fr 1.25fr; align-items: center; } }
+  .folder { width: min(100%, 18rem); margin-top: 2rem; transform: rotate(-5deg); }
+  .promise-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .promise-list { grid-template-columns: 1fr 1fr; } }
+  .promise-list li {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: var(--violet-dark); border-radius: 20px; padding: 1.4rem;
+    transition-delay: var(--d);
+  }
+  .promise-list p { margin: 0; color: #e9e5ff; }
+  .promise-list strong { color: var(--white); display: block; font-size: 1.1rem; margin-bottom: .2rem; }
+  .tick { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--lime); color: var(--navy); display: grid; place-items: center; }
+  .tick svg { width: 1.4rem; }
+
+  /* ---------- Time zone ---------- */
+  .tz-grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 1024px) { .tz-grid { grid-template-columns: 1.1fr 1fr; } }
+  .tz p { color: var(--navy); }
+  .clocks svg { width: 100%; max-width: 32rem; margin-inline: auto; }
+
+  /* ---------- Work ---------- */
+  .work-head { max-width: 52rem; margin-bottom: 3rem; }
+  .pills { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pills li { border: 2px solid var(--lime); color: var(--lime); padding: .35rem 1rem; border-radius: 999px; font-weight: 800; font-size: .9rem; }
+  .projects { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .project { margin: 0; }
+  .project p { margin: 0; }
+  .thumb {
+    position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; margin-bottom: 1rem;
+    transition: transform .3s var(--ease);
+  }
+  .project:hover .thumb { transform: rotate(-2deg) scale(1.02); }
+  .p0 .thumb { background: var(--lime); }
+  .p1 .thumb { background: var(--violet); }
+  .p2 .thumb { background: var(--white); }
+  .p3 .thumb { background: var(--navy-2); border: 2px solid var(--navy-line); }
+  .thumb .shape { position: absolute; right: 12%; top: 14%; width: 44%; aspect-ratio: 1; }
+  .thumb .bars { position: absolute; left: 10%; bottom: 14%; display: grid; gap: .45rem; width: 45%; }
+  .thumb .bars i { display: block; height: .65rem; border-radius: 99px; background: var(--navy); }
+  .thumb .bars i:nth-child(2) { width: 75%; } .thumb .bars i:nth-child(3) { width: 50%; }
+  .p1 .bars i, .p3 .bars i { background: var(--white); }
+  .p-what { color: var(--lime); font-weight: 800; font-size: .9rem; }
+  .p-client { color: var(--white); font-weight: 900; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .p-where { font-size: .95rem; }
+
+  .shape.circle { border-radius: 50%; background: var(--violet); }
+  .shape.half { border-radius: 999px 999px 0 0; aspect-ratio: 2 / 1 !important; background: var(--lime); }
+  .shape.diamond { background: var(--lime); transform: rotate(45deg) scale(.8); border-radius: 12px; }
+  .shape.ring { border-radius: 50%; border: 14px solid var(--lime); }
+  .p0 .shape.circle { background: var(--violet); }
+  .p2 .shape.diamond { background: var(--violet); }
+
+  .quote {
+    position: relative; margin: clamp(3rem, 6vw, 5rem) 0 0; padding: clamp(2rem, 5vw, 3.5rem);
+    background: var(--violet); border-radius: 999px 999px 999px 40px;
+    max-width: 52rem; margin-inline: auto; text-align: center;
+  }
+  .qmark { width: 3.5rem; margin: 0 auto 1rem; }
+  .quote blockquote { margin: 0; }
+  .quote blockquote p { font-weight: 800; color: var(--white); font-size: clamp(1.3rem, 1rem + 1.4vw, 2rem); line-height: 1.3; letter-spacing: -0.02em; margin-inline: auto; }
+  .quote figcaption { color: #e9e5ff; }
+  .quote figcaption strong { color: var(--lime); }
+
+  /* ---------- Three ways ---------- */
+  .ways-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .way {
+    border: 3px solid var(--navy); border-radius: var(--radius); padding: 1.75rem; background: var(--white);
+    box-shadow: 8px 8px 0 var(--navy); transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .way:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--violet); }
+  .way-top { position: relative; height: 7rem; margin-bottom: 1.25rem; }
+  .way-top .shape { position: absolute; left: 0; top: .5rem; width: 6rem; aspect-ratio: 1; }
+  .way-top .shape.circle { background: var(--lime); box-shadow: inset 0 0 0 3px var(--navy); }
+  .way-top .shape.half { width: 7rem; background: var(--violet); }
+  .way-top .shape.diamond { width: 5rem; left: .5rem; top: 1rem; background: var(--lime); box-shadow: inset 0 0 0 3px var(--navy); }
+  .way-n { position: absolute; right: 0; top: 0; font-family: var(--font-shout); font-size: 3.5rem; line-height: 1; color: var(--navy); }
+  .way-link { margin-bottom: 0; }
+  .way-link a { color: var(--violet); }
+  .way-link a:hover { color: var(--navy); }
+
+  /* ---------- Process ---------- */
+  .path-wrap { position: relative; }
+  .path { display: none; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; position: relative; }
+  .step { position: relative; padding-left: 4.5rem; }
+  .step h3 { color: var(--white); margin-bottom: .4rem; }
+  .step p { margin: 0; }
+  .step-n {
+    position: absolute; left: 0; top: -.4rem;
+    width: 3.25rem; height: 3.25rem; border-radius: 50%; display: grid; place-items: center;
+    background: var(--lime); color: var(--navy); font-weight: 900; font-size: 1.35rem;
+    box-shadow: 0 0 0 6px var(--navy), 0 0 0 8px var(--lime);
+  }
+  @media (max-width: 899px) {
+    .steps::before { content: ""; position: absolute; left: 1.6rem; top: 1rem; bottom: 1rem; border-left: 3px dotted rgba(255,255,255,.5); }
+  }
+  @media (min-width: 900px) {
+    .path { display: block; position: absolute; inset: -1rem 0 0; width: 100%; height: 100%; }
+    .steps { grid-template-columns: repeat(3, 1fr); column-gap: 3rem; row-gap: 6rem; padding-block: 1rem; }
+    .step { padding: 4.5rem 1.5rem 1.5rem; background: var(--navy); border-radius: 20px; }
+    .step-n { left: 1.5rem; top: 0; width: 3.5rem; height: 3.5rem; }
+    .step:nth-child(2) { transform: translateY(2rem); }
+    .step:nth-child(5) { transform: translateY(2rem); }
+    .step.reveal:not(.is-in) { transform: translateY(24px); }
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-grid { display: grid; gap: 3rem; }
+  @media (min-width: 1024px) { .faq-grid { grid-template-columns: .85fr 1.15fr; align-items: start; } .faq-head { position: sticky; top: calc(var(--header-h) + 2rem); } }
+  .qblob {
+    width: clamp(8rem, 18vw, 13rem); aspect-ratio: 1; border-radius: 50% 50% 50% 12%;
+    background: var(--navy); display: grid; place-items: center; margin-top: 2rem;
+    box-shadow: 10px 10px 0 var(--lime);
+  }
+  .qblob span { font-family: var(--font-shout); color: var(--lime); font-size: clamp(5rem, 12vw, 9rem); line-height: 1; }
+  .faq-list { display: grid; gap: .9rem; }
+  details { border: 3px solid var(--navy); border-radius: 22px; background: var(--white); transition: background-color .2s ease; }
+  details[open] { background: var(--mist); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.15rem 1.4rem; min-height: 3rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; line-height: 1.3; color: var(--navy); }
+  .plus { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--lime); position: relative; transition: transform .3s var(--ease), background-color .2s; }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 3px; background: var(--navy); border-radius: 2px; transform: translate(-50%, -50%); }
+  .plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+  details[open] .plus { transform: rotate(45deg); background: var(--violet); }
+  details[open] .plus::before, details[open] .plus::after { background: var(--white); }
+  details p { padding: 0 1.4rem 1.3rem; margin: 0; }
+
+  /* ---------- CTA ---------- */
+  .cta { overflow: hidden; }
+  .cta-rings { position: absolute; right: -4rem; top: -4rem; width: clamp(12rem, 26vw, 22rem); z-index: -1; animation: spin 40s linear infinite; }
+  .cta-half { position: absolute; right: 8%; bottom: 0; width: clamp(8rem, 16vw, 14rem); z-index: -1; }
+  .cta-inner { max-width: 62rem; }
+  .cta h2 { font-size: clamp(2.4rem, 1.4rem + 4.4vw, 5.5rem); }
+  .cta-pop { display: inline-block; background: var(--navy); color: var(--lime); padding: 0 .25em .08em; border-radius: .25em; transform: rotate(-2deg); }
+  .cta .big { color: var(--navy); max-width: 44rem; margin-bottom: 2rem; }
+  .addr { margin-top: 2rem; margin-bottom: 0; color: var(--navy); font-size: .95rem; max-width: 46rem; }
+  .addr + .addr { margin-top: .5rem; }
+  .addr a { color: var(--navy); }
+  .addr a:hover { color: var(--violet); }
+</style>

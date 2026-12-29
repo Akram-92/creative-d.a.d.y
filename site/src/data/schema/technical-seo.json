@@ -1,0 +1,58 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/white-label-ai-search-optimization/technical-seo#webpage",
+      "url": "https://www.thecreativedady.com/white-label-ai-search-optimization/technical-seo",
+      "name": "White Label Technical SEO Services | Creative D.A.D.Y",
+      "description": "White label technical SEO for US agencies. We audit and fix crawling, indexing, speed and redirects, then give you proof for your report. Send us a site.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.thecreativedady.com/white-label-ai-search-optimization/technical-seo#service",
+      "name": "White Label Technical SEO",
+      "serviceType": "White Label Technical SEO",
+      "description": "White label technical SEO for US agencies. We audit and fix crawling, indexing, speed and redirects, then give you proof for your report. Send us a site.",
+      "url": "https://www.thecreativedady.com/white-label-ai-search-optimization/technical-seo",
+      "provider": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Marketing agencies"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "White Label AI Search Optimization",
+          "item": "https://www.thecreativedady.com/white-label-ai-search-optimization/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "White Label Technical SEO",
+          "item": "https://www.thecreativedady.com/white-label-ai-search-optimization/technical-seo"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/client-industries#webpage",
+      "url": "https://www.thecreativedady.com/client-industries",
+      "name": "White Label Sites by Client Industry | Creative D.A.D.Y",
+      "description": "White label websites, automation and AI-search SEO for agencies with healthcare, real estate, home service and B2B SaaS clients. Tell us about your client.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.thecreativedady.com/client-industries#service",
+      "name": "White Label Websites by Client Industry",
+      "serviceType": "White Label Websites by Client Industry",
+      "description": "White label websites, automation and AI-search SEO for agencies with healthcare, real estate, home service and B2B SaaS clients. Tell us about your client.",
+      "url": "https://www.thecreativedady.com/client-industries",
+      "provider": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Marketing agencies"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "White Label Websites by Client Industry",
+          "item": "https://www.thecreativedady.com/client-industries"
+        }
+      ]
+    }
+  ]
+}

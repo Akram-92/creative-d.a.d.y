@@ -1,0 +1,52 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/agencies/seo-agencies#webpage",
+      "url": "https://www.thecreativedady.com/agencies/seo-agencies",
+      "name": "White Label Services for SEO Agencies | Creative D.A.D.Y",
+      "description": "White label technical SEO, schema, GEO-ready pages and web development for US SEO agencies. We put your recommendations live. Send us a client site today.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.thecreativedady.com/agencies/seo-agencies#service",
+      "name": "White Label Services for SEO Agencies",
+      "serviceType": "White Label Services for SEO Agencies",
+      "description": "White label technical SEO, schema, GEO-ready pages and web development for US SEO agencies. We put your recommendations live. Send us a client site today.",
+      "url": "https://www.thecreativedady.com/agencies/seo-agencies",
+      "provider": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Marketing agencies"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "White Label Services for SEO Agencies",
+          "item": "https://www.thecreativedady.com/agencies/seo-agencies"
+        }
+      ]
+    }
+  ]
+}

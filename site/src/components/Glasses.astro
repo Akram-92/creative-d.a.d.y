@@ -1,0 +1,30 @@
+---
+// The CD glasses from the logo as an inline SVG. The glint sits in .glint (inside .gaze), so a page
+// can make it follow the pointer or flicker like a blink without touching the frame.
+import { glasses } from '../data/shapes';
+interface Props { id: string; class?: string; [attr: string]: unknown }
+const { id, class: cls, ...rest } = Astro.props;
+const [w, h] = glasses.size;
+---
+
+<svg class:list={['glasses', cls]} viewBox={`-2 -4 ${w + 14} ${h + 18}`} aria-hidden="true" {...rest}>
+  <defs>
+    <linearGradient id={id} x1="20" y1="0" x2={glasses.fadeTo} y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset=".35" stop-color="#3216c4" /><stop offset="1" stop-color="#3216c4" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d={glasses.lenses[0]} fill={`url(#${id})`} />
+  <path d={glasses.lenses[1]} fill="#3216c4" />
+  <g class="gaze"><g class="glint">
+    {glasses.shine.map(([x, y, a]) => <rect x={x} y={y} width="10" height="10" fill="#fff" fill-opacity={a} />)}
+  </g></g>
+  <path d={glasses.bridge[0]} fill="#a5b4fc" />
+  <path d={glasses.bridge[1]} fill="#4338ca" />
+  <path d={glasses.rims} transform="translate(8 8)" fill="#4338ca" fill-rule="evenodd" />
+  <path d={glasses.rims} fill="#cdff1a" fill-rule="evenodd" />
+</svg>
+
+<style>
+  .glasses { display: block; overflow: visible; }
+  .glint { transform-box: fill-box; transform-origin: center; }
+</style>

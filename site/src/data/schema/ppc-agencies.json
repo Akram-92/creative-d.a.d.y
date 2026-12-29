@@ -1,0 +1,52 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/agencies/ppc-agencies#webpage",
+      "url": "https://www.thecreativedady.com/agencies/ppc-agencies",
+      "name": "White Label Services for PPC Agencies | Creative D.A.D.Y",
+      "description": "White label landing pages, conversion tracking and lead automation for US PPC agencies. We fix what happens after the click, under your brand. Let's talk.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.thecreativedady.com/agencies/ppc-agencies#service",
+      "name": "White Label Services for PPC Agencies",
+      "serviceType": "White Label Services for PPC Agencies",
+      "description": "White label landing pages, conversion tracking and lead automation for US PPC agencies. We fix what happens after the click, under your brand. Let's talk.",
+      "url": "https://www.thecreativedady.com/agencies/ppc-agencies",
+      "provider": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Marketing agencies"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "White Label Services for PPC Agencies",
+          "item": "https://www.thecreativedady.com/agencies/ppc-agencies"
+        }
+      ]
+    }
+  ]
+}

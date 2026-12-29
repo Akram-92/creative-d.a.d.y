@@ -1,0 +1,20 @@
+---
+// The geometric tiles from the opening, as decoration. Each row is a list of two-letter tiles: a shape, then a colour.
+// Shapes: 1-4 quarter circle (turned), o disc, r ring, h half disc, d diamond, . empty. Colours: t tone, n black, v violet.
+interface Props { rows: string[]; class?: string }
+const { rows, class: cls } = Astro.props;
+const grid = rows.map((r) => r.split(' '));
+const paint: Record<string, string> = { t: 'var(--tone, var(--lime-dark))', n: 'var(--navy)', v: 'var(--violet)' };
+const tiles = grid.flatMap((row, y) => row.map((t, x) => ({ s: t[0], c: paint[t[1]], x: x * 64, y: y * 64 }))).filter((t) => t.s !== '.');
+---
+<svg class:list={['tiles', cls]} viewBox={`0 0 ${grid[0].length * 64} ${grid.length * 64}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {tiles.map(({ s, c, x, y }) => (
+    <g transform={`translate(${x} ${y})`}>
+      {s === 'o' && <circle cx="32" cy="32" r="28" fill={c} />}
+      {s === 'r' && <circle cx="32" cy="32" r="21" fill="none" stroke={c} stroke-width="14" />}
+      {s === 'h' && <path d="M4 18h56a28 28 0 0 1-56 0z" fill={c} />}
+      {s === 'd' && <path d="M32 4 60 32 32 60 4 32z" fill={c} />}
+      {'1234'.includes(s) && <path d="M4 4h56a56 56 0 0 1-56 56z" transform={`rotate(${(Number(s) - 1) * 90} 32 32)`} fill={c} />}
+    </g>
+  ))}
+</svg>

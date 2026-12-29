@@ -1,0 +1,58 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/white-label-web-design/conversion-tracking#webpage",
+      "url": "https://www.thecreativedady.com/white-label-web-design/conversion-tracking",
+      "name": "White Label Conversion Tracking Setup | Creative D.A.D.Y",
+      "description": "White label conversion tracking for US agencies. GA4, Google Tag Manager, server-side tracking and CRM source data, tested before you report. Book a check.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.thecreativedady.com/white-label-web-design/conversion-tracking#service",
+      "name": "White Label Conversion Tracking Setup",
+      "serviceType": "White Label Conversion Tracking Setup",
+      "description": "White label conversion tracking for US agencies. GA4, Google Tag Manager, server-side tracking and CRM source data, tested before you report. Book a check.",
+      "url": "https://www.thecreativedady.com/white-label-web-design/conversion-tracking",
+      "provider": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Marketing agencies"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "White Label Web Design and Development",
+          "item": "https://www.thecreativedady.com/white-label-web-design/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "White Label Conversion Tracking Setup",
+          "item": "https://www.thecreativedady.com/white-label-web-design/conversion-tracking"
+        }
+      ]
+    }
+  ]
+}

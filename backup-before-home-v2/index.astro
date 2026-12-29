@@ -1,0 +1,697 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Intro from '../components/Intro.astro';
+import Studio from '../components/Studio.astro';
+import Cta from '../components/Cta.astro';
+import Clock from '../components/Clock.astro';
+
+const SITE = 'https://www.thecreativedady.com';
+const CONTACT = `${SITE}/contact-us`;
+
+const services = [
+  {
+    title: 'Conversion-Engineered Landing Pages', icon: 'M3 5h18v14H3zM3 9h18M7 13h5M7 16h3M15.5 12.5v4M13.5 14.5h4',
+    points: ['Matched to the ad', 'Fast to load', 'Conversion tracking', 'CRM wiring'],
+    text: 'Fast landing pages matched to the ad that sent the click, with conversion tracking and CRM wiring built in.',
+    href: `${SITE}/white-label-landing-pages/`, link: 'white label landing pages for agencies',
+  },
+  {
+    title: 'AI Workflow and Site Integration', icon: 'M12 3v4M8 7h8a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3zM9.5 11.5v2M14.5 11.5v2M2 11v3M22 11v3M9 21h6',
+    points: ['Chatbots', 'Lead routing', 'CRM syncs', 'Reports'],
+    text: 'Your AI ideas turned into working features on live client sites: chatbots, lead routing, CRM syncs and reports.',
+    href: `${SITE}/white-label-ai-integration/`, link: 'white label AI integration',
+  },
+  {
+    title: 'AI-Search (GEO) Ready Websites', icon: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21M10.5 7.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z',
+    points: ['Read by ChatGPT', 'Read by Perplexity', 'Google AI Overviews', 'Built to be cited'],
+    text: 'Sites built so ChatGPT, Perplexity and Google AI Overviews can read, trust and cite your clients.',
+    href: `${SITE}/geo-ready-web-development/`, link: 'GEO-ready web development',
+  },
+  {
+    title: 'Interactive Lead-Gen Tools', icon: 'M5 3h14v18H5zM8 6.5h8v3H8zM8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01',
+    points: ['ROI calculators', 'Cost estimators', 'Quizzes', 'Instant audits'],
+    text: 'ROI calculators, cost estimators, quizzes and instant audits that visitors actually want to use.',
+    href: `${SITE}/interactive-lead-generation-tools/`, link: 'interactive lead generation tools',
+  },
+];
+
+const promises = [
+  ['Your brand only', 'No Creative D.A.D.Y logo, footer credit, code comment or link on anything we deliver.'],
+  ['No client contact', 'We never email, call or pitch your clients. If they reach us, we send them back to you.'],
+  ['NDA before details', 'We sign your non-disclosure agreement before you share client names or files.'],
+  ['Your accounts, your files', 'We work inside your hosting, CRM, Figma and project tools, and hand over every file.'],
+  ['A fixed quote before work starts', 'You know the cost and the date before you price it for your client.'],
+  ['Calls in your morning', 'Live calls are booked at the start of the US working day.'],
+];
+
+const projects = [
+  { client: 'CoBuild Technologies', what: 'WordPress development', where: 'Apple Valley, Minnesota, USA' },
+  { client: 'Tsquared Training', what: 'Webflow design and build', where: 'Vancouver, Canada' },
+  { client: 'Kleo', what: 'Webflow development', where: 'Winchester, UK' },
+  { client: "The Hedge Man", what: 'Customer portal back-office screens', where: 'Adelaide, Australia' },
+];
+
+const ways = [
+  {
+    title: 'Partner Program',
+    text: 'Send us builds as they come. One fixed quote per project, your brand on everything.',
+    pre: 'See our', href: `${SITE}/white-label-partner-program`, link: 'white label partner program', post: '.',
+  },
+  {
+    title: 'Outsource Development to Pakistan',
+    text: 'Why agencies move production to Pakistan, and what to check before you choose a team.',
+    pre: 'Read about', href: `${SITE}/outsource-web-development-pakistan`, link: 'outsourcing web development to Pakistan', post: '.',
+  },
+  {
+    title: 'Dedicated Developer',
+    text: "A developer who works only on your agency's projects, every month.",
+    pre: 'See how a', href: `${SITE}/dedicated-developer-for-marketing-agencies`, link: 'dedicated developer for marketing agencies', post: ' works.',
+  },
+];
+
+const steps = [
+  ['Partner call', '20 minutes to learn your agency, your clients and where leads are being lost.'],
+  ['Brief', 'You send the ad, the offer, the CRM and the goal. We ask the missing questions in one message.'],
+  ['Fixed quote and dates', 'You get a price and a delivery date before anything starts.'],
+  ['Build on a staging link', 'A private test version you can show your client as your own work.'],
+  ['Test every lead path', 'We submit real test leads and check they land in the CRM and in your tracking.'],
+  ['Launch and hand over', 'Files, logins and a short guide, ready for you to present as your own.'],
+];
+
+const faqs = [
+  ['What does white label development mean?', 'It means a partner builds for your clients while you sell and manage the work under your own brand. The client pays you and talks to you. The partner stays invisible.'],
+  ['Why outsource to Pakistan instead of hiring in the US?', 'You get a trained design and development team without US salaries, benefits or hiring time. Pakistan has a large English-speaking tech workforce, and the time difference lets work move overnight. You keep control of the client and the price.'],
+  ['Will my clients find out I outsource?', 'Not from us. We put no credit or link on your work, we never contact your clients, and we sign your NDA before you share details.'],
+  ['How do you charge?', 'A fixed price per project, agreed before work starts, or a monthly fee for a dedicated developer. You invoice your client whatever you choose.'],
+  ['Which platforms do you work in?', 'Figma for design. WordPress, Webflow and Shopify for websites, plus React and Next.js for custom builds. n8n, Make, Zapier, GoHighLevel and HubSpot for integrations.'],
+  ['Can we start with one small project?', 'Yes. Most agencies start with one landing page or one calculator to test our quality and speed before sending more.'],
+];
+
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE}/#business`,
+  name: 'Creative D.A.D.Y',
+  url: `${SITE}/`,
+  description: 'White label landing pages, AI integration, AI-search ready websites and interactive lead generation tools for marketing agencies in the United States.',
+  telephone: '+923061109291',
+  email: 'info@thecreativedady.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Park Avenue, Suite # 714, Shahrah-e-Faisal, Block 6 P.E.C.H.S.',
+    addressLocality: 'Karachi',
+    postalCode: '75400',
+    addressCountry: 'PK',
+  },
+  areaServed: { '@type': 'Country', name: 'United States' },
+  audience: { '@type': 'BusinessAudience', audienceType: 'Marketing agencies' },
+  knowsLanguage: 'en',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'White label services for agencies',
+    itemListElement: [
+      'Conversion-Engineered Landing Pages',
+      'AI Workflow and Site Integration',
+      'AI-Search (GEO) Ready Web Architecture',
+      'Interactive Lead-Gen Tools and Calculators',
+    ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+
+const definition = "A white label build partner is a technical team that builds for your agency's clients while your agency keeps its own name on the work.";
+
+const marquee = ['landing pages', 'ai integration', 'geo-ready sites', 'lead-gen tools', 'your brand only', 'built overnight'];
+---
+
+<Layout
+  title="White Label Builds for Marketing Agencies | Creative D.A.D.Y"
+  description="White label landing pages, AI integration, GEO-ready sites and lead-gen tools for US marketing agencies. Built under your brand. Book a partner call."
+  canonical={`${SITE}/`}
+  schema={[businessSchema, faqSchema]}
+>
+  {/* Background lines are off for now. To bring them back, uncomment the next line:
+  <canvas class="web" data-web aria-hidden="true"></canvas> */}
+
+  <!-- ============ 1. HERO: the studio walk ============ -->
+  <Intro />
+  <Studio />
+
+  <!-- marquee band -->
+  <div class="marquee on-violet" aria-hidden="true">
+    <div class="track">
+      {[0, 1].map(() => (
+        <div class="run">
+          {marquee.map((m) => (
+            <span>{m}<svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#cdff1a"/></svg></span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- ============ 2. DIRECT ANSWER ============ -->
+  <section class="section on-navy poster">
+    <canvas class="poster-bg" aria-hidden="true"></canvas>
+    <div class="container poster-top">
+      <div>
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          the short answer
+        </p>
+        <h2>What Does a White Label <span class="hl-lime">Build Partner</span> Do for an Agency?</h2>
+        <p class="say">{definition.split(' ').map((w) => <><span>{w}</span>{' '}</>)}</p>
+      </div>
+      <div class="poster-mark" aria-hidden="true"></div>
+    </div>
+
+    <ul class="container cast">
+      <li class="own reveal">
+        <h3>You own</h3>
+        <ul>
+          <li>The client</li>
+          <li>The relationship</li>
+          <li>The price</li>
+        </ul>
+      </li>
+      <li class="build reveal">
+        <h3>We build <span>behind the scenes</span></h3>
+        <ul>
+          <li><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 2h44v28H2zM2 9h44M8 16h16M8 21h10M32 15h8v9h-8z"/></svg>Landing pages</li>
+          <li><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M3 3h26v13H14l-6 5v-5H3zM45 13v13h-4v4l-5-4H22v-6"/></svg>AI features</li>
+          <li><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 2h30v22H2zM2 8h30M8 14h12M36 8h10v22H36zM39 26h4"/></svg>Websites</li>
+          <li><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 30h44M7 30V20h7v10M20 30V13h7v17M33 30V4h7v26"/></svg>Lead tools</li>
+        </ul>
+      </li>
+      <li class="sees reveal">
+        <h3>Your client sees</h3>
+        <ul>
+          <li class="logo">Your logo</li>
+          <li>Your email <i aria-hidden="true"></i></li>
+          <li>Your invoice <i aria-hidden="true"></i></li>
+        </ul>
+        <p>They never see ours.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section on-navy answer">
+    <div class="container"><div class="bill">
+      <p class="eyebrow">
+        <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+        what our name stands for
+      </p>
+      <h2><span class="bill-big">Everything we <br />build is for</span> <span class="bill-word hl-lime">Yield</span></h2>
+      <div class="bill-copy reveal">
+        <p>Most US agencies hit the same wall. The ads are good and the traffic is real, but the client's site does not convert it. The landing page is slow, the form goes nowhere, nobody knows which ad produced which lead, and the client blames the agency. Fixing that needs developers, and hiring them full time is slow and expensive.</p>
+        <p>Creative D.A.D.Y is a design and development studio in Karachi, Pakistan. Our name stands for <strong>Design, Art, Development, Yield</strong>. Yield is the point of everything we build: more of your clients' clicks turned into qualified leads, so your client renews and your margin holds.</p>
+      </div>
+      <div class="bill-side reveal">
+        <ol aria-label="What D.A.D.Y stands for">
+          {['Design', 'Art', 'Development', 'Yield'].map((w, i) => (
+            <li><span class="num" aria-hidden="true">//0{i + 1}</span><i aria-hidden="true"></i><span class="name">{w}</span></li>
+          ))}
+        </ol>
+        <a class="bill-link" href="#work">See our work <span class="px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5h12v-3h-3v-3h3v3h3v3h3v3h-3v3h-3v3h-3v-3h3v-3H3z" fill="currentColor"/></svg></span></a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ============ 3. SERVICES ============ -->
+  <section id="services" class="section on-navy services">
+    <div class="container">
+      <div class="head reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          four things to resell
+        </p>
+        <h2>What Can Your Agency <span class="hl-lime">Resell</span> With Us?</h2>
+      </div>
+
+      <ul class="svc-grid">
+        {services.map((s, i) => (
+          <li class="svc reveal"><span class="rim" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div class="svc-in">
+            <div class="svc-top" aria-hidden="true"><span>0{i + 1}</span><i></i></div>
+            <div class="svc-head">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={s.icon} /></svg></span>
+              <h3>{s.title}</h3>
+            </div>
+            <p class="svc-text">{s.text}</p>
+            <ul class="svc-points">
+              {s.points.map((p) => <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" /></svg>{p}</li>)}
+            </ul>
+            <p class="svc-link">See <a href={s.href}>{s.link}</a>.</p>
+          </div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 4. PROMISES ============ -->
+  <section id="promises" class="section on-navy promises">
+    <div class="container promise-grid">
+      <div class="promise-head reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          the white label promise
+        </p>
+        <h2>How Do We Protect Your Agency and <span class="hl-lime">Your Clients?</span></h2>
+        <svg class="folder" viewBox="0 0 260 200" role="img" aria-label="Unbranded white label delivery for marketing agencies">
+          <path d="M20 40a14 14 0 0 1 14-14h62l18 20h112a14 14 0 0 1 14 14v116a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14z" fill="#cdff1a" stroke="#0b0b0b" stroke-width="4"/>
+          <path d="M20 74h220" stroke="#0b0b0b" stroke-width="4"/>
+          <rect x="70" y="100" width="120" height="50" rx="10" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-dasharray="8 6"/>
+          <text x="130" y="131" text-anchor="middle" font-size="15" font-weight="900" fill="#0b0b0b">your logo here</text>
+          <circle cx="226" cy="36" r="22" fill="#0b0b0b"/>
+          <path d="M216 36l7 7 13-14" fill="none" stroke="#cdff1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <ul class="ruled ruled--2 reveal">
+        {promises.map(([t, d]) => (
+          <li>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 5. TIME ZONE ============ -->
+  <section class="section on-lime tz">
+    <div class="container tz-grid">
+      <div class="reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          we work while you sleep
+        </p>
+        <h2>How Does the <span class="hl-violet">Time Difference</span> Work for US Agencies?</h2>
+        <p class="def">Karachi is 10 hours ahead of New York in winter and 9 hours ahead in summer.</p>
+        <p>Pakistan does not change its clocks. Our studio day runs from 10 AM to 7 PM Karachi time, which is midnight to 9 AM Eastern in winter.</p>
+        <p>That gap works in your favor. Send a brief or a list of fixes at the end of your day. We work on it while your team sleeps, and small changes are usually done when you start the next morning. Live calls are booked at the start of your working day.</p>
+      </div>
+      <div class="clocks reveal" role="group" aria-label="White label development team in Pakistan working overnight for US agencies">
+        <div class="dials">
+          <Clock city="New York" zone="America/New_York" hour={18} time="6:00 PM" night />
+          <Clock city="Karachi" zone="Asia/Karachi" hour={4} time="4:00 AM" night ahead />
+        </div>
+        <ol class="relay">
+          <li>You send the brief</li>
+          <li>We start building</li>
+          <li>Ready by your morning</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. WORK ============ -->
+  <section id="work" class="section on-navy work">
+    <div class="container">
+      <div class="split work-head reveal">
+        <div>
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          proof, not promises
+        </p>
+        <h2>What Has Creative D.A.D.Y Built for <span class="hl-lime">Clients Overseas?</span></h2>
+        </div>
+        <div>
+        <p>Our team has delivered for businesses in the United States, Canada, the United Kingdom, Australia, the UAE and India. Recent work includes WordPress development for CoBuild Technologies in Apple Valley, Minnesota, a Webflow design and build for Tsquared Training in Vancouver, Webflow development for Kleo in Winchester, UK, and the back-office screens for The Hedge Man's customer portal in Adelaide, Australia. See the details on our <a class="inline-link" href={`${SITE}/work`}>work page</a>.</p>
+        <ul class="pills" aria-label="Countries we have delivered for">
+          {['United States', 'Canada', 'United Kingdom', 'Australia', 'UAE', 'India'].map((c) => <li>{c}</li>)}
+        </ul>
+        </div>
+      </div>
+
+      <ul class="projects reveal">
+        {projects.map((p) => (
+          <li>
+            <h3>{p.client}</h3>
+            <p>{p.what}</p>
+            <p>{p.where}</p>
+          </li>
+        ))}
+      </ul>
+
+      <figure class="quote reveal">
+        <svg class="qmark" viewBox="0 0 80 60" aria-hidden="true"><path d="M0 60V34C0 14 10 3 30 0v12c-9 2-14 8-14 18h14v30zm44 0V34C44 14 54 3 74 0v12c-9 2-14 8-14 18h14v30z" fill="#cdff1a"/></svg>
+        <div>
+        <blockquote><p>The team were very punctual, worked well with our busy schedule and were always on top.</p></blockquote>
+        <figcaption><strong>Ather Baig</strong>, Director, Matts Technologies</figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 7. THREE WAYS ============ -->
+  <section class="section on-navy ways">
+    <div class="container">
+      <div class="head reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          pick your fit
+        </p>
+        <h2>Three Ways to <span class="hl-lime">Work With Us</span></h2>
+      </div>
+      <ul class="ways-grid reveal">
+        {ways.map((w) => (
+          <li>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+            <p class="way-link">{w.pre} <a href={w.href}>{w.link}</a>{w.post}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 8. PROCESS ============ -->
+  <section id="process" class="section on-navy process">
+    <div class="container">
+      <div class="head reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          six steps, no surprises
+        </p>
+        <h2>How Does a White Label <span class="hl-lime">Project Work?</span></h2>
+      </div>
+      <ol class="ruled ruled--3 steps reveal">
+        {steps.map(([t, d], i) => (
+          <li>
+            <span class="step-n" aria-hidden="true">{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 9. FAQ ============ -->
+  <section id="faq" class="section on-navy faq">
+    <div class="container faq-grid">
+      <div class="faq-head reveal">
+        <p class="eyebrow">
+          <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          frequently asked
+        </p>
+        <h2>Questions US Agencies Ask <span class="hl-lime">Before Outsourcing</span></h2>
+      </div>
+      <div class="faq-list reveal">
+        {faqs.map(([q, a], i) => (
+          <details open={i === 0}>
+            <summary><h3>{q}</h3><span class="plus" aria-hidden="true"></span></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. CTA ============ -->
+  <section class="section on-navy cta">
+    <div class="container"><div class="cta-panel on-lime">
+    <div class="split reveal">
+      <div>
+      <p class="eyebrow">
+        <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 12c8-12 14 10 22 0s14-10 22 0 10 6 16-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+        start small
+      </p>
+      <h2>Ready to Turn More of Your Clients' Clicks Into Leads?</h2>
+      </div>
+      <div>
+      <p class="def">Send us one landing page or one lead tool. Judge the build, the speed and the communication before you commit to anything more.</p>
+      <div class="btn-row">
+        <Cta href={CONTACT} label="Book a partner call" hover="Let’s talk" />
+        <Cta quiet href="mailto:info@thecreativedady.com" label="Email info@thecreativedady.com" hover="Say hello" />
+        <Cta quiet href="https://wa.me/923061109291" label="WhatsApp +92 306 1109291" hover="Chat with us" />
+      </div>
+      </div>
+    </div>
+    <div class="cta-foot reveal">
+      <p><strong>Creative D.A.D.Y</strong>, Park Avenue, Suite # 714, Shahrah-e-Faisal, Block 6 P.E.C.H.S., Karachi 75400, Pakistan. Phone <a href="tel:+923061109291">+92 306 1109291</a>.</p>
+      <p>Every page we deliver is built with the <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">W3C Web Content Accessibility Guidelines</a> in mind, which matters to US clients.</p>
+    </div>
+    </div></div>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/titles.ts';
+  import '../scripts/web.ts';
+  import '../scripts/answer.ts';
+  import '../scripts/clocks.ts';
+</script>
+
+<style>
+  /* One web of fine lines sits behind the whole page (src/scripts/web.ts); sections are see-through over it */
+  .web { position: fixed; inset: 0 0 auto; width: 100%; height: 100lvh; z-index: -1; pointer-events: none; }
+  /* they share one ground, so one gap between them is enough */
+  .section + .section { padding-top: 0; }
+
+  /* ---------- Shared layout: every section below the hero uses these ---------- */
+  .head { max-width: 54rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .head h2, .split h2 { margin: 0; }
+  .split { display: grid; gap: 1.5rem; }
+  .def {
+    margin: 0; color: var(--navy); font-weight: 500; letter-spacing: -0.015em; line-height: 1.4;
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  }
+
+  /* Ruled columns: a 2px line, a short title, one or two lines of copy */
+  .ruled { --rule: currentColor; list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; }
+  .ruled li { border-top: 2px solid var(--rule); padding-top: 1.25rem; font-size: 1.0625rem; line-height: 1.55; }
+  .ruled h3, .ruled strong { display: block; margin: 0 0 .4rem; font-weight: 800; font-size: var(--text-h3); letter-spacing: -0.02em; line-height: 1.2; }
+  .ruled p { margin: 0; }
+
+  @media (min-width: 640px) { .ruled--2 { grid-template-columns: 1fr 1fr; gap: 2.5rem 2rem; } }
+  @media (min-width: 768px) { .ruled--3 { grid-template-columns: repeat(3, 1fr); gap: 3rem 2rem; } }
+  @media (min-width: 1024px) {
+    .split { grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+    .split > .def { align-self: end; }
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee { overflow: hidden; padding-block: 1.1rem; border-block: 3px solid var(--navy); }
+  .track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+  .run { display: flex; }
+  .run span {
+    display: inline-flex; align-items: center; gap: 1.5rem; padding-right: 1.5rem;
+    font-family: var(--font-shout); text-transform: uppercase; font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.5rem);
+    color: var(--white); letter-spacing: .01em; line-height: 1;
+  }
+  .run svg { width: 1.6rem; height: 1.6rem; }
+
+  /* ---------- Direct answer: the poster ---------- */
+  .poster { overflow: hidden; }
+  .poster-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .poster-top { display: grid; gap: 1rem; }
+  .poster h2, .poster h3, .say { font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; }
+  .poster h2 { font-size: clamp(3rem, 1.4rem + 6.2vw, 6.25rem); line-height: 1.08; letter-spacing: 0; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); }
+  .say { color: var(--white); font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem); line-height: 1.32; margin: 0; max-width: 54rem; }
+  .say.is-live span { color: #4a4a4a; transition: color .25s ease; }
+  .say.is-live .on { color: var(--white); }
+  .poster-mark { height: 16rem; }
+  @media (min-width: 1024px) {
+    .poster-top { grid-template-columns: minmax(0, 1fr) clamp(17rem, 30vw, 25rem); gap: 1.5rem; }
+    .poster-mark { height: auto; max-height: 32rem; }
+  }
+
+  /* Who does what: you hold it, we stay a dashed outline, the client gets your paperwork */
+  .cast, .cast ul { list-style: none; padding: 0; }
+  .cast { display: grid; gap: 1.25rem; margin-block: clamp(2.5rem, 6vw, 5.5rem) 0; }
+  .cast > li { border: 2px solid transparent; border-radius: 20px; padding: clamp(1.5rem, 2.4vw, 2rem); display: flex; flex-direction: column; }
+  .cast h3 { font-size: 2rem; letter-spacing: 0; line-height: 1.15; margin: 0 0 1.5rem; }
+  .cast ul { flex: 1; margin: 0; }
+  @media (min-width: 900px) { .cast { grid-template-columns: 1fr 1.25fr 1fr; } .cast > li { min-height: 22rem; } }
+
+  .own { background: var(--lime); color: var(--navy); }
+  .poster .own h3, .poster .sees h3 { color: var(--navy); }
+  .own ul { display: flex; flex-direction: column; justify-content: flex-end; }
+  .own ul li { border-top: 2px solid var(--navy); padding-block: .9rem; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .own ul li:last-child { padding-bottom: 0; }
+
+  .cast .build { border: 2px dashed var(--violet-soft); background: var(--navy); }
+  .build h3 span { color: var(--violet-soft); }
+  .build ul { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .build ul li { border: 1px dashed var(--violet-soft); border-radius: 10px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; color: var(--white); font-weight: 700; line-height: 1.25; }
+  .build svg { width: 3.5rem; fill: none; stroke: var(--violet-soft); stroke-width: 1.5; stroke-linejoin: round; }
+
+  .sees { background: var(--white); color: var(--navy); }
+  .sees ul li { display: flex; align-items: center; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid #c9cadb; font-weight: 700; font-size: 1.125rem; }
+  .sees ul .logo { justify-content: center; border: 2px solid var(--navy); border-radius: 10px; padding-block: 1.25rem; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; }
+  .sees i { flex: 1; height: .5rem; border-radius: 9px; background: #dfe0ec; }
+  .sees p { margin: 1.25rem 0 0; font-weight: 700; color: var(--violet); }
+
+  /* ---------- D.A.D.Y: a poster ----------
+     Big lines top left, the numbered list top right, then the copy box beside one huge word.
+     Type is sized from the poster's own width (cqi), so the pieces keep fitting together. */
+  .answer .container { container-type: inline-size; }
+  .bill { display: grid; gap: 1.5rem; }
+  .bill .eyebrow { margin: 0; }
+  .bill h2 { display: contents; }
+  .bill-big, .bill-word { text-box: trim-both cap alphabetic; } /* measure from the letters, not the font's spare space */
+  .bill-big { font-size: 17cqi; line-height: 1.02; }
+  .bill-word { font-size: 46cqi; line-height: .95; }
+  .bill-copy { background: var(--white); color: var(--body); padding: 1.5rem; display: grid; gap: 1rem; line-height: 1.55; }
+  .bill-copy p { margin: 0; }
+  .bill-copy strong { color: var(--navy); }
+  .bill-side { display: flex; flex-direction: column; gap: 2rem; }
+  .bill-side ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+  .bill-side li { display: flex; align-items: center; gap: .75rem; line-height: 1.3; }
+  .bill-side .num { color: #8f8f8f; font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .bill-side i { flex: 1; height: 1px; background: #6b6b6b; }
+  .bill-side .name { color: var(--white); font-weight: 700; font-size: 1.125rem; }
+  .bill-side .name::first-letter { color: var(--lime); }
+  .bill-link { align-self: flex-end; display: inline-flex; align-items: center; gap: 1rem; color: var(--white); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; text-decoration: none; }
+  .bill-link span { display: grid; place-items: center; width: 3rem; height: 3rem; --face: var(--lime); --line: var(--lime); color: var(--navy); }
+  .bill-link svg { width: 1.4rem; transition: transform .2s var(--ease); }
+  .bill-link:hover span { --face: #e2ff73; --line: #e2ff73; }
+  .bill-link:hover svg { transform: translateX(3px); }
+  @container (min-width: 56rem) {
+    .bill { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; }
+    .bill .eyebrow { grid-column: 1 / -1; }
+    .bill-big { grid-area: 2 / 1; font-size: 10.4cqi; }
+    .bill-side { grid-area: 2 / 2; justify-content: space-between; }
+    .bill-copy { grid-area: 3 / 1; grid-template-columns: 1fr 1fr; gap: 1.75rem; align-content: center; padding: 1rem 1.5rem; font-size: clamp(.875rem, 1.2cqi, .95rem); line-height: 1.5; }
+    .bill-word { grid-area: 3 / 2; font-size: 19.4cqi; align-self: end; }
+  }
+
+  /* ---------- Services ---------- */
+  /* Four tall panels in a row; subgrid keeps their titles, texts and lists level with each other */
+  .svc-grid { list-style: none; padding: 0; margin: 0 0 -1.5rem; display: grid; gap: 0 1.25rem; }
+  @media (min-width: 640px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .svc-grid { grid-template-columns: repeat(4, 1fr); } }
+  /* The border is the rim of the CD glasses: corners stepped in three pixels and a bevel lit from the top left.
+     --px is one pixel of the drawing, --rim the thickness of the border, --bevel the width of its lit and shaded edges. */
+  .svc {
+    --px: 9px; --rim: 11px; --bevel: 2.5px; --face: #2c2c2c; --light: #4a4a4a; --shade: #1a1a1a;
+    position: relative; isolation: isolate; margin-bottom: 1.5rem; padding: var(--rim);
+    display: grid; grid-row: span 5; grid-template-rows: subgrid;
+  }
+  .svc:is(:hover, :focus-within) { --face: var(--lime); --light: #ecff9a; --shade: #8fb400; }
+  /* the rim is the same shape stacked: shaded edge, lit edge, face, then the inner lip shaded and lit the other way round */
+  .rim, .rim i { position: absolute; inset: 0; clip-path: var(--steps); background: var(--shade); transition: background-color .2s ease; }
+  .rim { z-index: -1; }
+  .rim i:nth-child(1) { inset: 0 var(--bevel) var(--bevel) 0; background: var(--light); }
+  .rim i:nth-child(2) { inset: var(--bevel); background: var(--face); }
+  .rim i:nth-child(3) { inset: calc(var(--rim) - var(--bevel)); }
+  .rim i:nth-child(4) { inset: var(--rim) calc(var(--rim) - var(--bevel)) calc(var(--rim) - var(--bevel)) var(--rim); background: var(--light); }
+  .svc-in { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; padding: 1.1rem 1.25rem 1.6rem; background: var(--navy); clip-path: var(--steps); }
+
+  .svc-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: .9rem; border-bottom: 1px solid #262626; color: var(--white); font-weight: 700; line-height: 1.4; }
+  .svc-top i { width: 28px; height: 6px; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 11px); opacity: .3; }
+  .svc:is(:hover, :focus-within) .svc-top i { opacity: 1; }
+  .svc-head { padding-top: 1.5rem; }
+  /* the icon sits between four lime corner marks */
+  .svc-icon {
+    --c: var(--lime); display: grid; place-items: center; width: 4rem; height: 4rem; margin-bottom: 1.5rem;
+    background:
+      linear-gradient(var(--c) 0 0) 0 0 / 9px 2px, linear-gradient(var(--c) 0 0) 0 0 / 2px 9px, linear-gradient(var(--c) 0 0) 100% 0 / 9px 2px, linear-gradient(var(--c) 0 0) 100% 0 / 2px 9px,
+      linear-gradient(var(--c) 0 0) 0 100% / 9px 2px, linear-gradient(var(--c) 0 0) 0 100% / 2px 9px, linear-gradient(var(--c) 0 0) 100% 100% / 9px 2px, linear-gradient(var(--c) 0 0) 100% 100% / 2px 9px,
+      linear-gradient(var(--navy-2) 0 0) 50% / calc(100% - 12px) calc(100% - 12px);
+    background-repeat: no-repeat;
+  }
+  .svc-icon svg { width: 1.9rem; fill: none; stroke: var(--lime); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .svc h3 { margin: 0; font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; font-size: 1.5rem; line-height: 1.2; transition: color .2s ease; }
+  .svc-text { margin: 0; padding-block: .75rem 1.4rem; line-height: 1.55; }
+  .svc-points { list-style: none; margin: 0; padding: 1.4rem 0; border-block: 1px solid #262626; display: grid; gap: .8rem; align-content: start; }
+  .svc-points li { display: flex; align-items: center; gap: .75rem; color: #e4e4e4; font-weight: 500; line-height: 1.35; }
+  .svc-points svg { flex: none; width: 1rem; fill: none; stroke: var(--lime); stroke-width: 1.8; stroke-linecap: square; }
+  .svc-link { margin: 0; padding-top: 1.1rem; line-height: 1.5; }
+
+  .svc:is(:hover, :focus-within) :is(h3, .svc-top) { color: var(--lime); }
+  .svc-link a, .inline-link, .way-link a, .cta-foot a { font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+  .svc-link a, .inline-link { color: var(--lime); }
+  .svc-link a:hover, .inline-link:hover { color: var(--white); }
+
+  /* ---------- Promises ---------- */
+  .promise-grid { display: grid; gap: 3rem; }
+  @media (min-width: 1024px) { .promise-grid { grid-template-columns: 1fr 1.25fr; column-gap: 4rem; } }
+  .promises .ruled { --rule: var(--lime); }
+  .folder { width: min(100%, 15rem); margin-top: 2.5rem; }
+
+  /* ---------- Time zone ---------- */
+  .tz-grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 1024px) { .tz-grid { grid-template-columns: 1fr 1fr; column-gap: 4rem; } }
+  .tz h2 { margin-bottom: 1.5rem; }
+  .tz .def { margin-bottom: 1.5rem; color: var(--navy); }
+  .tz p:last-child { margin: 0; }
+  /* a full band of green needs its own room above and below */
+  .section + .tz, .tz + .section { padding-top: var(--space-section); }
+  .clocks { width: 100%; max-width: 36rem; margin-inline: auto; }
+  .dials { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 4vw, 2.5rem); }
+  .relay { list-style: none; margin: 2rem 0 0; padding: 1.1rem 0 0; border-top: 2px solid var(--navy); display: flex; justify-content: space-between; gap: .5rem 1rem; font-weight: 800; line-height: 1.3; }
+  .relay li { display: flex; align-items: center; gap: 1rem; }
+  .relay li + li::before { content: ""; flex: none; width: .55rem; height: .55rem; border: solid var(--navy); border-width: 2.5px 2.5px 0 0; rotate: 45deg; }
+  @media (max-width: 599px) { .relay { flex-direction: column; align-items: center; } .relay li { flex-direction: column; gap: .5rem; } .relay li + li::before { rotate: 135deg; margin-top: -.2rem; } }
+
+  /* ---------- Work ---------- */
+  .work-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .pills { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pills li { border: 1px solid var(--violet-soft); color: var(--white); padding: .3rem .9rem; border-radius: 999px; font-weight: 600; font-size: .9rem; }
+  .projects { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--navy-line); }
+  .projects li { border-top: 1px solid var(--navy-line); padding-block: 1.5rem; display: grid; gap: .3rem 2rem; }
+  .projects h3 { margin: 0 0 .2rem; font-weight: 800; }
+  .projects p { margin: 0; }
+  .projects h3 + p { color: var(--white); }
+  @media (min-width: 768px) {
+    .projects li { grid-template-columns: 1.2fr 1fr 1fr; align-items: baseline; }
+    .projects h3 { margin: 0; }
+  }
+
+  .quote {
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: clamp(1.5rem, 4vw, 3.5rem);
+    background: var(--violet); border-radius: 20px; display: grid; gap: 1.5rem;
+  }
+  .qmark { width: 3rem; }
+  .quote blockquote { margin: 0; }
+  .quote blockquote p { font-weight: 700; color: var(--white); font-size: clamp(1.3rem, 1rem + 1.4vw, 2rem); line-height: 1.3; letter-spacing: -0.02em; max-width: 46rem; }
+  .quote figcaption { color: #e9e9e9; }
+  .quote figcaption strong { color: var(--white); }
+  @media (min-width: 768px) { .quote { grid-template-columns: auto 1fr; column-gap: 2.5rem; } .qmark { width: 4rem; margin-top: .4rem; } }
+
+  /* ---------- Three ways: one panel, three cells ---------- */
+  .ways-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; background: rgb(255 255 255 / .14); border-radius: 20px; overflow: hidden; }
+  .ways-grid li { background: var(--navy-2); padding: clamp(1.5rem, 2.6vw, 2.25rem); display: flex; flex-direction: column; }
+  .ways-grid h3 { margin-bottom: .75rem; font-weight: 800; }
+  @media (min-width: 900px) { .ways-grid { grid-template-columns: repeat(3, 1fr); } .ways-grid li { min-height: 17rem; } }
+  .way-link { margin-top: auto; margin-bottom: 0; }
+  .way-link a { color: var(--lime); }
+  .way-link a:hover { color: var(--white); }
+
+  /* ---------- Process ---------- */
+  .steps { --rule: var(--navy-line); }
+  .step-n { display: block; margin-bottom: 1.25rem; font-family: var(--font-shout); font-size: 3rem; line-height: 1; color: var(--lime); }
+
+  /* ---------- FAQ ---------- */
+  .faq-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 1024px) {
+    .faq-grid { grid-template-columns: 1fr 1.25fr; column-gap: 4rem; align-items: start; }
+    .faq-head { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+  .faq-head h2 { margin: 0; }
+  .faq-list { border-top: 2px solid var(--lime); }
+  details { border-bottom: 1px solid rgb(255 255 255 / .22); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.35rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary h3 { margin: 0; font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.01em; line-height: 1.35; transition: color .15s ease; }
+  summary:hover h3 { color: var(--lime); }
+  .plus { flex: none; width: 1.25rem; height: 1.25rem; position: relative; color: var(--lime); }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 0; top: calc(50% - 1.25px); width: 100%; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .25s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  details[open] .plus::after { transform: rotate(0); }
+  details p { margin: 0; padding: 0 2.75rem 1.5rem 0; max-width: 42rem; font-size: 1.0625rem; }
+
+  /* ---------- CTA ---------- */
+  .cta-panel { border-radius: var(--radius); padding: clamp(1.5rem, 5vw, 4.5rem); }
+  .cta .btn-row { margin-top: 2rem; }
+  .cta-foot { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.25rem; border-top: 2px solid var(--navy); display: grid; gap: .75rem 4rem; font-size: .95rem; }
+  .cta-foot p { margin: 0; }
+  .cta-foot a:hover { text-decoration-thickness: 2px; }
+  @media (min-width: 1024px) { .cta-foot { grid-template-columns: 1fr 1fr; } }
+</style>

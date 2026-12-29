@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://www.thecreativedady.com/about-us#webpage",
+      "url": "https://www.thecreativedady.com/about-us",
+      "name": "About Our White Label Design Studio | Creative D.A.D.Y",
+      "description": "Meet Creative D.A.D.Y, a design and development studio in Karachi working behind the scenes for US marketing agencies. See how we work and what we believe.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "A White Label Design and Development Studio for US Agencies",
+          "item": "https://www.thecreativedady.com/about-us"
+        }
+      ]
+    }
+  ]
+}

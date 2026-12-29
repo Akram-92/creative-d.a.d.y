@@ -1,0 +1,214 @@
+---
+import '../styles/pages.css';
+import Layout from '../layouts/Layout.astro';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import HeroArt from '../components/HeroArt.astro';
+import HeroLines from '../components/HeroLines.astro';
+import schema from '../data/schema/white-label-partner-program.json';
+
+const gets = [
+  ['Your brand only,', 'with no credit, comment or link to us in the work'],
+  ['No contact with your clients,', 'ever'],
+  ['An NDA before details,', 'yours or ours'],
+  ['A fixed quote and date', 'before work starts'],
+  ['Work inside your tools,', 'such as Slack, Asana, ClickUp, Trello or Jira'],
+  ['Calls in the US Eastern morning', ''],
+  ['Every file handed over,', 'including designs, code, logins and a guide'],
+];
+
+const compare = [
+  ['Best for', 'Work that comes in waves', 'A steady monthly pipeline'],
+  ['You pay', 'A fixed price per project', 'A fixed monthly fee'],
+  ['You brief', 'Once per project', 'Day to day in your own tool'],
+  ['Who does it', 'The right people for each job', 'The same person on your projects'],
+];
+
+const steps = [
+  ['Book a call.', 'Tell us what you sell, to whom, and where delivery gets stuck.'],
+  ['Sign the NDA.', 'This happens before any client name or file is shared.'],
+  ['Send one test project.', 'Choose something small enough to judge quickly.'],
+  ['Approve the quote.', 'Add your margin and present it to your client.'],
+  ['Review the work.', 'You see progress on a private link.'],
+  ['Deliver it as yours.', 'We hand over the files and stay in the background.'],
+];
+
+const faqs = [
+  ['Is there a minimum commitment?', 'No. You can send one small project and stop there. A dedicated team member is a monthly arrangement.'],
+  ['Who owns the finished work?', 'You do, once the project is paid for. That includes design files and custom code. Outside tools, fonts and plugins keep their own licenses.'],
+  ['Can you join a call with our client?', 'You decide. We can stay in the background and prepare you for the call, or join as your delivery partner when you need a technical answer.'],
+  ['What if our client asks for changes?', 'You send them to us in one list. Changes inside the agreed scope are covered as your quote sets out. For anything new, we price it first so you can approve it.'],
+  ['What if a client contacts you directly?', 'We do not discuss the project. We tell you about it and send them back to you.'],
+];
+
+// Bars for the hire-or-partner picture: how full each week is
+const weeks = { steady: [8, 8, 9, 8, 8, 9, 8, 8], uneven: [2, 9, 1, 0, 6, 10, 1, 4] };
+---
+
+<Layout
+  title="White Label Agency Partner Program | Creative D.A.D.Y"
+  description="A white label partner program for US marketing agencies. Custom websites, AI automation and AI-search SEO under your brand, with an NDA. Book a call today."
+  canonical="https://www.thecreativedady.com/white-label-partner-program"
+  schema={[schema]}
+>
+  <!-- 1. Hero -->
+  <section class="on-navy pg-hero" data-hero>
+    <HeroLines />
+    <div class="container pg-hero-grid">
+      <div>
+        <h1>White Label Agency Partner Program <span>for US Marketing Agencies</span></h1>
+        <p class="pg-lead">Sell more without hiring. You keep the client, the brand and the margin. We do the production.</p>
+        <div class="btn-row">
+          <Cta href="/contact-us" label="Book a partner call" hover="Let’s talk" />
+          <Cta quiet href="mailto:info@thecreativedady.com" label="Email a test project to info@thecreativedady.com" hover="Send it over" />
+        </div>
+      </div>
+      <HeroArt icons={['label', 'agency', 'partner', 'nda']} />
+    </div>
+  </section>
+
+  <!-- 2. Definition -->
+  <section class="section on-lime pg-slab pg-slab--end pg-what">
+    <div class="container">
+      <h2>What Is a White Label Agency <span class="hl-violet">Partner Program?</span></h2>
+      <p class="pg-say"><strong>A white label partner program is an agreement where one studio does the work and your agency sells it under its own name.</strong></p>
+      <div class="pg-more reveal">
+        <p>You find the client, set the price and lead the relationship. We design, build and connect.</p>
+        <p>It is not a referral program. You do not hand over clients for a commission. You keep them, and we work as your extra production team. You can resell all three of the services on our <a href="/">white label homepage</a>, or start with one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. What every partner gets -->
+  <section class="section on-navy pg-list">
+    <div class="container pg-list-grid">
+      <h2>What Does <span class="hl-lime">Every Partner</span> Get?</h2>
+      <ul class="reveal">
+        {gets.map(([t, d]) => (
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" /></svg><p><strong>{t}</strong> {d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Two ways of working -->
+  <section class="section on-lime pg-slab ways">
+    <div class="container">
+      <h2>Which <span class="hl-violet">Way of Working</span> Fits You?</h2>
+      <table>
+        <thead>
+          <tr><td></td><th scope="col">Project by project</th><th scope="col">Dedicated team member</th></tr>
+        </thead>
+        <tbody>
+          {compare.map(([row, a, b]) => <tr><th scope="row">{row}</th><td>{a}</td><td>{b}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="tip">Most agencies should start with one project and decide after that.</p>
+    </div>
+  </section>
+
+  <!-- 5. Steps -->
+  <section class="section on-violet pg-slab pg-slab--end pg-steps">
+    <div class="container">
+      <h2>How Do You <span class="hl-lime">Become a Partner?</span></h2>
+      <ol class="reveal">
+        {steps.map(([t, d], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><p><strong>{t}</strong> {d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. Hire or partner -->
+  <section class="section on-navy hire">
+    <div class="container pg-split">
+      <div class="reveal">
+        <h2>Should You Hire or <span class="hl-lime">Use a Partner?</span></h2>
+        <p class="rule"><strong>Hire when the same kind of work arrives every week. Use a partner when work is uneven, or when you need skills only now and then.</strong></p>
+        <p>A US employee also brings payroll taxes, benefits and weeks of recruiting. The Small Business Administration explains the duties in its guide to <a href="https://www.sba.gov/business-guide/manage-your-business/hire-manage-employees" target="_blank" rel="noopener">hiring and managing employees<span class="visually-hidden"> (opens in a new tab)</span></a>. A partner lets you test a new service, such as AI chatbots, and hire once you know it sells.</p>
+      </div>
+      <div class="load" aria-hidden="true">
+        <div class="steady"><p>Work every week: hire</p><div class="bars">{weeks.steady.map((n) => <i style={`--n:${n}`}></i>)}</div></div>
+        <div class="uneven"><p>Uneven work: use a partner</p><div class="bars">{weeks.uneven.map((n) => <i style={`--n:${n}`}></i>)}</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Fit -->
+  <section class="section on-navy fits">
+    <div class="container">
+      <h2>Is This Program <span class="hl-lime">Right for Your Agency?</span></h2>
+      <div class="cards reveal">
+        <div class="stepped yes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" /></svg>
+          <h3>A Good Fit</h3>
+          <p>You run a paid ads, SEO, design or full-service agency in the US. You have more work than your team can deliver well, and you want to stay in charge of the client.</p>
+        </div>
+        <div class="stepped no">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          <h3>Not a Good Fit</h3>
+          <p>You need someone in your office, you want us to manage ad budgets or social media, or you want your client to deal with us directly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <Faq items={faqs}>Partner Program <span class="hl-lime">Questions</span></Faq>
+
+  <!-- 9. Final call to action -->
+  <section class="section on-lime pg-slab pg-slab--end pg-final">
+    <div class="container pg-split">
+      <h2>Test Us With <span class="hl-violet">One Project</span></h2>
+      <div class="pg-final-side">
+        <p>Pick a job that is small, real and easy to judge.</p>
+        <div class="btn-row"><Cta href="/contact-us" label="Book a partner call" hover="Let’s talk" /></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/titles.ts';
+</script>
+
+<style>
+  .pg-more a, .hire a { font-weight: 700; text-underline-offset: .2em; }
+  .hire a { color: var(--lime); }
+  .hire a:hover { color: var(--white); }
+
+  /* ---------- Comparison ---------- */
+  .ways { padding-bottom: calc(var(--space-section) + 3rem); }
+  .ways h2 { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; color: var(--navy); }
+  :is(th, td) { padding: 1rem .75rem; text-align: left; vertical-align: top; line-height: 1.4; }
+  thead td { width: 25%; }
+  thead th { font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; font-size: clamp(1.15rem, .8rem + 1.7vw, 2.1rem); line-height: 1.15; vertical-align: bottom; background: var(--navy); color: var(--lime); }
+  thead th + th { background: var(--violet); color: var(--white); }
+  tbody th { padding-left: 0; font-weight: 800; }
+  tbody tr { border-bottom: 2px solid var(--navy); }
+  .tip { margin: 1.75rem 0 0; color: var(--navy); font-weight: 700; font-size: var(--text-lead); }
+  @media (min-width: 768px) { :is(th, td) { padding: 1.35rem 1.5rem; font-size: 1.125rem; } }
+
+  /* ---------- Hire or partner ---------- */
+  .hire { padding-block: calc(var(--space-section) + 3rem) 0; }
+  .hire .pg-split { align-items: center; row-gap: 2.5rem; }
+  .rule { margin-block: 1.75rem 1.25rem; color: var(--white); font-size: clamp(1.25rem, 1.1rem + .7vw, 1.625rem); line-height: 1.35; letter-spacing: -.02em; }
+  .load { display: grid; gap: 2rem; }
+  .load p { margin: 0 0 .75rem; color: var(--white); font-weight: 800; }
+  .bars { display: grid; grid-template-columns: repeat(8, 1fr); align-items: end; gap: .5rem; height: 9rem; border-bottom: 2px solid var(--white); }
+  .bars i { height: calc(var(--n) * 10%); background: var(--violet-soft); }
+  .uneven i { background: var(--lime); }
+
+  /* ---------- Fit ---------- */
+  .fits { padding-bottom: 0; }
+  .fits h2 { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .cards { display: grid; gap: 1.25rem; }
+  .cards > div { --px: 9px; position: relative; isolation: isolate; clip-path: var(--steps); padding: clamp(1.75rem, 3.5vw, 3rem); }
+  .cards svg { width: 2.75rem; margin-bottom: 1.5rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: square; }
+  .cards h3 { font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; letter-spacing: 0; font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); }
+  .cards p { margin: 0; font-size: 1.125rem; max-width: 34rem; }
+  .yes { background: var(--lime); color: var(--navy); }
+  .on-navy .yes h3 { color: var(--navy); }
+  .no { background: #5c5c5c; }
+  .no::before { content: ""; position: absolute; inset: 2px; z-index: -1; clip-path: var(--steps); background: var(--navy); }
+  @media (min-width: 768px) { .cards { grid-template-columns: 1fr 1fr; } }
+</style>

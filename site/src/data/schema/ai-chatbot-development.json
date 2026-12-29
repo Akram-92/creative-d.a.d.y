@@ -1,0 +1,58 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/white-label-ai-automation/ai-chatbot-development#webpage",
+      "url": "https://www.thecreativedady.com/white-label-ai-automation/ai-chatbot-development",
+      "name": "White Label AI Chatbot for Agencies | Creative D.A.D.Y",
+      "description": "White label AI chatbots for US agencies. Built from your client's own content, connected to their CRM and delivered under your brand. Plan a chatbot with us.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.thecreativedady.com/white-label-ai-automation/ai-chatbot-development#service",
+      "name": "White Label AI Chatbot Development",
+      "serviceType": "White Label AI Chatbot Development",
+      "description": "White label AI chatbots for US agencies. Built from your client's own content, connected to their CRM and delivered under your brand. Plan a chatbot with us.",
+      "url": "https://www.thecreativedady.com/white-label-ai-automation/ai-chatbot-development",
+      "provider": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Marketing agencies"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "White Label AI Automation",
+          "item": "https://www.thecreativedady.com/white-label-ai-automation/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "White Label AI Chatbot Development",
+          "item": "https://www.thecreativedady.com/white-label-ai-automation/ai-chatbot-development"
+        }
+      ]
+    }
+  ]
+}

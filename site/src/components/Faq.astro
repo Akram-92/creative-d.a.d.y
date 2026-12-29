@@ -1,0 +1,41 @@
+---
+// The questions block of the inner pages. The title goes in the slot; items are [question, answer] pairs; an answer may hold links.
+interface Props { items: string[][] }
+const { items } = Astro.props;
+---
+<section class="section on-navy faq">
+  <div class="container faq-grid">
+    <h2><slot /></h2>
+    <div class="reveal">
+      {items.map(([q, a], i) => (
+        <details open={i === 0}>
+          <summary><h3>{q}</h3><span class="plus" aria-hidden="true"></span></summary>
+          <p set:html={a} />
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- FAQ: the open answer turns green, as on the homepage ---------- */
+  .faq { padding-top: calc(var(--space-section) + 3rem); }
+  .faq-grid { display: grid; gap: 2.5rem; }
+  .faq h2 { margin: 0; }
+  @media (min-width: 1024px) { .faq-grid { grid-template-columns: 1fr 1.25fr; column-gap: 4rem; align-items: start; } }
+  details { border-top: 1px solid rgb(255 255 255 / .22); }
+  details:last-child { border-bottom: 1px solid rgb(255 255 255 / .22); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.35rem clamp(1rem, 2.5vw, 1.75rem); }
+  summary:focus-visible { outline-offset: -5px; }
+  summary::-webkit-details-marker { display: none; }
+  summary h3 { margin: 0; font-weight: 700; font-size: 1.1875rem; letter-spacing: -.01em; line-height: 1.35; transition: color .15s ease; }
+  summary:hover h3 { color: var(--lime); }
+  .plus { flex: none; width: 1.25rem; height: 1.25rem; position: relative; color: var(--lime); }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 0; top: calc(50% - 1.25px); width: 100%; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .25s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  details[open] .plus::after { transform: rotate(0); }
+  details p { margin: 0; padding: 0 clamp(1rem, 6vw, 4.5rem) 1.6rem clamp(1rem, 2.5vw, 1.75rem); font-size: 1.0625rem; }
+  details a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
+  details[open] { background: var(--lime); border-color: var(--lime); color: var(--navy); --ring: var(--navy); }
+  details[open] :is(h3, .plus) { color: var(--navy); }
+</style>

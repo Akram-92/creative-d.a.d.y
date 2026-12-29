@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.thecreativedady.com/#organization",
+      "name": "Creative D.A.D.Y",
+      "url": "https://www.thecreativedady.com/",
+      "email": "info@thecreativedady.com",
+      "telephone": "+92 306 1109291",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Park Avenue, Suite 714, Shahrah-e-Faisal",
+        "addressLocality": "Karachi",
+        "postalCode": "75400",
+        "addressCountry": "PK"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/creativedadyofficial/",
+        "https://www.instagram.com/creativedadyofficial/",
+        "https://www.facebook.com/creativedadyofficial/"
+      ],
+      "knowsAbout": [
+        "White label web design",
+        "White label AI automation",
+        "White label AI search optimization"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.thecreativedady.com/#website",
+      "url": "https://www.thecreativedady.com/",
+      "name": "Creative D.A.D.Y",
+      "publisher": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/#webpage",
+      "url": "https://www.thecreativedady.com/",
+      "name": "White Label Web Design & AI for Agencies | Creative D.A.D.Y",
+      "description": "White label web design, AI automation and AI-search SEO for US marketing agencies. Built from scratch under your brand, never templates. Book a partner call.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    }
+  ]
+}

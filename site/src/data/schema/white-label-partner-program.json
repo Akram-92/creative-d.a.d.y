@@ -1,0 +1,52 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/white-label-partner-program#webpage",
+      "url": "https://www.thecreativedady.com/white-label-partner-program",
+      "name": "White Label Agency Partner Program | Creative D.A.D.Y",
+      "description": "A white label partner program for US marketing agencies. Custom websites, AI automation and AI-search SEO under your brand, with an NDA. Book a call today.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.thecreativedady.com/white-label-partner-program#service",
+      "name": "White Label Agency Partner Program",
+      "serviceType": "White Label Agency Partner Program",
+      "description": "A white label partner program for US marketing agencies. Custom websites, AI automation and AI-search SEO under your brand, with an NDA. Book a call today.",
+      "url": "https://www.thecreativedady.com/white-label-partner-program",
+      "provider": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Marketing agencies"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "White Label Agency Partner Program",
+          "item": "https://www.thecreativedady.com/white-label-partner-program"
+        }
+      ]
+    }
+  ]
+}

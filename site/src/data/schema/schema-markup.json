@@ -1,0 +1,58 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.thecreativedady.com/white-label-ai-search-optimization/schema-markup#webpage",
+      "url": "https://www.thecreativedady.com/white-label-ai-search-optimization/schema-markup",
+      "name": "White Label Schema Markup Services | Creative D.A.D.Y",
+      "description": "White label schema markup for US agencies. Accurate structured data for client services, locations, people and products, tested before handover. Get a check.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.thecreativedady.com/#website"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.thecreativedady.com/white-label-ai-search-optimization/schema-markup#service",
+      "name": "White Label Schema Markup",
+      "serviceType": "White Label Schema Markup",
+      "description": "White label schema markup for US agencies. Accurate structured data for client services, locations, people and products, tested before handover. Get a check.",
+      "url": "https://www.thecreativedady.com/white-label-ai-search-optimization/schema-markup",
+      "provider": {
+        "@id": "https://www.thecreativedady.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Marketing agencies"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.thecreativedady.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "White Label AI Search Optimization",
+          "item": "https://www.thecreativedady.com/white-label-ai-search-optimization/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "White Label Schema Markup",
+          "item": "https://www.thecreativedady.com/white-label-ai-search-optimization/schema-markup"
+        }
+      ]
+    }
+  ]
+}

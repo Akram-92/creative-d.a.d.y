@@ -1,0 +1,161 @@
+---
+// One section of a service page. What the text holds decides the layout: a table, a checklist, numbered steps,
+// or text beside a visual. The first section of a page is its definition.
+import ServiceVisual from './ServiceVisual.astro';
+import { inline, type Section } from '../data/service-md';
+import type { SectionLook } from '../data/service-looks';
+interface Props { s: Section; look: SectionLook; heading: string; first: boolean; next: 'N' | 'L' | 'V' }
+const { s, look, heading, first, next } = Astro.props;
+const { tone } = look;
+const kind = first ? 'what' : s.table ? 'table' : s.bullets.length ? 'list' : s.steps.length ? 'steps' : 'text';
+
+// the definition: its opening bold sentence goes in large type, the rest under the line
+const [, say, rest] = s.paras[0]?.match(/^(\*\*.+?\*\*)\s*(.*)$/s) ?? ['', '', ''];
+const more = [rest, ...s.paras.slice(1)].filter(Boolean);
+if (kind === 'what' && !say) throw new Error(`"${s.title}" should open with a sentence in bold`);
+// "**Brief.** You send…" gets a title line; "**We map the flows** and agree…" is one sentence and stays one
+const titled = s.steps.every((t) => /^\*\*[^*]+[.?!]\*\*/.test(t));
+---
+<section class:list={['section', `tone-${tone}`, kind, { N: 'on-navy', L: 'on-lime pg-slab', V: 'on-violet pg-slab' }[tone], {
+  'pg-slab--end': tone !== 'N' && next === 'N', over: next !== 'N', 'pg-what': kind === 'what', 'pg-list': kind === 'list', 'pg-steps': kind === 'steps' }]}>
+  <div class:list={['container', { 'pg-list-grid': kind === 'list', 'pg-split': kind === 'text' }]}>
+    {kind === 'what' && <>
+      <h2 set:html={heading} />
+      <p class="pg-say" set:html={inline(say)} />
+      <div class="pg-more reveal">{more.length < 3 ? more.map((p) => <p set:html={inline(p)} />) : <><p set:html={inline(more[0])} /><div>{more.slice(1).map((p) => <p set:html={inline(p)} />)}</div></>}</div>
+    </>}
+
+    {kind === 'text' && <>
+      <div class="reveal">
+        <h2 set:html={heading} />
+        {look.visual && <div class="words">{s.paras.map((p) => <p set:html={inline(p)} />)}</div>}
+      </div>
+      {look.visual ? <ServiceVisual visual={look.visual} /> : <div class="words large">{s.paras.map((p) => <p set:html={inline(p)} />)}</div>}
+    </>}
+
+    {kind === 'list' && <>
+      <h2 set:html={heading} />
+      <div>
+        <ul class="reveal">
+          {s.bullets.map((b) => { const no = /^\*\*Do not/.test(b); return (
+            <li class:list={{ no }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={no ? 'M5 5l14 14M19 5 5 19' : 'M4 12.5 9.5 18 20 6.5'} /></svg><p set:html={inline(b)} /></li>
+          ); })}
+        </ul>
+        {s.after.map((p) => <p class="after" set:html={inline(p)} />)}
+      </div>
+    </>}
+
+    {kind === 'steps' && <>
+      <h2 set:html={heading} />
+      <ol class:list={['reveal', { sentences: !titled, five: s.steps.length === 5 }]}>
+        {s.steps.map((t, i) => <li class:list={{ stepped: s.steps.length === 5 && i === 4 }}><span class="num" aria-hidden="true">{i + 1}</span><p set:html={inline(t)} /></li>)}
+      </ol>
+    </>}
+
+    {kind === 'table' && <>
+      <div class:list={['head', { 'pg-split': s.paras.length }]}>
+        <h2 set:html={heading} />
+        {s.paras.map((p) => <p set:html={inline(p)} />)}
+      </div>
+      <table role="table" class:list={[`cols-${s.table!.head.length}`, { big: look.big }]}>
+        <thead role="rowgroup"><tr role="row">
+          {s.table!.head.map((h, i) => h ? <th role="columnheader" scope="col" class:list={{ win: i === look.win }}>{h}</th> : <td role="cell"></td>)}
+        </tr></thead>
+        <tbody role="rowgroup">
+          {s.table!.rows.map((r) => (
+            <tr role="row">
+              {r.map((c, i) => i === 0
+                ? <th role="rowheader" scope="row" set:html={inline(c.replace(/^\*\*(.+)\*\*$/, '$1'))} />
+                : <td role="cell" class:list={{ win: i === look.win }} data-label={s.table!.head[i]} set:html={inline(c)} />)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {s.after.map((p) => <p class="after" set:html={inline(p)} />)}
+    </>}
+  </div>
+</section>
+
+<style>
+  .tone-N, .tone-V { --ink: var(--white); --hot: var(--lime); --on-hot: var(--navy); --rule: rgb(255 255 255 / .35); }
+  .tone-L { --ink: var(--navy); --hot: var(--violet); --on-hot: var(--white); --rule: var(--navy); }
+  /* room for the pixel rows of the neighbours */
+  section.over { padding-bottom: calc(var(--space-section) + 3rem); }
+  section.tone-N { padding-top: calc(var(--space-section) + 3rem); }
+  section:not(.what) :global(p a), td :global(a) { color: inherit; font-weight: 700; text-underline-offset: .2em; }
+  section.section:is(.tone-N, .tone-V) :global(p a), section.section:is(.tone-N, .tone-V) :global(td a) { color: var(--lime); }
+  .pg-more :global(a) { color: inherit; font-weight: 700; text-underline-offset: .2em; }
+  .pg-more div p + p { margin-top: 1rem; }
+  .after { margin: 1.75rem 0 0; max-width: 46rem; color: var(--ink); font-weight: 500; font-size: var(--text-lead); }
+
+  /* text beside a visual */
+  .text .pg-split { align-items: center; row-gap: 3rem; }
+  .text .words { margin-top: 1.75rem; max-width: 37rem; color: var(--ink); font-size: 1.125rem; }
+  .text .words p { margin: 0 0 1rem; }
+  .text .large { margin: 0; font-size: clamp(1.25rem, 1.1rem + .7vw, 1.625rem); font-weight: 500; line-height: 1.45; letter-spacing: -.015em; }
+
+  /* checklist */
+  .list ul { border-color: var(--rule); }
+  .list li { border-color: var(--rule); }
+  .tone-N.list { --rule: var(--navy-line); }
+  .list li svg { stroke: var(--hot); }
+  .list li p { color: var(--ink); }
+  .tone-N.list li p { color: inherit; }
+  .list li p :global(strong) { color: var(--ink); font-weight: 800; }
+  .list li.no svg { stroke: var(--violet-soft); }
+
+  /* steps */
+  .steps li { border-color: var(--rule); }
+  .steps .num { color: var(--hot); }
+  .steps li p { color: var(--ink); }
+  .steps li p :global(strong) { display: block; margin-bottom: .3rem; font-weight: 800; font-size: 1.375rem; letter-spacing: -.015em; line-height: 1.2; }
+  .steps .sentences li p { font-size: 1.1875rem; line-height: 1.4; }
+  .steps .sentences li p :global(strong) { display: inline; font-size: inherit; line-height: inherit; letter-spacing: 0; }
+  /* of five, the last fills the row */
+  .steps li.stepped { --px: 7px; clip-path: var(--steps); border: 0; padding: 1.75rem 1.5rem; background: var(--hot); }
+  .steps li.stepped :is(p, .num) { color: var(--on-hot); }
+  @media (min-width: 640px) { .steps li.stepped { grid-column: 1 / -1; } }
+  @media (min-width: 1024px) {
+    .steps li.stepped { grid-column: span 2; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; padding: 1.75rem 2.5rem; }
+    .steps li.stepped p { font-size: 1.1875rem; }
+    .steps li.stepped p :global(strong) { font-size: 1.75rem; }
+  }
+
+  /* tables */
+  .head { margin-bottom: clamp(2rem, 4vw, 3rem); align-items: end; }
+  .head h2 { margin: 0; }
+  .head p { color: var(--ink); font-size: var(--text-lead); }
+  table { width: 100%; border-collapse: collapse; color: var(--ink); }
+  :is(th, td) { text-align: left; vertical-align: top; }
+  tbody tr { border-top: 2px solid var(--rule); }
+  tbody th { font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; overflow-wrap: break-word; }
+  .cols-2 tbody { border-bottom: 2px solid var(--rule); }
+  .cols-2 tbody th { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.5rem); }
+  .big tbody th { color: var(--hot); font-size: clamp(4rem, 2.5rem + 5vw, 7rem); line-height: 1; }
+  td { font-size: 1.0625rem; line-height: 1.5; }
+  /* phones: each row is a block, with the column names inside it */
+  @media (max-width: 767px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody, tbody tr, tbody :is(th, td) { display: block; }
+    tbody tr { padding-block: 1.5rem; }
+    td { margin-top: 1rem; }
+    td::before { content: attr(data-label); content: attr(data-label) / ""; display: block; color: var(--hot); font-weight: 800; }
+    td.win { padding: .9rem 1.1rem; background: var(--hot); color: var(--on-hot); }
+    td.win::before { color: inherit; }
+  }
+  @media (min-width: 768px) {
+    table { table-layout: fixed; }
+    :is(th, td) { padding: 1.6rem 2rem 1.6rem 0; }
+    :is(th, td):last-child { padding-right: 0; }
+    thead :is(th, td) { vertical-align: bottom; padding-block: 0 1rem; color: var(--hot); font-weight: 800; }
+    tbody :is(th, td) { vertical-align: middle; }
+    .cols-2 td { font-size: 1.1875rem; font-weight: 600; }
+    /* the column that matters is filled */
+    .win:is(th, td, :last-child) { padding-inline: 1.75rem; background: var(--hot); color: var(--on-hot); }
+    td.win { font-weight: 700; }
+    td.win + td { padding-left: 1.75rem; }
+    thead .win + th { padding-left: 1.75rem; }
+    thead .win { padding-top: 1rem; }
+    td:has(+ .win) { padding-right: 1.75rem; }
+  }
+</style>

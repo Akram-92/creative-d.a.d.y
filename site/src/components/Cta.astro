@@ -1,0 +1,18 @@
+---
+// The site's call-to-action button: a dark pill with a dot. Pointed at, the dot floods the pill, the label drops out,
+// a second label swings in and an arrow disc pops up where the dot was. src/scripts/cta.ts runs the motion.
+interface Props { href: string; label: string; hover: string; quiet?: boolean; class?: string; [attr: string]: unknown }
+const { href, label, hover, quiet = false, class: cls, ...rest } = Astro.props;
+---
+
+<a class:list={['btn', 'cta', { 'cta--quiet': quiet }, cls]} href={href} data-cta {...rest}>
+  <span class="cta-in">
+    <span class="cta-flood" aria-hidden="true"></span>
+    <span class="cta-words"><span class="cta-a">{label}</span><span class="cta-b" aria-hidden="true">{hover}</span></span>
+    <span class="cta-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+  </span>
+</a>
+
+<script>
+  import '../scripts/cta';
+</script>

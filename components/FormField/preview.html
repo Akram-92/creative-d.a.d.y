@@ -1,0 +1,20 @@
+<!-- @dsCard group="Forms" height=420 subtitle="Default, with hint, with error" -->
+<form style="max-width:420px;padding:24px;font-family:var(--font-body)" novalidate>
+  <div class="field">
+    <label class="field__label" for="ff-name">Full name <span class="field__req" aria-hidden="true">*</span></label>
+    <input class="field__input" id="ff-name" name="name" type="text" autocomplete="name" required value="Dana Whitfield">
+  </div>
+  <div class="field">
+    <label class="field__label" for="ff-site">Current website</label>
+    <input class="field__input" id="ff-site" name="website" type="url" autocomplete="url" inputmode="url" aria-describedby="ff-site-hint">
+    <p class="field__hint" id="ff-site-hint">We run a free speed and SEO check on it before the call.</p>
+  </div>
+  <div class="field">
+    <label class="field__label" for="ff-email">Work email <span class="field__req" aria-hidden="true">*</span></label>
+    <input class="field__input" id="ff-email" name="email" type="email" autocomplete="email" required aria-invalid="true" aria-describedby="ff-email-err" value="dana@">
+    <p class="field__error" id="ff-email-err">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg>
+      Enter a full email address, like name@company.com.
+    </p>
+  </div>
+</form>

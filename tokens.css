@@ -1,0 +1,181 @@
+/* Creative D.A.D.Y — generated from tokens.json */
+:root, [data-theme="light"] {
+  --color-primary: #7332ff; /* Electric violet, the brand colour: primary button fill, brand sections (.section--brand), the hero. color-on-primary on it is 5.8:1; color-secondary (lime) on it is 4.8:1. color-dark on it is only 2.8:1: never put dark text on violet. */
+  --color-primary-dark: #5419e0; /* Deep violet: links and accent text on color-white (8.1:1), color-light (7.4:1) and color-primary-light (6.8:1); hover fill of the primary button; the focus ring on light grounds. */
+  --color-primary-light: #efe8ff; /* Lavender tint for light feature sections and selected states. Takes color-body (9.5:1), color-muted (5.3:1) and color-primary-dark (6.8:1). */
+  --color-lavender: #9a6bff; /* Decorative only: pixel blocks, shapes and illustration fills on color-dark and color-primary. Not for text on light grounds. */
+  --color-secondary: #ddf75b; /* Acid lime, the second brand colour: accent button fill, CTA band, highlighted headline words and links on color-dark (13.4:1) and on color-primary (4.8:1). Text on lime is always color-on-secondary. Never lime text on white. */
+  --color-secondary-dark: #c4e02e; /* Hover fill for lime buttons (color-dark on it is 10.8:1). */
+  --color-secondary-light: #f6fdd6; /* Pale lime tint for callouts. color-dark on it is 15.3:1. */
+  --color-highlight: #ff6f7d; /* Coral spark for tiny accents on color-dark only (6.0:1): tags, a handwritten-style note. Never on white, never for long text. */
+  --color-black: #141414; /* Header and deepest sections. Display headlines (40px+) may sit on color-primary in color-black at 3.2:1 (large-text minimum); everything smaller on violet is white or lime. */
+  --color-dark: #212121; /* Headings on light grounds (16.1:1 on color-white); background of dark sections and the footer. */
+  --color-body: #3a3a3f; /* Body copy on color-white (11.3:1), color-light (10.3:1), color-primary-light (9.5:1) and color-secondary-light (10.7:1). */
+  --color-muted: #5f5f68; /* Captions, meta and helper text on color-white (6.3:1), color-light (5.8:1) and color-primary-light (5.3:1). */
+  --color-border: #e2e2e6; /* Decorative dividers and card outlines only (below 3:1): never the only edge of a control. */
+  --color-border-strong: #85858f; /* Edges of inputs and checkboxes: 3.7:1 on color-white, 3.3:1 on color-light. */
+  --color-light: #f4f4f6; /* Alternate light section background; subtle panels. */
+  --color-white: #ffffff; /* Page background, cards, inputs. */
+  --color-on-primary: #ffffff; /* Text and icons on color-primary (5.8:1), color-primary-dark (8.1:1), color-dark (16.1:1) and color-black (18.4:1). */
+  --color-on-secondary: var(--color-dark); /* Text and icons on color-secondary (13.4:1) and color-secondary-dark (10.8:1). */
+  --color-on-dark-muted: #b8b8c0; /* Secondary text on color-dark (8.2:1): footer copy, captions in dark sections. */
+  --color-success: #1a7a3c; /* Success messages and icons; 5.4:1 on color-white. Always with an icon or the word. */
+  --color-error: #c42b2b; /* Field errors and alerts; 5.6:1 on color-white. Always with an icon and error text. */
+  --color-warning: #8f5206; /* Warnings; 6.2:1 on color-white. Always with an icon or the word. */
+  --color-focus: #5419e0; /* Focus ring on light grounds: 8.1:1 on color-white, 7.4:1 on color-light, 6.8:1 on color-primary-light. */
+  --color-focus-inverse: var(--color-secondary); /* Focus ring on color-dark, color-black (13.4:1+) and color-primary (4.8:1). On lime surfaces the ring is color-dark. */
+  --shadow-sm: 0 1px 2px rgba(20, 20, 20, 0.06), 0 1px 3px rgba(20, 20, 20, 0.08); /* Cards at rest; the sticky header. */
+  --shadow-md: 0 4px 8px rgba(20, 20, 20, 0.06), 0 8px 24px rgba(20, 20, 20, 0.08); /* Cards on hover (fade in on a pseudo-element; never animate box-shadow). */
+  --shadow-lg: 0 12px 32px rgba(20, 20, 20, 0.12), 0 24px 64px rgba(20, 20, 20, 0.10); /* Mobile menu panel and dialogs. */
+}
+:root {
+  --space-2xs: 0.25rem; /* Icon-to-label gaps. */
+  --space-xs: 0.5rem; /* Tight gaps inside controls; gap between adjacent tap targets (minimum). */
+  --space-sm: 1rem; /* Default gap between paragraphs and form fields. */
+  --space-md: 1.5rem; /* Card padding on mobile; grid gaps. */
+  --space-lg: 2rem; /* Card padding on desktop; gap between a heading block and its content. */
+  --space-xl: 3rem; /* Gap between groups inside a section. */
+  --space-2xl: 4rem; /* Large gaps; footer top padding. */
+  --radius-sm: 4px; /* Buttons, inputs, checkboxes, tags. */
+  --radius-md: 8px; /* Image corners, small panels. */
+  --radius-lg: 20px; /* Cards, the hero media panel, CTA band: the soft-cornered slabs of the brand. */
+  --radius-xl: 24px; /* Feature panels. */
+  --radius-full: 9999px; /* Pills, avatars, the mobile menu button. */
+  --space-3xl: clamp(3.5rem, 2.46rem + 4.42vw, 6rem); /* Vertical padding of standard sections (56px on phones up to 96px on desktop). */
+  --space-4xl: clamp(4.5rem, 3.05rem + 6.19vw, 8rem); /* Vertical padding of the hero and feature sections (72px up to 128px). */
+  --text-xs: 0.75rem; /* Captions only (the caption style). */
+  --text-sm: 0.875rem; /* Small style: helper text, breadcrumbs. */
+  --text-base: 1rem; /* Body copy, inputs, buttons. */
+  --text-md: 1.125rem; /* Large body on long-form pages. */
+  --text-lg: 1.25rem; /* Lead paragraphs, h5. */
+  --text-xl: 1.5rem; /* h4. */
+  --text-2xl: clamp(1.75rem, 1.54rem + 0.88vw, 2.25rem); /* h3: 28px on phones up to 36px. */
+  --text-3xl: clamp(2.25rem, 1.94rem + 1.33vw, 3rem); /* h2: 36px up to 48px. */
+  --text-4xl: clamp(2.75rem, 2.23rem + 2.21vw, 4rem); /* Inner-page h1: 44px up to 64px. */
+  --text-5xl: clamp(3.25rem, 2.11rem + 4.86vw, 6rem); /* Hero h1 (display): 52px up to 96px. */
+  --leading-display: 0.92; /* Anton headlines (display, h1 to h3). */
+  --leading-snug: 1.25; /* h4, h5 and card copy titles in the body face. */
+  --leading-normal: 1.5; /* UI text, small text, lists. */
+  --leading-relaxed: 1.65; /* Body paragraphs. */
+  --container-max: 80rem; /* Max width of the page container (1280px). */
+  --container-narrow: 47.5rem; /* Max width for articles, blog posts, FAQ and forms. */
+  --container-pad: clamp(1rem, 0.5rem + 2.5vw, 2rem); /* Left and right padding of the container. */
+  --measure: 65ch; /* Max line length for body paragraphs. */
+  --header-height: 4.5rem; /* Fixed header height. It never changes on scroll (no layout shift). */
+  --tap-min: 3rem; /* Minimum height and width of every tap target (48px). */
+  --z-header: 100; /* Sticky site header. */
+  --z-menu: 200; /* Mobile menu panel. */
+  --z-skip: 1000; /* Skip link when focused. */
+  --font-heading: "Anton", "Anton Fallback", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Figtree", "Figtree Fallback", system-ui, sans-serif;
+  --text-display: 400 6rem/0.92 var(--font-heading); /* Hero headline only, as the page's single h1, uppercase. Live size from --text-5xl (52px on phones up to 96px). */
+  --text-h1: 400 4rem/0.95 var(--font-heading); /* Page title (h1) on inner pages, uppercase. Fluid via --text-4xl. */
+  --text-h2: 400 3rem/0.95 var(--font-heading); /* Section titles, uppercase. Fluid via --text-3xl. */
+  --text-h3: 400 2.25rem/1 var(--font-heading); /* Card and sub-section titles, uppercase. Fluid via --text-2xl. */
+  --text-h4: 750 1.5rem/1.2 var(--font-body); /* Small titles in sentence case, in the body face. */
+  --text-h5: 700 1.25rem/1.3 var(--font-body); /* List and footer titles. */
+  --text-lead: 450 1.25rem/1.55 var(--font-body); /* Intro paragraph under a page or hero headline. */
+  --text-body: 400 1rem/1.65 var(--font-body); /* All body copy. Never smaller than 1rem. */
+  --text-small: 400 0.875rem/1.5 var(--font-body); /* Helper text, footnotes, breadcrumbs. */
+  --text-caption: 500 0.75rem/1.4 var(--font-body); /* Image captions and legal lines only. */
+  --text-eyebrow: 800 0.8125rem/1.2 var(--font-body); /* Label above a section title, uppercase in CSS: color-primary-dark on light grounds, color-secondary on violet and dark. A p, never a heading. */
+  --text-button: 800 1rem/1.2 var(--font-body); /* Button labels, uppercase in CSS. */
+}
+.display {
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  line-height: 0.92;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.h1 {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.h2 {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.h3 {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.h4 {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+.h5 {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.lead {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.55;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.button {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+@font-face {
+  font-family: "Anton";
+  src: url("fonts/anton-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,69 @@
+---
+// Service cards as green folders. The title goes in the slot. `text` and `more` may hold HTML;
+// `more` is the line at the bottom with the link, and can be left out.
+import SampleSheet from './SampleSheet.astro';
+import StrokeIcon from './StrokeIcon.astro';
+import type { ComponentProps } from 'astro/types';
+interface Props { items: { icon: ComponentProps<typeof StrokeIcon>['name']; sample: ComponentProps<typeof SampleSheet>['name']; title: string; text: string; more?: string }[] }
+---
+<section class="section on-navy sells">
+  <div class="container">
+    <h2><slot /></h2>
+    <ul class="reveal">
+      {Astro.props.items.map((s) => (
+        <li class="on-lime">
+          <div class="sheet"><SampleSheet name={s.sample} /></div>
+          <div class="tab"><div class="icon"><StrokeIcon name={s.icon} /></div></div>
+          <div class="stepped in">
+            <h3>{s.title}</h3>
+            <p set:html={s.text} />
+            {s.more && <p class="more" set:html={s.more} />}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ---------- Green folders, like the promise on the homepage ---------- */
+  .sells { padding-block: calc(var(--space-section) + 3rem); }
+  /* --room is the space a sheet needs above its folder */
+  .sells { --room: clamp(4rem, 9.2vw, 8.5rem); }
+  .sells h2 { margin-bottom: var(--room); }
+  .sells ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--room) 1.5rem; }
+  .sells li { --px: 9px; container-type: inline-size; position: relative; isolation: isolate; display: flex; flex-direction: column; background: none; }
+  /* a white sheet sticks out of the top; pointing at the card pulls it out to show a sample */
+  .sheet {
+    --w: 55cqi; position: absolute; z-index: -1; right: 7%; top: 3.4rem; width: var(--w); height: calc(var(--w) * .6 + 2rem); background: var(--white);
+    rotate: 1.5deg; transition: translate .5s var(--ease), rotate .5s var(--ease);
+  }
+  .sheet :global(svg) { opacity: 0; transition: opacity .25s ease; } /* plain paper until it comes out */
+  .sells li:is(:hover, :focus-within) .sheet :global(svg) { opacity: 1; }
+  .sells li:is(:hover, :focus-within) { z-index: 1; }
+  .sells li:is(:hover, :focus-within) .sheet { translate: 0 calc(var(--w) * -.59 + 1.6rem); rotate: -1.5deg; }
+  /* touch screens can't point, so the samples are already out */
+  @media (hover: none) { .sheet { translate: 0 calc(var(--w) * -.59 + 1.6rem); } .sheet :global(svg) { opacity: 1; } }
+  .tab {
+    width: fit-content; margin-bottom: calc(-3 * var(--px) - 2px); padding: 1.1rem 2.25rem calc(3 * var(--px) + .2rem) clamp(1.5rem, 3vw, 2.5rem); background: var(--lime);
+    clip-path: polygon(0 calc(3 * var(--px)), var(--px) calc(3 * var(--px)), var(--px) calc(2 * var(--px)), calc(2 * var(--px)) calc(2 * var(--px)), calc(2 * var(--px)) var(--px), calc(3 * var(--px)) var(--px), calc(3 * var(--px)) 0,
+      calc(100% - 3 * var(--px)) 0, calc(100% - 3 * var(--px)) var(--px), calc(100% - 2 * var(--px)) var(--px), calc(100% - 2 * var(--px)) calc(2 * var(--px)), calc(100% - var(--px)) calc(2 * var(--px)), calc(100% - var(--px)) calc(3 * var(--px)), 100% calc(3 * var(--px)), 100% 100%, 0 100%);
+  }
+  .icon { --icon: var(--navy); width: 4rem; color: var(--violet); }
+  .in { flex: 1; display: flex; flex-direction: column; clip-path: var(--steps); background: var(--lime); padding: clamp(2rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.5rem); }
+  .sells h3 { margin-bottom: .75rem; font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; letter-spacing: .005em; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1.1; }
+  .sells p { margin: 0 0 1.5rem; font-size: 1.125rem; font-weight: 500; }
+  .sells .in p:last-child { margin-bottom: 0; }
+  .sells .in .more { margin: auto 0 0; padding-top: 1.1rem; border-top: 2px solid var(--navy); font-size: 1rem; }
+  .in :global(.part) { display: block; }
+  .in :global(.part + .part) { margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--navy); }
+  .in :global(.part strong) { display: block; color: var(--violet); font-weight: 800; }
+  .sells :global(a) { font-weight: 800; text-underline-offset: .25em; }
+  .sells :global(a:hover) { color: var(--violet); }
+  @media (min-width: 768px) {
+    .sells ul { grid-template-columns: 1fr 1fr; }
+    /* a fifth card takes the whole row; its sheet stays the size of the others */
+    .sells li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .sells li:last-child:nth-child(odd) .sheet { --w: 27cqi; right: 3.5%; }
+  }
+</style>

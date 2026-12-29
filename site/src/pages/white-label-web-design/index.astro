@@ -1,0 +1,243 @@
+---
+import '../../styles/pages.css';
+import Layout from '../../layouts/Layout.astro';
+import Cta from '../../components/Cta.astro';
+import Faq from '../../components/Faq.astro';
+import FolderCards from '../../components/FolderCards.astro';
+import HeroArt from '../../components/HeroArt.astro';
+import HeroLines from '../../components/HeroLines.astro';
+import schema from '../../data/schema/white-label-web-design.json';
+
+const HERE = '/white-label-web-design';
+
+const sells = [
+  { icon: 'landing', title: 'Landing Pages', text: "Pages matched to your client's ads, with one offer and one next step.", href: `${HERE}/landing-page-design`, link: 'white label landing page design' },
+  { icon: 'system', title: 'UI/UX and Design Systems', text: "Figma screens and components that keep a client's brand consistent.", href: `${HERE}/ui-ux-design-systems`, link: 'white label UI/UX design' },
+  { icon: 'portal', title: 'Web Apps and Customer Portals', text: 'Logins, dashboards and quote tools for clients who have outgrown a normal website.', href: `${HERE}/web-app-portal-development`, link: 'white label web app development' },
+  { icon: 'tracking', title: 'Tracking and Analytics', text: 'Proof of which ad or page brought each lead.', href: `${HERE}/conversion-tracking`, link: 'white label conversion tracking' },
+] as const;
+
+const craft = [
+  ['Brand strategy and UI design', "100% human-led. Custom visual language, a Figma design system and messaging for the client's audience.", 'No cookie-cutter layout that looks like every competitor.'],
+  ['Development and performance', 'Hybrid. Developers plan the frontend and integrations, and use AI tools to produce clean code faster.', 'Fast pages, clear structure for search, and no bloated builder plugins.'],
+  ['Testing and variations', 'AI inside fixed rules. Once the design system is locked, we create on-brand page variations for A/B tests.', 'Your client gets quick experiments without drifting off-brand.'],
+];
+
+const included = [
+  ['A custom design', 'in Figma, reviewed by you before the client sees it'],
+  ['Page messaging', "planned around the client's buyers"],
+  ['Clean, lightweight code', 'with attention to Core Web Vitals'],
+  ['Mobile layouts', 'designed on purpose'],
+  ['Search basics,', 'including headings, titles, schema and redirects'],
+  ['Analytics and CRM connection,', 'with server-side tracking where it is needed'],
+  ['An unbranded handover guide', 'you can give to the client'],
+];
+
+const platforms = [
+  ['WordPress', 'suits content-heavy sites and teams that already know it.'],
+  ['Webflow', 'suits marketing teams that edit pages without a developer.'],
+  ['Shopify', 'suits online stores.'],
+  ['Next.js and React', 'suit web apps and sites with special features.'],
+];
+
+const steps = [
+  ['Brief.', 'You send the goal, the pages, the brand files and the deadline.'],
+  ['Fixed quote.', 'You get a price and schedule to build your own proposal on.'],
+  ['Structure.', 'We map the pages and the path to an inquiry.'],
+  ['Design.', 'You review in Figma, then present it to your client.'],
+  ['Build.', 'We work on a private link with no mention of our studio.'],
+  ['Testing.', 'We check forms, tracking, speed and mobile.'],
+  ['Launch.', 'You hand over the site, the files and the guide.'],
+];
+
+const faqs = [
+  ['How much does white label web design cost?', 'It depends on the pages, features and connections. We give you a fixed written quote for each project. You decide what to charge your client.'],
+  ['How long does a client website take?', "Size and feedback decide most of it. A landing page is much quicker than a full site. Your quote includes dates for each stage, so you can plan your client's schedule around them."],
+  ["Can you follow our agency's process and brand style?", 'Yes. Send us your templates for proposals, documents and handover, and we will use them. We can work in your project tool as well.'],
+  ['Can you redesign a site without hurting its rankings?', 'We lower the risk by keeping strong pages, adding 301 redirects and checking Search Console before and after launch. No one can promise that rankings will not move.'],
+  ['Who fixes problems after launch?', 'Faults in our work are ours to fix. New features and content changes are quoted separately, so please agree on the difference with your client early.'],
+];
+---
+
+<Layout
+  title="White Label Web Design for US Agencies | Creative D.A.D.Y"
+  description="White label web design for US agencies. Custom websites, landing pages and web apps built from scratch under your brand, never from templates. Get a quote."
+  canonical="https://www.thecreativedady.com/white-label-web-design/"
+  schema={[schema]}
+>
+  <!-- 1. Hero -->
+  <section class="on-navy pg-hero" data-hero>
+    <HeroLines />
+    <div class="container pg-hero-grid">
+      <div>
+        <h1>White Label Web Design and Development <span>for US Agencies</span></h1>
+        <p class="pg-lead">Custom client websites built from scratch, never from AI templates, and delivered under your agency's name.</p>
+        <div class="btn-row">
+          <Cta href="/contact-us" label="Get a white label quote" hover="Let’s talk" />
+          {/* Hidden until the Work page is built: <Cta quiet href="/work" label="See our work" hover="Take a look" /> */}
+        </div>
+      </div>
+      <HeroArt icons={['label', 'design', 'code', 'devices']} />
+    </div>
+  </section>
+
+  <!-- 2. Definition -->
+  <section class="section on-lime pg-slab pg-slab--end pg-what">
+    <div class="container">
+      <h2>What Is <span class="hl-violet">White Label Web Design?</span></h2>
+      <p class="pg-say"><strong>White label web design means a partner studio designs and builds the website, and your agency delivers it as its own.</strong></p>
+      <div class="pg-more reveal">
+        <p>Your client sees your logo, your emails and your invoice. We stay out of sight.</p>
+        <p>What you deliver still has to be good. Buyers now spot generic AI layouts quickly, and a client who paid for a custom website will ask why it looks like three others. We design every layout around the client's brand and buyers. <strong>AI speeds up our build, never our taste.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. What to sell -->
+  <FolderCards items={sells.map((s) => ({ ...s, sample: s.icon, more: `See <a href="${s.href}">${s.link}</a>.` }))}>What Can <span class="hl-lime">Your Agency Sell?</span></FolderCards>
+
+  <!-- 4. Human craft and AI speed -->
+  <section class="section on-violet pg-slab pg-slab--end craft">
+    <div class="container">
+      <div class="pg-split craft-head">
+        <h2>Human Craft and AI Speed, <span class="hl-lime">Who Does What?</span></h2>
+        <p>Your client may ask how much of the site was made by AI. Here is a clear answer you can give them.</p>
+      </div>
+      <table role="table">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Phase</th><th role="columnheader" scope="col">How we do it</th><th role="columnheader" scope="col">Why it beats an AI template</th></tr></thead>
+        <tbody role="rowgroup">
+          {craft.map(([phase, how, why]) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">{phase}</th>
+              <td role="cell" data-label="How we do it">{how}</td>
+              <td role="cell" data-label="Why it beats an AI template">{why}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. Included -->
+  <section class="section on-navy pg-list">
+    <div class="container pg-list-grid">
+      <h2>What Is Included in <span class="hl-lime">Every Build?</span></h2>
+      <ul class="reveal">
+        {included.map(([t, d]) => (
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" /></svg><p><strong>{t}</strong> {d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Platforms -->
+  <section class="section on-lime pg-slab pg-slab--end platforms">
+    <div class="container">
+      <h2>Which <span class="hl-violet">Platform</span> Should Your Client Use?</h2>
+      <ul class="reveal">
+        {platforms.map(([name, text]) => <li><strong>{name}</strong> <span>{text}</span></li>)}
+      </ul>
+      <p class="advice">If your agency already has a preferred platform, we follow it. If not, we recommend one based on who will look after the site.</p>
+    </div>
+  </section>
+
+  <!-- 7. Steps: the seventh, the handover, fills the row in green -->
+  <section class="section on-navy pg-steps seven">
+    <div class="container">
+      <h2>How Does a White Label <span class="hl-lime">Website Project Work?</span></h2>
+      <ol class="reveal">
+        {steps.map(([t, d], i) => <li class:list={{ stepped: i === 6 }}><span class="num" aria-hidden="true">{i + 1}</span><p><strong>{t}</strong> {d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8. Speed -->
+  <section class="section on-violet pg-slab pg-slab--end speed">
+    <div class="container pg-split">
+      <div class="reveal">
+        <h2>Why Does <span class="hl-lime">Speed Matter</span> to Your Client?</h2>
+        <div class="speed-text">
+          <p>Slow pages lose visitors your client has already paid for. Google measures loading, response and stability through <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">Core Web Vitals<span class="visually-hidden"> (opens in a new tab)</span></a>. Its "good" mark for the main content to appear is within 2.5 seconds.</p>
+          <p>We design for speed from the first screen, with fewer scripts, light fonts and properly sized images. We test on mobile before you see the finished build.</p>
+        </div>
+      </div>
+      <p class="mark" aria-hidden="true"><span>2.5</span> seconds</p>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <Faq items={faqs}>White Label <span class="hl-lime">Web Design</span> Questions</Faq>
+
+  <!-- 10. Final call to action -->
+  <section class="section on-lime pg-slab pg-slab--end pg-final">
+    <div class="container pg-split">
+      <h2>Is a Client Waiting for a <span class="hl-violet">Website Quote?</span></h2>
+      <div class="pg-final-side">
+        <p>Send us the brief. We will send you the questions, the price and the dates you need to answer them.</p>
+        <div class="btn-row"><Cta href="/contact-us" label="Get a white label quote" hover="Let’s talk" /></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../../scripts/titles.ts';
+</script>
+
+<style>
+  /* ---------- Who does what ---------- */
+  .craft { padding-bottom: calc(var(--space-section) + 3rem); }
+  .craft-head { margin-bottom: clamp(2rem, 4vw, 3rem); align-items: end; }
+  .craft-head p { color: var(--white); font-size: var(--text-lead); }
+  table { width: 100%; border-collapse: collapse; color: var(--white); }
+  :is(th, td) { text-align: left; vertical-align: top; }
+  tbody tr { border-top: 2px solid rgb(255 255 255 / .35); }
+  tbody th { font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; }
+  td { font-size: 1.0625rem; line-height: 1.5; }
+  /* phones: each phase is a block, with the column names inside it */
+  @media (max-width: 767px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody, tbody tr, tbody :is(th, td) { display: block; }
+    tbody tr { padding-block: 1.5rem; }
+    td { margin-top: 1rem; }
+    td::before { content: attr(data-label); content: attr(data-label) / ""; display: block; color: var(--lime); font-weight: 800; }
+  }
+  @media (min-width: 768px) {
+    table { table-layout: fixed; }
+    :is(th, td) { padding: 1.75rem 2.5rem 1.75rem 0; }
+    :is(th, td):last-child { padding-right: 0; }
+    thead th { padding-block: 0 1rem; color: var(--lime); font-weight: 800; }
+  }
+
+  /* ---------- Platforms ---------- */
+  .platforms h2 { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .platforms ul { list-style: none; margin: 0; padding: 0; border-bottom: 2px solid var(--navy); }
+  .platforms li { display: grid; gap: .35rem 2.5rem; padding-block: 1.25rem; border-top: 2px solid var(--navy); }
+  .platforms strong { font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; font-size: clamp(1.9rem, 1.4rem + 2vw, 3.25rem); line-height: 1.15; }
+  .platforms li span { font-weight: 600; font-size: 1.125rem; line-height: 1.4; }
+  .advice { margin: 1.75rem 0 0; max-width: 44rem; font-weight: 500; font-size: var(--text-lead); }
+  @media (min-width: 768px) { .platforms li { grid-template-columns: 1fr 1fr; align-items: center; } }
+
+  /* ---------- Seven steps ---------- */
+  .seven { padding-block: calc(var(--space-section) + 3rem); }
+  .seven li:last-child { --px: 7px; clip-path: var(--steps); border: 0; padding: 1.5rem; background: var(--lime); }
+  .seven li:last-child :is(p, .num) { color: var(--navy); }
+  @media (min-width: 1024px) {
+    .seven ol { grid-template-columns: repeat(4, 1fr); column-gap: 2rem; }
+    .seven li { grid-template-columns: 1fr; align-content: start; }
+    .seven li:last-child { grid-column: span 2; grid-template-columns: auto 1fr; gap: 2rem; align-content: center; padding: 1.5rem 2.5rem; }
+    .seven li:last-child .num { font-size: 9rem; }
+    .seven li:last-child p { align-self: center; font-size: 1.25rem; }
+    .seven li:last-child strong { font-size: 2rem; }
+  }
+
+  /* ---------- Speed ---------- */
+  .speed { padding-bottom: calc(var(--space-section) + 3rem); }
+  .speed .pg-split { align-items: center; row-gap: 3rem; }
+  .speed-text { margin-top: 1.75rem; color: var(--white); font-size: 1.125rem; max-width: 36rem; }
+  .speed a { color: var(--lime); font-weight: 700; text-underline-offset: .2em; }
+  .speed a:hover { color: var(--white); }
+  .mark { margin: 0; color: var(--white); font-family: var(--font-shout); text-transform: uppercase; font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem); line-height: 1; }
+  .mark span { display: block; margin-bottom: clamp(1.25rem, 2.5vw, 2.25rem); color: var(--lime); font-size: clamp(11rem, 26vw, 23rem); line-height: 1; text-box: trim-both cap alphabetic; }
+  @media (min-width: 1024px) { .mark { justify-self: end; } }
+</style>

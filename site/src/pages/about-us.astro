@@ -1,0 +1,145 @@
+---
+import '../styles/pages.css';
+import Layout from '../layouts/Layout.astro';
+import Clock from '../components/Clock.astro';
+import Cta from '../components/Cta.astro';
+import HeroArt from '../components/HeroArt.astro';
+import HeroLines from '../components/HeroLines.astro';
+import Tiles from '../components/Tiles.astro';
+import schema from '../data/schema/about-us.json';
+
+const letters = [
+  ['Design', "Every line, space and word is a decision. We make it for your client's buyers, not for a design award."],
+  ['Art', 'Art is the care in the small things, such as a clear error message or a form that feels easy.'],
+  ['Development', 'Good design has to survive real phones, slow connections and busy editors. We write clean code that other people can maintain.'],
+  ['Yield', 'Yield means the result. Calls, bookings, sales and time saved are how we judge the work.'],
+];
+---
+
+<Layout
+  title="About Our White Label Design Studio | Creative D.A.D.Y"
+  description="Meet Creative D.A.D.Y, a design and development studio in Karachi working behind the scenes for US marketing agencies. See how we work and what we believe."
+  canonical="https://www.thecreativedady.com/about-us"
+  schema={[schema]}
+>
+  <!-- 1. Hero -->
+  <section class="on-navy pg-hero" data-hero>
+    <HeroLines />
+    <div class="container pg-hero-grid">
+      <div>
+        <h1>A White Label Design and Development Studio <span>for US Agencies</span></h1>
+        <p class="pg-lead">You should know who is behind the work, even if your clients never do.</p>
+      </div>
+      <HeroArt icons={['design', 'code', 'label', 'agency']} />
+    </div>
+  </section>
+
+  <!-- 2. Who -->
+  <section class="section on-lime pg-slab pg-slab--end pg-what">
+    <div class="container">
+      <h2>Who Is Creative D.A.D.Y?</h2>
+      <p class="pg-say"><strong>Creative D.A.D.Y is a design and development studio in Karachi, Pakistan, that builds websites, automations and search foundations for US marketing agencies.</strong></p>
+      <div class="pg-more reveal">
+        <p>We stay behind the scenes. Your agency owns the client, the brand and the result.</p>
+        <p>We offer three services on purpose. We do not run ads or manage social media, so we do not compete with the work your agency already sells.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The four letters -->
+  <section class="section on-navy letters">
+    <div class="container">
+      <h2>What Do the <span class="hl-lime">Four Letters</span> Mean?</h2>
+      <ul class="reveal">
+        {letters.map(([name, text]) => (
+          <li>
+            <span class="big" aria-hidden="true">{name[0]}</span>
+            <div>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. AI. The tile panel holds the place of the real studio photo. -->
+  <section class="section on-violet pg-slab pg-slab--end ai">
+    <div class="container pg-split">
+      <div class="reveal">
+        <h2>Where Do We <span class="hl-lime">Use AI?</span></h2>
+        <p class="ai-text">We use AI to write and check code faster, create test versions and automate repeated tasks. We do not use it to invent a client's brand or choose their layout. People lead strategy and design on every project.</p>
+      </div>
+      <Tiles class="ai-art" rows={['1t rt ot 3t ht', 'ht 4t 2t dt rt', 'rt 1t dt ot 4t', 'ot 3t rt 1t 2t']} />
+    </div>
+  </section>
+
+  <!-- 5. Working across the time difference -->
+  <section class="section on-navy far">
+    <div class="container pg-split">
+      <div class="reveal">
+        <h2>How Does Working With an <span class="hl-lime">Overseas Team</span> Feel?</h2>
+        <div class="far-text">
+          <p>It should feel simple. You get one written scope, one fixed quote and one place for feedback. Our office is open Monday to Friday, 10 AM to 7 PM Karachi time, and calls are booked for the US Eastern morning.</p>
+          <p>Karachi is 10 hours ahead of New York in winter and 9 hours ahead in summer. That suits feedback sent at the end of your day. It does not suit same-minute replies in your afternoon, and we would rather tell you that now.</p>
+        </div>
+      </div>
+      <div class="dials reveal" role="group" aria-label="The time now in New York and Karachi">
+        <Clock city="New York" zone="America/New_York" hour={9} time="9:00 AM" />
+        <Clock city="Karachi" zone="Asia/Karachi" hour={7} time="7:00 PM" night ahead />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Final call to action -->
+  <section class="section on-lime pg-slab pg-slab--end pg-final">
+    <div class="container pg-split">
+      <h2>See If We Are a <span class="hl-violet">Good Fit</span></h2>
+      <div class="pg-final-side">
+        <p>If we are not the right partner for your agency, we will tell you.</p>
+        <div class="btn-row">
+          <Cta href="/contact-us" label="Book a partner call" hover="Let’s talk" />
+          {/* Hidden until the Work page is built: <Cta quiet href="/work" label="See our work" hover="Take a look" /> */}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/titles.ts';
+  import '../scripts/clocks.ts';
+</script>
+
+<style>
+  /* The name, spelled out: each letter stands on its own meaning */
+  .letters { padding-block: calc(var(--space-section) + 3rem); }
+  .letters h2 { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .letters ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 2rem; }
+  .letters li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.25rem; align-items: start; }
+  .big { font-family: var(--font-shout); color: var(--white); font-size: 8rem; line-height: 1; text-box: trim-both cap alphabetic; transition: color .2s ease; }
+  .letters li:last-child .big, .letters li:hover .big { color: var(--lime); }
+  .letters h3 { margin: 0 0 .5rem; font-size: 1.5rem; }
+  .letters p { margin: 0; }
+  @media (min-width: 640px) { .letters ul { grid-template-columns: 1fr 1fr; row-gap: 3rem; } }
+  @media (min-width: 1024px) {
+    .letters ul { grid-template-columns: repeat(4, 1fr); }
+    .letters li { grid-template-columns: 1fr; gap: 1.75rem; align-content: start; }
+    .big { font-size: clamp(17rem, 27vw, 23rem); }
+    .letters li > div { border-top: 2px solid var(--navy-line); padding-top: 1.25rem; }
+  }
+
+  .ai { padding-bottom: calc(var(--space-section) + 3rem); }
+  .ai .pg-split { align-items: center; }
+  .ai-text { margin-top: 1.75rem; color: var(--white); font-size: var(--text-lead); max-width: 34rem; }
+  .ai :global(.ai-art) { --tone: var(--violet-dark); width: 100%; }
+
+  .far { padding-block: calc(var(--space-section) + 3rem); }
+  .far .pg-split { align-items: center; row-gap: 3rem; }
+  /* the clocks, on black: lime rims and white words */
+  .far :global(.clock .rim) { fill: var(--lime); }
+  .far :global(.clock p) { color: var(--white); }
+  .far-text { margin-top: 1.75rem; max-width: 36rem; font-size: 1.0625rem; }
+  .dials { width: 100%; max-width: 32rem; margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 4vw, 2.5rem); }
+</style>

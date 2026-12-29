@@ -1,0 +1,87 @@
+/* Shared by the inner pages (About, Contact and the ones to come). The homepage does not load this file.
+   Sections are full-width slabs; a coloured slab starts, and can end, in a row of pixels like the rims of the CD glasses. */
+
+/* --slab is the slab's colour. .pg-slab draws the pixel row on top; add .pg-slab--end when a black section follows. */
+.pg-slab { --sq: 10px; background: var(--slab); }
+.pg-slab.on-lime { --slab: var(--lime); }
+.pg-slab.on-violet { --slab: var(--violet); }
+@media (min-width: 768px) { .pg-slab { --sq: 16px; } }
+.pg-slab::before, .pg-slab--end::after {
+  --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 3' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M0 2h1v1h-1zM1 1h1v2h-1zM2 1h1v2h-1zM3 2h1v1h-1zM6 2h1v1h-1zM7 0h1v3h-1zM8 1h1v2h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 1h1v2h-1zM13 0h1v3h-1zM14 0h1v3h-1zM15 2h1v1h-1zM17 2h1v1h-1zM18 1h1v2h-1zM19 2h1v1h-1zM23 2h1v1h-1zM24 0h1v3h-1zM25 1h1v2h-1zM26 1h1v2h-1zM27 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 1h1v2h-1zM32 0h1v3h-1zM33 2h1v1h-1zM36 1h1v2h-1zM37 2h1v1h-1zM38 2h1v1h-1z'/%3E%3C/svg%3E");
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 2px); height: calc(3 * var(--sq)); pointer-events: none;
+  background: var(--slab);
+  -webkit-mask: var(--edge) 50% 100% / calc(40 * var(--sq)) 100% repeat-x; mask: var(--edge) 50% 100% / calc(40 * var(--sq)) 100% repeat-x;
+  clip-path: inset(1px 0 0); /* trims the hairline a scaled strip can leave along its outer edge */
+}
+.pg-slab--end::after { bottom: auto; top: calc(100% - 2px); transform: scale(-1); }
+
+/* Page opening: the header is see-through on top of it */
+.pg-hero { position: relative; isolation: isolate; padding-top: calc(var(--header-h) + clamp(1.75rem, 4vw, 3.25rem)); padding-bottom: clamp(4.25rem, 7vw, 6rem); overflow: hidden; }
+.pg-hero h1 {
+  margin: 0; color: var(--white); font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; letter-spacing: 0;
+  font-size: clamp(2.5rem, 1.5rem + 3.3vw, 4.5rem); line-height: 1.06;
+}
+.pg-hero h1 > span { color: var(--lime); }
+.pg-lead { margin: 0; color: var(--white); font-weight: 500; letter-spacing: -.015em; line-height: 1.4; font-size: clamp(1.125rem, 1.05rem + .4vw, 1.375rem); max-width: 36rem; }
+
+/* Words on the left, the icons (components/HeroArt.astro) on the right;
+   on phones the icons come first, as the studio does on the homepage */
+.pg-hero-grid { display: grid; gap: 2.5rem; }
+@media (max-width: 899px) { .pg-hero-grid .art { order: -1; } }
+/* the menu links get the homepage's dark frame, so they stay readable over the lines */
+@media (min-width: 1024px) { body:has(.pg-hero) .site-header.at-top .nav ul { --face: var(--navy); --line: #3d3d3d; }
+  /* and the button a black edge, for widths where a line passes behind it */
+  body:has(.pg-hero) .site-header.at-top .nav-cta .cta-in { box-shadow: 0 0 0 6px var(--navy); }
+}
+.pg-hero-grid .btn-row { margin-top: clamp(1.25rem, 2vw, 1.75rem); }
+.pg-hero-grid .pg-lead { margin-top: clamp(1rem, 1.6vw, 1.5rem); }
+@media (min-width: 900px) {
+  .pg-hero-grid { grid-template-columns: minmax(0, 1fr) clamp(12rem, 19vw, 16rem); align-items: center; column-gap: 3rem; }
+}
+
+.pg-split { display: grid; gap: 1.75rem; }
+.pg-split h2 { margin: 0; }
+.pg-split p:last-child { margin-bottom: 0; }
+@media (min-width: 1024px) { .pg-split { grid-template-columns: 1fr 1fr; column-gap: 4rem; } }
+
+/* A definition in large type, with the rest of the answer under a line */
+.pg-what h2 { margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+.pg-say { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1.9vw, 2.75rem); line-height: 1.22; letter-spacing: -.025em; max-width: 26em; }
+.pg-say strong { font-weight: 800; }
+.pg-more { margin-top: clamp(2rem, 4vw, 3.5rem); padding-top: 1.5rem; border-top: 2px solid var(--navy); display: grid; gap: 1rem 4rem; font-size: 1.125rem; }
+.pg-more p { margin: 0; max-width: 36rem; }
+@media (min-width: 768px) { .pg-more { grid-template-columns: 1fr 1fr; } }
+
+/* The closing call to action */
+.pg-final { margin-bottom: 3rem; }
+.section.pg-final h2 { font-size: clamp(2.75rem, 1.5rem + 4.6vw, 5.5rem); }
+.pg-final-side { align-self: end; }
+.pg-final-side p { margin-bottom: 1.75rem; font-weight: 500; font-size: clamp(1.25rem, 1.1rem + .7vw, 1.625rem); line-height: 1.4; letter-spacing: -.015em; }
+
+/* A checklist beside its title */
+.pg-list { padding-block: calc(var(--space-section) + 3rem); }
+.pg-list-grid { display: grid; gap: 2rem; }
+.pg-list h2 { margin: 0; }
+.pg-list ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--navy-line); }
+.pg-list li { display: grid; grid-template-columns: 1.75rem 1fr; gap: 1.1rem; align-items: start; padding-block: 1.2rem; border-top: 1px solid var(--navy-line); }
+.pg-list li svg { width: 1.75rem; margin-top: .1rem; fill: none; stroke: var(--lime); stroke-width: 3; stroke-linecap: square; }
+.pg-list p { margin: 0; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.4; }
+.pg-list strong { color: var(--white); font-weight: 800; }
+@media (min-width: 1024px) {
+  .pg-list-grid { grid-template-columns: 1fr 1.4fr; column-gap: 4rem; align-items: start; }
+  .pg-list h2 { position: sticky; top: calc(var(--header-h) + 2rem); }
+}
+
+/* Numbered steps, three in a row */
+.pg-steps { padding-bottom: calc(var(--space-section) + 3rem); }
+.pg-steps h2 { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.pg-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem 2.5rem; }
+.pg-steps li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1.25rem; align-items: start; border-top: 2px solid rgb(255 255 255 / .35); padding-top: 1.5rem; }
+.pg-steps .num { font-family: var(--font-shout); color: var(--lime); font-size: 5rem; line-height: 1; text-box: trim-both cap alphabetic; }
+.pg-steps p { margin: 0; color: var(--white); font-size: 1.0625rem; }
+.pg-steps strong { display: block; margin-bottom: .3rem; font-weight: 800; font-size: 1.375rem; letter-spacing: -.015em; line-height: 1.2; }
+@media (min-width: 640px) { .pg-steps ol { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .pg-steps ol { grid-template-columns: repeat(3, 1fr); row-gap: 3rem; } .pg-steps .num { font-size: 6.5rem; } .pg-steps li { grid-template-columns: 4.25rem 1fr; } }
+
+/* the narrowest phones: long words such as "Recommendations" still fit the line */
+@media (max-width: 359px) { :root { --text-h2: 2.2rem; } }

@@ -1,0 +1,42 @@
+---
+// The homepage hero's two broad lines for the inner pages: down from the top, round a quarter turn and off to the right,
+// behind the icons and clear of the words. Same colours, widths and motion as the homepage (scripts/studio/walk.js).
+// Put it straight inside a .pg-hero section.
+---
+<svg class="hero-lines" data-hero-lines aria-hidden="true"><path pathLength="1" /><path pathLength="1" /></svg>
+
+<script>
+  const svg = document.querySelector<SVGElement>('[data-hero-lines]');
+  const hero = svg?.closest<HTMLElement>('.pg-hero');
+  const words = hero ? [...hero.querySelectorAll<HTMLElement>('h1, .pg-lead, .btn')] : [];
+
+  if (svg && hero && words.length) {
+    const draw = () => {
+      const box = hero.getBoundingClientRect(), W = box.width, H = box.height, wide = innerWidth >= 900;
+      // where the words end on the right, line by line
+      const right = Math.max(...words.flatMap((el) => { const r = document.createRange(); r.selectNodeContents(el); return (el.matches('.btn') ? [el.getBoundingClientRect()] : [...r.getClientRects()]).map((q) => q.right - box.left); }));
+      const band = wide ? Math.min(W * 0.068, 124) : Math.min(W * 0.13, 72);
+      const x0 = wide ? right + 28 : W * 0.35 + band;
+      // the foot of the lines: near the bottom of the opening, or just above the title on phones, where the icons come first
+      const base = wide ? H - Math.min(band, parseFloat(getComputedStyle(hero).paddingBottom) / 2) : words[0].getBoundingClientRect().top - box.top - 20;
+      const inner = band * (wide ? 0.9 : 0.5);
+      svg.querySelectorAll('path').forEach((p, i) => {
+        const x = x0 + band * (i + 0.5), rad = inner + band * (1.5 - i), y = base - band * (i + 0.5);
+        p.setAttribute('d', `M${x} ${-H * 0.1}V${y - rad}A${rad} ${rad} 0 0 0 ${x + rad} ${y}H${W * 1.1}`);
+        p.style.strokeWidth = `${band + 1}px`;
+      });
+    };
+    draw();
+    svg.getBoundingClientRect(); // settle the undrawn state first, so the lines draw themselves in
+    svg.classList.add('is-drawn');
+    new ResizeObserver(draw).observe(hero);
+    document.fonts.ready.then(draw);
+  }
+</script>
+
+<style>
+  .hero-lines { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; fill: none; pointer-events: none; }
+  path { stroke: var(--violet); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s cubic-bezier(.65, 0, .35, 1) .15s; }
+  path + path { stroke: var(--lime); transition-delay: .27s; }
+  .is-drawn path { stroke-dashoffset: 0; }
+</style>

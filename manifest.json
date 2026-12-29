@@ -1,0 +1,72 @@
+{
+  "manifestVersion": 3,
+  "name": "Creative D.A.D.Y",
+  "namespace": "CreativeDady",
+  "files": [
+    "accessibility.md",
+    "components/Breadcrumbs/README.md",
+    "components/Button/README.md",
+    "components/CTABand/README.md",
+    "components/Card/README.md",
+    "components/FAQ/README.md",
+    "components/Footer/README.md",
+    "components/FormField/README.md",
+    "components/Header/README.md",
+    "components/Hero/README.md",
+    "components/bundle.css",
+    "fonts/anton-latin-400-normal.woff2",
+    "fonts/figtree-latin-wght-normal.woff2",
+    "performance.md",
+    "seo.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Breadcrumbs",
+      "group": "Navigation",
+      "summary": "The trail from the home page to the current page, shown under the header on every inner page and paired with BreadcrumbList structured data."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "The one call-to-action control: .btn on an when it goes somewhere, on a when it does something on the page."
+    },
+    {
+      "name": "CTABand",
+      "group": "Sections",
+      "summary": "The closing call to action that sits above the footer on most pages: a heading, one line of reassurance and two actions on a color-secondary-light panel."
+    },
+    {
+      "name": "Card",
+      "group": "Content",
+      "summary": "A linked content card for services, case studies and blog posts, laid out in a .card-grid."
+    },
+    {
+      "name": "FAQ",
+      "group": "Content",
+      "summary": "An accordion of questions and answers built on native and : no JavaScript, keyboard-accessible by default, and the answers stay in the HTML where Google can re…"
+    },
+    {
+      "name": "Footer",
+      "group": "Navigation",
+      "summary": "The site footer on color-dark: the business name and contact details in an , crawlable link columns to every service, and the legal line."
+    },
+    {
+      "name": "FormField",
+      "group": "Forms",
+      "summary": "A labelled input with optional hint and error text: the building block of every contact, audit-request and project-brief form."
+    },
+    {
+      "name": "Header",
+      "group": "Navigation",
+      "summary": "The sticky site header: logo, crawlable main navigation, phone link, one CTA, and a mobile menu button below 1024px."
+    },
+    {
+      "name": "Hero",
+      "group": "Sections",
+      "summary": "The top section of a landing page: the page's single h1, a lead, one primary and one secondary action, short proof points, and the LCP image."
+    }
+  ],
+  "assetGroups": []
+}

@@ -1,0 +1,206 @@
+---
+import '../styles/pages.css';
+import Layout from '../layouts/Layout.astro';
+import Faq from '../components/Faq.astro';
+import HeroArt from '../components/HeroArt.astro';
+import HeroLines from '../components/HeroLines.astro';
+import schema from '../data/schema/contact-us.json';
+import { choices, MAX_PROJECT, MAX_TEXT, nda, project, text, TRAP } from '../data/partner-form';
+
+const EMAIL = 'info@thecreativedady.com';
+
+const steps = [
+  ['We read it', " and look at your agency's website."],
+  ['We sign your NDA', ' if you need one before sharing details.'],
+  ['We talk.', ' A short call to understand the project.'],
+  ['We write it down.', ' You get a scope, a fixed price and a schedule.'],
+];
+
+const faqs = [
+  ['Do I have to name my client?', 'No. A general description, such as "a roofing company in Texas", is enough for a first call.'],
+  ['Do I need a full brief?', 'No. A few lines about the job are enough. We will ask for the rest.'],
+  ['Can we begin with a test project?', 'Yes, and we suggest it. Choose something small, real and easy to judge.'],
+];
+---
+
+<Layout
+  title="Book a White Label Partner Call | Creative D.A.D.Y"
+  description="Talk to Creative D.A.D.Y about white label web design, AI automation or AI-search SEO for your agency's clients. Send a brief or book a free partner call."
+  canonical="https://www.thecreativedady.com/contact-us"
+  schema={[schema]}
+>
+  <!-- 1. Hero -->
+  <section class="on-navy pg-hero open" data-hero>
+    <HeroLines />
+    <div class="container pg-hero-grid">
+      <div>
+        <h1>Book a White Label <span>Partner Call</span></h1>
+        <p class="pg-lead">Tell us what your agency sells and where delivery gets stuck. A person from our team will read your message and reply.</p>
+      </div>
+      <HeroArt icons={['calendar', 'phone', 'chat', 'label']} />
+    </div>
+  </section>
+
+  <!-- 2. Form -->
+  <section class="section on-navy ask">
+    <div class="container ask-grid">
+      <h2>What Does <span class="hl-lime">Your Agency</span> Need?</h2>
+
+      <form class="sheet stepped" data-partner-form action="/api/contact" method="post">
+        {text.map((f) => (
+          <div class:list={['field', f.id]}>
+            <label for={f.id}>{f.label} <small>(required)</small></label>
+            <input id={f.id} name={f.name} type={f.type} autocomplete={f.autocomplete} maxlength={MAX_TEXT} required aria-describedby={`${f.id}-error`} data-error={f.error} />
+            <p class="error" id={`${f.id}-error`} hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 16.5v.5" /></svg><span></span></p>
+          </div>
+        ))}
+
+        {choices.map((c) => (
+          <fieldset>
+            <legend>{c.label} <small>{c.hint}</small></legend>
+            <div class="chips">
+              {c.options.map((o) => <label class:list={['chip', c.type]}><input type={c.type} name={c.name} value={o} /><span>{o}</span></label>)}
+            </div>
+          </fieldset>
+        ))}
+
+        <div class="field">
+          <label for="project">What is the project or problem? <small>(required)</small></label>
+          <textarea id={project.id} name={project.name} rows="5" maxlength={MAX_PROJECT} required aria-describedby={`${project.id}-error`} data-error={project.error}></textarea>
+          <p class="error" id="project-error" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 16.5v.5" /></svg><span></span></p>
+        </div>
+
+        <fieldset>
+          <legend>{nda.label}</legend>
+          <div class="chips">
+            {nda.options.map((o) => <label class="chip radio"><input type="radio" name={nda.name} value={o} /><span>{o}</span></label>)}
+          </div>
+        </fieldset>
+
+        {/* A trap for robots: people never see or reach this box */}
+        <div class="trap" aria-hidden="true"><label>{TRAP}<input type="text" name={TRAP} tabindex="-1" autocomplete="off" /></label></div>
+
+        <div class="send">
+          <button class="btn cta" type="submit" data-cta>
+            <span class="cta-in">
+              <span class="cta-flood" aria-hidden="true"></span>
+              <span class="cta-words"><span class="cta-a">Send my request</span><span class="cta-b" aria-hidden="true">Let’s talk</span></span>
+              <span class="cta-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+            </span>
+          </button>
+          <p class="fine">You do not need to name your client here. We use your details only to reply to you.</p>
+          <p class="status" data-status="sent" tabindex="-1" hidden></p>
+          <p class="status bad" data-status="failed" tabindex="-1" hidden><span data-why></span> Your answers are still in the form. You can try again, or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. What happens next -->
+  <section class="section on-lime pg-slab next">
+    <div class="container">
+      <h2>What Happens After You <span class="hl-violet">Send the Form?</span></h2>
+      <ol class="reveal">
+        {steps.map(([t, d], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><p><strong>{t}</strong>{d}</p></li>)}
+      </ol>
+      <p class="free">The call is free and there is no pressure to continue.</p>
+    </div>
+  </section>
+
+  <!-- 4. Contact details -->
+  <section class="section on-violet pg-slab pg-slab--end reach">
+    <div class="container">
+      <h2>Other Ways to <span class="hl-lime">Reach Us</span></h2>
+      <dl class="reveal">
+        <div class="wide"><dt>Email</dt><dd class="loud"><a href={`mailto:${EMAIL}`}>info@<wbr />thecreativedady.com</a></dd></div>
+        <div class="wide"><dt>Phone and WhatsApp</dt><dd class="loud"><a href="tel:+923061109291">+92 306 1109291</a></dd></div>
+        <div><dt>Studio</dt><dd>Park Avenue, Suite 714, Shahrah-e-Faisal, Karachi 75400, Pakistan</dd></div>
+        <div><dt>Hours</dt><dd>Monday to Friday, 10 AM to 7 PM Karachi time. US calls are booked for the Eastern morning.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <Faq items={faqs}>Before You <span class="hl-lime">Get in Touch</span></Faq>
+</Layout>
+
+<script>
+  import '../scripts/titles.ts';
+  import '../scripts/partner-form.ts';
+</script>
+
+<style>
+  .open { padding-bottom: clamp(3rem, 6vw, 5rem); }
+
+  /* ---------- Form: a dark sheet in a lime frame with the pixel corners ---------- */
+  .ask { padding-top: 0; padding-bottom: calc(var(--space-section) + 3rem); }
+  .ask-grid { display: grid; gap: 2rem; }
+  .ask h2 { margin: 0; }
+  .sheet { --px: 9px; color-scheme: dark; position: relative; isolation: isolate; background: var(--lime); clip-path: var(--steps); padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem); display: grid; gap: 2rem 1.5rem; color: var(--white); min-width: 0; }
+  .sheet::before { content: ""; position: absolute; inset: 3px; z-index: -1; clip-path: var(--steps); background: var(--navy-2); }
+  @media (min-width: 640px) { .sheet { grid-template-columns: 1fr 1fr; } .sheet > :not(.name, .email) { grid-column: 1 / -1; } }
+  @media (min-width: 1024px) {
+    .ask-grid { grid-template-columns: 1fr 1.7fr; column-gap: 4rem; align-items: start; }
+    .ask h2 { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+  .field, fieldset { min-width: 0; }
+  .field label, legend { display: block; padding: 0; margin-bottom: .6rem; font-weight: 800; font-size: 1.0625rem; line-height: 1.3; }
+  small { font-weight: 500; font-size: .9375rem; color: var(--muted-dark); }
+  .field input, textarea {
+    display: block; width: 100%; min-height: 3.25rem; padding: .75rem 1rem; border: 2px solid #8a8a8a; border-radius: 4px;
+    background: var(--navy); color: var(--white); font: 500 1.0625rem/1.5 var(--font-body);
+  }
+  textarea { resize: vertical; }
+  .field :is(input, textarea):hover { border-color: var(--white); }
+  [aria-invalid="true"] { border-color: #ff9d92 !important; }
+  .error { display: flex; align-items: flex-start; gap: .5rem; margin: .5rem 0 0; color: #ff9d92; font-weight: 600; line-height: 1.4; }
+  .error[hidden] { display: none; }
+  .error svg { flex: none; width: 1.25rem; margin-top: .1rem; fill: none; stroke: currentColor; stroke-width: 2.2; }
+
+  fieldset { border: 0; margin: 0; padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .chip { position: relative; display: inline-flex; align-items: center; gap: .65rem; min-height: 3rem; padding: .5rem 1.1rem .5rem .9rem; border: 2px solid #8a8a8a; border-radius: 4px; font-weight: 600; line-height: 1.25; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+  .chip:hover { border-color: var(--white); }
+  .chip:has(:checked) { background: var(--lime); border-color: var(--lime); color: var(--navy); }
+  .chip:has(:focus-visible) { outline: 3px solid var(--white); outline-offset: 3px; }
+  .chip input { flex: none; appearance: none; width: 1.15rem; height: 1.15rem; margin: 0; color: inherit; border: 2px solid currentColor; border-radius: 2px; background: transparent; outline: none; }
+  .chip.radio input { border-radius: 99px; }
+  .chip input:checked { background: var(--navy); box-shadow: inset 0 0 0 3px var(--lime); }
+
+  .send { display: grid; justify-items: start; gap: 1rem; }
+  .send p { margin: 0; }
+  .fine { font-size: .9375rem; color: var(--muted-dark); }
+  .trap { position: absolute; left: -200vw; width: 1px; height: 1px; overflow: hidden; }
+  [aria-busy="true"] .cta { opacity: .6; cursor: progress; }
+  .status.bad { background: none; border: 2px solid #ff9d92; color: var(--white); --ring: var(--lime); }
+  .status.bad a { color: var(--lime); }
+  .status { padding: 1rem 1.25rem; background: var(--lime); color: var(--navy); --ring: var(--white); font-weight: 600; }
+
+  /* ---------- Steps ---------- */
+  .next { padding-bottom: calc(var(--space-section) + 3rem); }
+  .next h2 { max-width: 14em; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .next ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem 2rem; }
+  .next li { display: grid; grid-template-columns: 3.5rem 1fr; align-items: center; gap: 1rem; border-top: 2px solid var(--navy); padding-top: 1.5rem; }
+  .next li p { margin: 0; font-size: 1.125rem; line-height: 1.45; }
+  .next strong { font-weight: 800; }
+  .num { font-family: var(--font-shout); font-size: 4rem; line-height: 1; text-box: trim-both cap alphabetic; }
+  .free { margin: clamp(2rem, 4vw, 3rem) 0 0; font-weight: 700; font-size: var(--text-lead); }
+  @media (min-width: 640px) { .next ol { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) {
+    .next ol { grid-template-columns: repeat(4, 1fr); }
+    .next li { grid-template-columns: 1fr; gap: 1.5rem; align-content: start; }
+    .num { font-size: 8rem; }
+  }
+
+  /* ---------- Contact details ---------- */
+  .reach h2 { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .reach dl { margin: 0; display: grid; gap: 1.75rem 4rem; }
+  .reach dl > div { border-top: 2px solid rgb(255 255 255 / .35); padding-top: 1.1rem; }
+  .reach dt { font-weight: 800; color: var(--lime); }
+  .reach dd { margin: .25rem 0 0; color: var(--white); font-size: 1.125rem; max-width: 30rem; }
+  .reach .loud { max-width: none; font-family: var(--font-shout); text-transform: uppercase; font-size: clamp(1.75rem, .9rem + 3.6vw, 4.25rem); line-height: 1.2; }
+  .loud a { text-decoration: none; }
+  .loud a:hover { color: var(--lime); }
+  @media (min-width: 768px) { .reach dl { grid-template-columns: 1fr 1fr; } .reach .wide { grid-column: 1 / -1; } }
+
+</style>

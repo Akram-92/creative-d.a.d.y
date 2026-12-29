@@ -1,0 +1,66 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="footer on-navy">
+  <div class="container grid">
+    <div>
+      <span class="word mark" data-logo data-text="/images/creative-D.A.D.Y-logo-27-2-light-text.svg">
+        <img src="/images/creative-D.A.D.Y-logo-27-2-light.svg" alt="Creative D.A.D.Y" width="1248" height="157" loading="lazy" decoding="async" />
+        <canvas aria-hidden="true"></canvas>
+      </span>
+      <p class="tag">White label builds for US marketing agencies.</p>
+    </div>
+    <address>
+      <strong>Creative D.A.D.Y</strong><br />
+      Park Avenue, Suite # 714, Shahrah-e-Faisal,<br />
+      Block 6 P.E.C.H.S., Karachi 75400, Pakistan<br />
+      <a href="tel:+923061109291">+92 306 1109291</a><br />
+      <a href="mailto:info@thecreativedady.com">info@thecreativedady.com</a>
+    </address>
+    <nav aria-label="Services">
+      <p class="col-title">Services</p>
+      <ul>
+        <li><a href="/white-label-web-design/">White label web design</a></li>
+        <li><a href="/white-label-web-design/landing-page-design">White label landing pages</a></li>
+        <li><a href="/white-label-ai-automation/">White label AI integration</a></li>
+        <li><a href="/white-label-ai-search-optimization/">GEO-ready web development</a></li>
+        <li><a href="/white-label-ai-automation/lead-capture-forms">Interactive lead-gen tools</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Work with us">
+      <p class="col-title">Work with us</p>
+      <ul>
+        <li><a href="/white-label-partner-program">Partner program</a></li>
+        <li><a href="/agencies/ppc-agencies">For PPC agencies</a></li>
+        <li><a href="/agencies/seo-agencies">For SEO agencies</a></li>
+        <li><a href="/agencies/web-design-agencies">For design agencies</a></li>
+        <li><a href="/client-industries">Client industries</a></li>
+        {/* Hidden until the Work page is built: <li><a href="/work">Our work</a></li> */}
+      </ul>
+    </nav>
+  </div>
+  <div class="container legal">
+    <p>© {year} Creative D.A.D.Y. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .footer { padding: 4.5rem 0 2rem; border-top: 1px solid var(--navy-line); }
+  .grid { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  @media (min-width: 1100px) { .grid { grid-template-columns: 1.1fr 1.4fr 1fr 1fr; } }
+  .word { width: min(100%, 20rem); margin-bottom: 1.25rem; }
+  /* the logo's glasses are drawn live over the lettering-only file (src/scripts/logo.ts) */
+  .mark { position: relative; display: block; }
+  .mark img { display: block; width: 100%; height: auto; }
+  .mark canvas { display: none; position: absolute; left: -4%; top: -40%; width: 34%; height: 180%; pointer-events: none; }
+  .mark:global(.is-live) canvas { display: block; }
+  .tag { max-width: 22rem; }
+  address { font-style: normal; line-height: 1.8; }
+  address strong { color: var(--white); }
+  .col-title { color: var(--white); font-weight: 800; margin-bottom: .5rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { color: var(--muted-dark); text-underline-offset: .2em; display: inline-block; padding-block: .3rem; }
+  nav a { text-decoration: none; }
+  a:hover { text-decoration: underline; color: var(--lime); }
+  .legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--navy-line); font-size: .875rem; }
+</style>

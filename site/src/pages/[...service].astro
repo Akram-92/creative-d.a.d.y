@@ -1,0 +1,84 @@
+---
+// The service and agency pages. Words: data/services/*.md. Looks: data/service-looks.ts.
+// (White Label Web Design has its own file, white-label-web-design/index.astro.)
+import '../styles/pages.css';
+import Layout from '../layouts/Layout.astro';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import FolderCards from '../components/FolderCards.astro';
+import HeroArt from '../components/HeroArt.astro';
+import HeroLines from '../components/HeroLines.astro';
+import ServiceSection from '../components/ServiceSection.astro';
+import { looks } from '../data/service-looks';
+import { inline, readPage } from '../data/service-md';
+
+export const getStaticPaths = () => Object.keys(looks).map((service) => ({ params: { service } }));
+
+const path = Astro.params.service!, name = path.split('/').pop()!;
+const page = readPage(name), look = looks[path];
+const schemas = import.meta.glob('../data/schema/*.json', { import: 'default', eager: true }) as Record<string, object>;
+const schema = schemas[`../data/schema/${name}.json`];
+
+// Stop the build if the text and the look no longer match, rather than show a page with a piece missing.
+const fail = (why: string) => { throw new Error(`${path}: ${why}`); };
+if (new URL(page.url).pathname.replace(/\/$/, '') !== `/${path}`) fail(`the text is for ${page.url}`);
+if (!schema) fail('no schema file');
+if (page.sections.length !== look.sections.length) fail(`${page.sections.length} sections in the text, ${look.sections.length} in the look`);
+if (look.marks.length !== page.sections.length + 3) fail('one highlight is needed for each heading');
+
+const mark = (title: string, i: number, tag: string) => {
+  const part = look.marks[i], at = title.toLowerCase().lastIndexOf(part.toLowerCase());
+  if (at < 0) fail(`"${part}" is not in "${title}"`);
+  return `${title.slice(0, at)}${tag}${title.slice(at, at + part.length)}</span>${title.slice(at + part.length)}`;
+};
+const color = (tone: string) => `<span class="hl-${tone === 'L' ? 'violet' : 'lime'}">`;
+const n = page.sections.length;
+
+const cardsOf = (i: number) => page.sections[i].items.map(({ title, text }, k) => {
+  const [icon, sample] = look.sections[i].cards![k] ?? fail(`no picture for "${title}"`);
+  const [, body, more] = text.match(/^(.*?)\s*((?:See|Part of our) \[.+)?$/s)!;
+  // "**Clients.** … **What to sell.** …": each label starts a line of its own
+  const parts = body.split(/(?=\*\*[^*]+\.\*\* )/);
+  return { icon, sample, title, text: parts.length > 1 ? parts.map((p) => `<span class="part">${inline(p)}</span>`).join(' ') : inline(body), more: more && inline(more) };
+});
+---
+<Layout title={page.title} description={page.description} canonical={page.url} schema={[schema]}>
+  <section class="on-navy pg-hero" data-hero>
+    <HeroLines />
+    <div class="container pg-hero-grid">
+      <div>
+        <h1 set:html={mark(page.h1, 0, '<span>')} />
+        <p class="pg-lead" set:html={inline(page.lead)} />
+        <div class="btn-row"><Cta href={page.button.href} label={page.button.label} hover="Let’s talk" /></div>
+      </div>
+      <HeroArt icons={look.icons} />
+    </div>
+  </section>
+
+  {page.sections.map((s, i) => {
+    const heading = mark(s.title, i + 1, color(look.sections[i].tone));
+    return s.items.length
+      ? <FolderCards items={cardsOf(i)}><Fragment set:html={heading} /></FolderCards>
+      : <ServiceSection s={s} look={look.sections[i]} heading={heading} first={i === 0} next={look.sections[i + 1]?.tone ?? 'N'} />;
+  })}
+
+  <Faq items={page.faq.items.map((q) => [q.title, inline(q.text)])}><Fragment set:html={mark(page.faq.title, n + 1, color('N'))} /></Faq>
+
+  <section class="section on-lime pg-slab pg-slab--end pg-final">
+    <div class="container pg-split">
+      <h2 set:html={mark(page.final.title, n + 2, color('L'))} />
+      <div class="pg-final-side">
+        {page.final.paras.map((p) => <p set:html={inline(p)} />)}
+        <div class="btn-row"><Cta href={page.button.href} label={page.button.label} hover="Let’s talk" /></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/titles.ts';
+</script>
+
+<style>
+  .pg-final-side :global(p a) { color: inherit; font-weight: 700; text-underline-offset: .2em; }
+</style>
