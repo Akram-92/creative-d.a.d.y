@@ -153,17 +153,16 @@ export async function startWalk(root, intro = false) {
   // draw only while the stage is on screen
   let visible = true, current = null;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
-  let slow = 0, seen = 0, last = 0, easing = true;
+  let slow = 0, seen = 0, last = 0, settle = 0;
   const frame = (time) => {
     if (!visible) { last = 0; return; }
-    studio.render(time);
-    // if frames keep taking longer than 26 ms, trade a little sharpness for smoothness
-    if (easing) {
-      const ms = (time - last) * 1000;
-      if (last && ms < 250) { seen++; slow += ms > 26; }
-      last = time;
-      if (seen === 40) { if (slow > 24) easing = studio.ease(); seen = slow = 0; }
-    }
+    const drew = studio.render(time);
+    // if frames keep taking longer than 26 ms, trade a little sharpness in motion for smoothness; the first second and a half, busy with setting up, does not count
+    settle ||= time + 1.5;
+    const ms = (time - last) * 1000;
+    if (drew && last && ms < 250 && time > settle) { seen++; slow += ms > 26; }
+    last = time;
+    if (seen === 40) { if (slow > 24) studio.ease(); seen = slow = 0; }
     const now = tl.time(), l = tl.labels;
     hero.classList.toggle('off', now > 0.8); end.classList.toggle('off', now < l.end - 0.7);
     const at = now < 2 ? '' : now < l.design + 2.9 ? 'design' : now < l.code + 2.9 ? 'code' : now < l.end - 1.2 ? 'social' : '';
@@ -181,5 +180,5 @@ export async function startWalk(root, intro = false) {
     document.addEventListener('intro:open', () => gsap.to(s, { back: 0, duration: 1.8, ease: 'power3.out' }), { once: true });
   }
   await studio.prepare();
-  frame(0); gsap.ticker.add(frame); stage.classList.add('ready');
+  frame(gsap.ticker.time); gsap.ticker.add(frame); stage.classList.add('ready');
 }

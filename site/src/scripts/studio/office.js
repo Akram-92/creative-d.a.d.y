@@ -134,7 +134,8 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
   renderer.toneMapping = NeutralToneMapping; renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new Scene(); // no background: the page's shapes and bands show behind the cutaway
-  const pm = new PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; scene.environmentIntensity = 0.5; pm.dispose();
+  const reflections = () => { const pm = new PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; pm.dispose(); };
+  reflections(); scene.environmentIntensity = 0.5;
   const camera = new PerspectiveCamera(34, 1, 0.1, 400);
   scene.add(new HemisphereLight('#eef4ff', '#cfc9bd', 0.72));
   // daylight through the left-hand windows
@@ -154,9 +155,9 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
   const under = (x, z, w, d, o = 0.42) => dim(blob, w, d, x, 0.012, z, -Math.PI / 2, 0, o);
 
   // ---- shell: white-painted brick on two sides, washed boards underfoot ----
-  const brick = surf('whitebrick', { tile: 2.5, color: '#fbfaf7', rough: 0.82, relief: 0.65 }), timber = surf('plaster', { tile: 1.2, color: '#f4f2ed', rough: 0.75, relief: 0.5 });
+  const brick = surf('whitebrick', { tile: 2.5, color: '#fbfaf7', rough: 0.82, relief: 0.4 }), timber = surf('plaster', { tile: 1.2, color: '#f4f2ed', rough: 0.75, relief: 0.5 });
   add(scene, box(broad + T * 2, 0.4, deep + T * 2, 0.02), rim, midX, -0.21, midZ, false);
-  inner(broad, deep, midX, 0.002, midZ, 0, surf('ash', { tile: 2.7, color: '#efece6', rough: 0.42, relief: 0.35 }), -Math.PI / 2);
+  inner(broad, deep, midX, 0.002, midZ, 0, surf('ash', { tile: 2.7, color: '#efece6', rough: 0.5, relief: 0.2 }), -Math.PI / 2);
   const wy = [1.2, 4.3], leftWins = [[2, 4.7], [6.5, 9.2]], backWin = [5.3, 7.35];
   const hole = (a, b) => { const p = new Path(); p.moveTo(a, wy[0]); p.lineTo(a, wy[1]); p.lineTo(b, wy[1]); p.lineTo(b, wy[0]); p.closePath(); return p; };
   const slab = (a, b, y0, holes) => { const f = new Shape(); f.moveTo(a, y0); f.lineTo(b, y0); f.lineTo(b, H); f.lineTo(a, H); f.closePath(); f.holes = holes; return f; };
@@ -338,15 +339,36 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
   // p*: camera position, t*: camera target, sx/sy: shift of the picture, r*: how far each chair has rolled aside
   const state = { px: 0, py: 0, pz: 10, tx: 0, ty: 1, tz: 0, fov: 34, sx: 0, sy: 0, design: 0, code: 0, social: 0, phone: 0, r0: 0, r1: 0, r2: 0, back: 0 };
   const size = { w: 1, h: 1 }, ptr = { x: 0, y: 0 }, look = new Vector3(), roll = [1, 1, -1];
-  let shadowKey = '', detail = 1;
-  function resize(w, h) {
-    size.w = w; size.h = h; camera.aspect = w / h; shadowKey = '';
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.75 : 2) * detail); renderer.setSize(w, h, false);
+  let shadowKey = '', detail = 1, ratio = 0, stale = true, weak = false, follow = 1, pose = '', movedAt = 0, drawnAt = -1;
+  // Setting the canvas size wipes it, so that only ever happens in render(), right before the new picture is drawn.
+  function resize(w, h) { size.w = w; size.h = h; camera.aspect = w / h; shadowKey = ''; stale = true; }
+  // Pixels per CSS pixel. Phones get a full HD picture; ordinary desktop screens are drawn finer than they are, which smooths thin lines.
+  function sharp() {
+    const d = devicePixelRatio || 1, upTo = (pixels) => Math.sqrt(pixels / (size.w * size.h));
+    return small ? Math.min(d, Math.max(1.5, upTo(1920 * 1080))) : Math.max(Math.min(d, 2), Math.min(1.5, upTo(4.7e6)));
   }
+  const floor = () => Math.min(sharp(), small ? 1.25 : 1); // never softer than this, even mid-walk
+  // The near and far limits hug the room. With loose ones, thin parts such as a screen on its monitor flicker through each other from afar.
+  const bounds = [L - 0.6, R + 0.6].flatMap((x) => [-0.6, H + 0.2].flatMap((y) => [B - 0.6, F + 0.6].map((z) => new Vector3(x, y, z)))), ahead = new Vector3(), to = new Vector3();
+  function hug() {
+    ahead.copy(look).sub(camera.position).normalize(); const d = bounds.map((p) => to.copy(p).sub(camera.position).dot(ahead));
+    camera.near = Math.max(0.1, Math.min(...d) * 0.95); camera.far = Math.max(...d) * 1.05 + 1;
+  }
+  canvas.addEventListener('webglcontextrestored', () => { reflections(); shadowKey = ''; stale = true; }); // phones may drop the picture while the tab is away
+
+  // Draws one frame; returns 'moving', 'still', or '' when there was nothing to draw
   function render(t = 0) {
-    const s = state, away = Math.max(0, s.py - 5), calm = (1 - Math.max(s.r0, s.r1, s.r2) * 0.8) * (1 + away * 0.45);
+    const s = state, away = Math.max(0, s.py - 5), calm = (1 - Math.max(s.r0, s.r1, s.r2) * 0.8) * (1 + away * 0.45) * follow;
+    if (weak && follow) follow = Math.max(0, follow - 0.04); // slow graphics: the camera stops following the mouse, so the picture can stay sharp
     camera.fov = s.fov; camera.position.set(s.px + ptr.x * 0.22 * calm, s.py - ptr.y * 0.1 * calm, s.pz); look.set(s.tx, s.ty, s.tz);
     if (s.back) camera.position.lerp(look, s.back); camera.lookAt(look);
+    const now = [...camera.position.toArray(), ...look.toArray(), s.fov, s.sx, s.sy, s.design, s.code, s.social, s.phone, s.r0, s.r1, s.r2].map((v) => v.toFixed(4)).join();
+    if (now !== pose) { pose = now; movedAt = t; }
+    const moving = t - movedAt < 0.25;
+    if (!moving && !stale && weak && t - drawnAt < 0.08) return ''; // at rest, slow graphics draw fewer frames instead of coarser ones
+    drawnAt = t; hug();
+    const want = moving ? Math.max(floor(), sharp() * detail) : sharp();
+    if (stale || Math.abs(want - ratio) > 0.01) { ratio = want; stale = false; renderer.setDrawingBufferSize(size.w, size.h, ratio); }
     camera.setViewOffset(size.w, size.h, -s.sx * size.w, s.sy * size.h, size.w, size.h); over.visible = camera.position.y < H;
     stations[0].screen.draw(s.design); stations[1].screen.draw(s.code); stations[2].screen.draw(s.social); stations[2].phone.draw(s.phone);
     stations.forEach((st, i) => { const r = s[`r${i}`]; st.seat.position.set(roll[i] * (0.04 + r * 1.2), 0, 0.62 + r * 0.3); st.seat.rotation.y = roll[i] * (0.12 + r * 0.6); });
@@ -356,16 +378,14 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
     });
     // people breathe, and look around a little
     staff.forEach((p, i) => { const turn = (p.userData.look?.[0] || 0) + Math.sin(t * 0.43 + i * 1.7) * 0.45 + Math.sin(t * 0.17 + i * 3) * 0.3, nod = Math.sin(t * 0.7 + i * 2.1) * 0.22; for (const m of p.userData.faces) { m.morphTargetInfluences[0] = turn; m.morphTargetInfluences[1] = nod; } p.scale.y = 1 + Math.sin(t * 1.5 + i * 1.3) * 0.0016; });
-    glints.scale.y = Math.max(0.06, Math.min(1, Math.abs((t % 4.2) - 2) / 0.09)); // the glasses blink now and then
+    glints.scale.y = weak ? 1 : Math.max(0.06, Math.min(1, Math.abs((t % 4.2) - 2) / 0.09)); // the glasses blink now and then
     sway.forEach((l, i) => { l.rotation.z = Math.sin(t * 0.7 + i) * 0.012; });
     const key = [s.r0, s.r1, s.r2].map((v) => v.toFixed(3)) + s.phone.toFixed(2); if (key !== shadowKey) { shadowKey = key; renderer.shadowMap.needsUpdate = true; } // only when something moved
     renderer.render(scene, camera);
+    return moving ? 'moving' : 'still';
   }
-  // Lower the resolution one step for slow graphics; false once at the floor
-  function ease() {
-    const px = Math.min(devicePixelRatio || 1, small ? 1.75 : 2) * detail; if (px <= 0.75) return false;
-    detail *= Math.max(0.8, 0.75 / px); resize(size.w, size.h); return true;
-  }
+  // Frames take too long: draw the moving camera one step coarser. The resting picture always keeps its full sharpness.
+  function ease() { weak = true; detail = Math.max(floor() / sharp(), detail * 0.8); }
   // Get everything onto the graphics card in small steps, so the opening animation never freezes
   async function prepare() {
     await renderer.compileAsync(scene, camera);

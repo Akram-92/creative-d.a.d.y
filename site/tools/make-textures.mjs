@@ -107,8 +107,8 @@ await save('ash', 1024, (u, v) => {
   const w = u * 7, b = Math.floor(w), fx = w - b, vv = v + hash(b, 0, 107), len = Math.floor(vv * 2), fy = vv * 2 - len, id = hash(b, mod(len, 2), 108);
   const e = Math.min(Math.min(fx, 1 - fx) * 150, Math.min(fy, 1 - fy) * 1000), edge = step(0.6, 2.4, e);
   const grain = fbm(u, v, 224, 7, 4, 110), long = fbm(u, v, 56, 3, 4, 111), worn = fbm(u, v, 7, 7, 4, 112), dark = step(0.56, 0.78, long) * 0.5 + step(0.6, 0.8, grain) * 0.4;
-  const k = 0.93 + id * 0.1 + (worn - 0.5) * 0.14 - dark * 0.3;
-  return [mix3([104, 98, 92], [216 * k, 211 * k, 203 * k], edge), edge + grain * 0.2 - dark * 0.2];
+  const k = 0.91 + id * 0.08 + (worn - 0.5) * 0.08 - dark * 0.1; // quiet grain: seen from above, stronger streaks read as noise
+  return [mix3([134, 127, 119], [216 * k, 211 * k, 203 * k], edge), edge + grain * 0.08 - dark * 0.08];
 }, 2);
 
 // ---- a sunlit garden, out of focus, for the windows ----
