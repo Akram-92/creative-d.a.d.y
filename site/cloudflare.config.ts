@@ -5,6 +5,7 @@ export default defineConfig(({ mode }) => ({
   worker: {
     name: 'creative-dady',
     compatibilityDate: '2026-12-17', // late enough that Node features, which the contact form's mailer needs, are on
+    domains: ['www.thecreativedady.com'], // thecreativedady.com is sent here by a redirect rule in the Cloudflare dashboard
     observability: { enabled: true },
     env: {
       SMTP_HOST: bindings.text('smtp.hostinger.com'),
