@@ -5,10 +5,14 @@ export default defineConfig(({ mode }) => ({
   worker: {
     name: 'creative-dady',
     compatibilityDate: '2026-12-17', // late enough that Node features, which the contact form's mailer needs, are on
-    domains: ['www.thecreativedady.com'], // thecreativedady.com is sent here by a redirect rule in the Cloudflare dashboard
+    // These three match what is set in the Cloudflare dashboard. A deploy overwrites the dashboard, so change both together.
+    domains: ['thecreativedady.com'],
+    workersDev: true,
+    previewUrls: false,
     observability: { enabled: true },
     env: {
-      SMTP_HOST: bindings.text('smtp.hostinger.com'),
+      // The mailbox is on Titan, sold through Hostinger. smtp.hostinger.com cannot be used: it sits on Cloudflare's network, which Workers may not connect to.
+      SMTP_HOST: bindings.text('smtp.titan.email'),
       SMTP_PORT: bindings.text('465'),
       SMTP_USER: bindings.text('info@thecreativedady.com'),
       CONTACT_TO: bindings.text('info@thecreativedady.com'),
