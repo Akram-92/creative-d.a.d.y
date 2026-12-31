@@ -35,7 +35,7 @@ if (form) {
     label.textContent = 'Sending\u2026';
     try {
       const res = await fetch(form.action, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([...new FormData(form)]), signal: AbortSignal.timeout(45_000),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([...new FormData(form)]), signal: AbortSignal.timeout(75_000),
       });
       const answer: { ok?: boolean; message?: string; errors?: Record<string, string> } = await res.json().catch(() => ({}));
       if (res.ok && answer.ok) {

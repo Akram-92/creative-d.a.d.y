@@ -2,6 +2,7 @@
 // Mailbox settings come from the environment, never from the code: see .env.example.
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
+import { connect } from 'node:tls';
 import nodemailer from 'nodemailer';
 import { choices, MAX_PROJECT, MAX_TEXT, nda, project, text, TRAP } from '../../data/partner-form';
 
@@ -71,7 +72,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!host || !user || !pass) { console.error('Contact form: SMTP_HOST, SMTP_USER and SMTP_PASS are not all set.'); return reply(503, 'Your request was not sent.'); }
   try {
     const local = host === '127.0.0.1' || host === 'localhost'; // a test mailbox on this computer
-    const mail = nodemailer.createTransport({ host, port, secure: port === 465, requireTLS: port !== 465 && !local, auth: { user, pass }, connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 15_000 });
+    // On Workers the mail server's certificate only passes when we connect by name. nodemailer connects by IP address, so we open the connection for it.
+    const getSocket = (_: unknown, done: (error: Error | null, socket?: object) => void) => {
+      const socket = connect({ host, port, servername: host }, () => { socket.off('error', done); done(null, { connection: socket, secured: true }); });
+      socket.once('error', done);
+    };
+    // Titan can take 20 seconds to answer a new connection, so the limits are generous.
+    const mail = nodemailer.createTransport({ ...(port === 465 && { getSocket }), host, port, secure: port === 465, requireTLS: port !== 465 && !local, auth: { user, pass }, connectionTimeout: 40_000, greetingTimeout: 40_000, socketTimeout: 40_000 });
     await mail.sendMail({
       from: { name: 'Creative D.A.D.Y website', address: user },
       to: getSecret('CONTACT_TO') || INBOX,
