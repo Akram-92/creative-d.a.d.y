@@ -17,7 +17,7 @@
 
 Your clients are asking about AI. Give them something that works on their website, under your brand.
 
-**[Button] [Book a partner call](https://www.thecreativedady.com/contact-us)**
+**[Button] [Book a partner call](https://www.thecreativedady.com/book-a-partner-call)**
 
 **[SECTION 2 . layout: Text block]**
 
@@ -116,4 +116,4 @@ We limit the data each tool receives, use your accounts and remove access we no 
 
 Tell us what they do and where they lose time. We will suggest one project you can offer them.
 
-**[Button] [Book a partner call](https://www.thecreativedady.com/contact-us)**
+**[Button] [Book a partner call](https://www.thecreativedady.com/book-a-partner-call)**

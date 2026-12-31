@@ -1,14 +1,12 @@
-// Receives the partner call form and emails it to the studio. The only part of the site that needs a running server.
-// Mailbox settings come from the environment, never from the code: see .env.example.
+// Receives the partner call form and the contact page's form, checks them, and puts them in the queue that emails them to the studio (lib/queue.ts).
+// The only page of the site that needs a running server.
 import type { APIRoute } from 'astro';
-import { getSecret } from 'astro:env/server';
-import { connect } from 'node:tls';
-import nodemailer from 'nodemailer';
-import { choices, MAX_PROJECT, MAX_TEXT, nda, project, text, TRAP } from '../../data/partner-form';
+import { env } from 'cloudflare:workers';
+import { choices, contactText, isUsPhone, MAX_PROJECT, MAX_TEXT, message, nda, project, text, TRAP, usDigits, usFormat } from '../../data/forms';
+import { openMailbox, reason, type Job } from '../../lib/mailbox';
 
 export const prerender = false;
 
-const INBOX = 'info@thecreativedady.com';
 const HOSTS = ['www.thecreativedady.com', 'thecreativedady.com'];
 const MAX_BODY = 20_000; // bytes
 
@@ -31,12 +29,13 @@ async function read(request: Request): Promise<Answers> {
   return all;
 }
 
-export const POST: APIRoute = async ({ request, clientAddress }) => {
+export const POST: APIRoute = async ({ request, clientAddress, locals }) => {
   const script = !!request.headers.get('content-type')?.includes('application/json');
+  let back = '/contact-us';
   // the page's script gets JSON; without JavaScript the browser shows a small page instead
-  const reply = (status: number, message: string, errors?: Record<string, string>) => script
-    ? Response.json({ ok: status === 200, message, errors }, { status })
-    : new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Partner call request</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0b;color:#fff;font:600 1.25rem/1.5 system-ui"><main style="max-width:34rem;padding:2rem"><p>${message}</p>${Object.values(errors ?? {}).map((e) => `<p>${e}</p>`).join('')}<p><a style="color:#cdff1a" href="/contact-us">Back to the contact page</a></p></main>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  const reply = (status: number, note: string, errors?: Record<string, string>) => script
+    ? Response.json({ ok: status === 200, message: note, errors }, { status })
+    : new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Contact form</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0b;color:#fff;font:600 1.25rem/1.5 system-ui"><main style="max-width:34rem;padding:2rem"><p>${note}</p>${Object.values(errors ?? {}).map((e) => `<p>${e}</p>`).join('')}<p><a style="color:#cdff1a" href="${back}">Back to the form</a></p></main>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
   // Only our own pages may post here. (Astro's built-in check compares http/https too, which fails behind a host's proxy, so it is off in astro.config.mjs.)
   let from: URL | undefined;
@@ -50,45 +49,45 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   try { answers = await read(request); } catch { return reply(400, 'We could not read the form. Please try again.'); }
   const one = (name: string) => (answers.get(name)?.[0] ?? '').trim();
 
-  const thanks = 'Thank you. Your request has been sent. A person from our team will read it and reply by email.';
+  const thanks = 'Thank you. We have your message. A person from our team will read it and reply by email.';
   if (one(TRAP)) return reply(200, thanks); // a robot: let it think it worked
 
+  const contact = one('Form') === 'contact'; // anything else is a partner call
+  if (!contact) back = '/book-a-partner-call';
+  const body = contact ? message : project;
+
   const errors: Record<string, string> = {};
-  for (const f of text) {
+  for (const f of contact ? contactText : text) {
     const v = one(f.name);
-    if (!v || v.length > MAX_TEXT || /[\r\n]/.test(v) || (f.type === 'email' && !/^[^\s@<>(),;:"\\[\]]+@[^\s@<>(),;:"\\[\]]+\.[^\s@<>(),;:"\\[\]]{2,}$/.test(v))) errors[f.id] = f.error;
+    if (!v && f.optional) continue;
+    if (!v || v.length > MAX_TEXT || /[\r\n]/.test(v) || (f.type === 'tel' && !isUsPhone(v)) || (f.type === 'email' && !/^[^\s@<>(),;:"\\[\]]+@[^\s@<>(),;:"\\[\]]+\.[^\s@<>(),;:"\\[\]]{2,}$/.test(v))) errors[f.id] = f.error;
   }
-  const about = one(project.name);
-  if (!about || about.replace(/\r\n/g, '\n').length > MAX_PROJECT) errors[project.id] = project.error;
+  const about = one(body.name);
+  if (!about || about.replace(/\r\n/g, '\n').length > MAX_PROJECT) errors[body.id] = body.error;
   if (Object.keys(errors).length) return reply(422, 'Please check the marked fields.', errors);
 
   const who = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || clientAddress;
   if (tooMany(who)) return reply(429, 'You have sent several requests in a short time. Please wait a few minutes, or email us.');
 
-  const picked = [...choices, nda].map((c) => [c.name, (answers.get(c.name) ?? []).filter((v) => c.options.includes(v)).join(', ') || '(not answered)']);
-  const lines = [...text.map((f) => [f.name, one(f.name)]), ...picked.slice(0, -1), [project.name, `\n${about}`], picked.at(-1)!];
+  const picked = contact ? [] : [...choices, nda].map((c): [string, string] => [c.name, (answers.get(c.name) ?? []).filter((v) => c.options.includes(v)).join(', ') || '(not answered)']);
+  const phone = one('Phone') && `+1 ${usFormat(usDigits(one('Phone')))}`;
+  const lead = { contact, name: one('Name'), email: one('Work email'), phone, agency: contact ? '' : one('Agency'), project: about, answers: picked };
 
-  const host = getSecret('SMTP_HOST'), user = getSecret('SMTP_USER'), pass = getSecret('SMTP_PASS'), port = Number(getSecret('SMTP_PORT') ?? 465);
-  if (!host || !user || !pass) { console.error('Contact form: SMTP_HOST, SMTP_USER and SMTP_PASS are not all set.'); return reply(503, 'Your request was not sent.'); }
-  try {
-    const local = host === '127.0.0.1' || host === 'localhost'; // a test mailbox on this computer
-    // On Workers the mail server's certificate only passes when we connect by name. nodemailer connects by IP address, so we open the connection for it.
-    const getSocket = (_: unknown, done: (error: Error | null, socket?: object) => void) => {
-      const socket = connect({ host, port, servername: host }, () => { socket.off('error', done); done(null, { connection: socket, secured: true }); });
-      socket.once('error', done);
-    };
-    // Titan can take 20 seconds to answer a new connection, so the limits are generous.
-    const mail = nodemailer.createTransport({ ...(port === 465 && { getSocket }), host, port, secure: port === 465, requireTLS: port !== 465 && !local, auth: { user, pass }, connectionTimeout: 40_000, greetingTimeout: 40_000, socketTimeout: 40_000 });
-    await mail.sendMail({
-      from: { name: 'Creative D.A.D.Y website', address: user },
-      to: getSecret('CONTACT_TO') || INBOX,
-      replyTo: { name: one('Name'), address: one('Work email') },
-      subject: `Partner call request: ${one('Agency')}`,
-      text: lines.map(([k, v]) => `${k}: ${v}`).join('\n\n'),
-    });
-  } catch (e) {
-    console.error('Contact form: the email could not be sent.', e instanceof Error ? e.message : e);
-    return reply(502, 'Your request was not sent.');
+  // The mail server needs about 20 seconds, so the form waits in a queue and the visitor gets an answer at once. lib/queue.ts sends the emails.
+  const job: Job = { id: crypto.randomUUID(), lead };
+  const queue = (env as { FORMS?: { send(job: Job): Promise<unknown> } }).FORMS;
+  let saved = false;
+  if (queue) try { await queue.send(job); saved = true; } catch (e) { console.error('Forms: the queue did not take a request, so it is sent directly.', reason(e)); }
+  if (!saved) {
+    const mailbox = openMailbox();
+    if (!mailbox) return reply(503, 'Your message was not sent.');
+    try { await mailbox.tellStudio(job); } catch (e) {
+      mailbox.close();
+      console.error('Forms: the email could not be sent.', reason(e));
+      return reply(502, 'Your message was not sent.');
+    }
+    const thank = mailbox.thankSender(job).finally(mailbox.close), later = (locals as { cfContext?: { waitUntil(p: Promise<unknown>): void } } | undefined)?.cfContext;
+    if (later) later.waitUntil(thank); else await thank; // nobody waits for it
   }
   sent.set(who, [...(sent.get(who) ?? []), Date.now()]);
   return reply(200, thanks);

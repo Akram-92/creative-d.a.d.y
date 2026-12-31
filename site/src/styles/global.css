@@ -136,7 +136,7 @@ h3 { font-size: var(--text-h3); letter-spacing: -0.02em; line-height: 1.1; }
   --h: 3.25rem; --face: var(--lime);
   display: inline-flex; align-items: center; justify-content: center; min-height: var(--h); padding: 0 1.5rem;
   border: 0; border-radius: 999px; background: var(--face); color: var(--navy);
-  font-weight: 700; font-size: 1rem; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color .15s ease;
+  font-family: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color .15s ease;
 }
 .btn:focus-visible { border-radius: 999px; }
 .btn--white { --face: var(--white); }
@@ -222,3 +222,6 @@ h1, h2 { isolation: isolate; } /* keeps the glow behind the whole title */
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* A form that is being sent (scripts/forms.ts, components/Sending.astro) */
+[data-sending] > :not([data-veil]) { filter: blur(5px); transition: filter .3s ease; user-select: none; }

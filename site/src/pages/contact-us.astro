@@ -3,9 +3,14 @@ import '../styles/pages.css';
 import Layout from '../layouts/Layout.astro';
 import Faq from '../components/Faq.astro';
 import HeroArt from '../components/HeroArt.astro';
+import Sending from '../components/Sending.astro';
+import StrokeIcon from '../components/StrokeIcon.astro';
 import HeroLines from '../components/HeroLines.astro';
 import schema from '../data/schema/contact-us.json';
-import { choices, MAX_PROJECT, MAX_TEXT, nda, project, text, TRAP } from '../data/partner-form';
+import { contactText, MAX_PROJECT, MAX_TEXT, message, TRAP } from '../data/forms';
+
+// one icon for each text field, in the same order
+const fieldIcons = ['person', 'mail', 'phone'] as const;
 
 const EMAIL = 'info@thecreativedady.com';
 
@@ -46,36 +51,21 @@ const faqs = [
     <div class="container ask-grid">
       <h2>What Does <span class="hl-lime">Your Agency</span> Need?</h2>
 
-      <form class="sheet stepped" data-partner-form action="/api/contact" method="post">
-        {text.map((f) => (
+      <form class="sheet stepped" data-form action="/api/contact" method="post">
+        <input type="hidden" name="Form" value="contact" />
+        {contactText.map((f, i) => (
           <div class:list={['field', f.id]}>
-            <label for={f.id}>{f.label} <small>(required)</small></label>
-            <input id={f.id} name={f.name} type={f.type} autocomplete={f.autocomplete} maxlength={MAX_TEXT} required aria-describedby={`${f.id}-error`} data-error={f.error} />
+            <label for={f.id}>{f.label} <small>{f.optional ? '(optional)' : '(required)'}</small></label>
+            <div class="in"><input id={f.id} data-key={f.id} name={f.name} type={f.type} autocomplete={f.autocomplete} maxlength={MAX_TEXT} required={!f.optional} placeholder={f.placeholder} aria-describedby={`${f.id}-error`} data-error={f.error} /><i aria-hidden="true"><StrokeIcon name={fieldIcons[i]} /></i></div>
             <p class="error" id={`${f.id}-error`} hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 16.5v.5" /></svg><span></span></p>
           </div>
         ))}
 
-        {choices.map((c) => (
-          <fieldset>
-            <legend>{c.label} <small>{c.hint}</small></legend>
-            <div class="chips">
-              {c.options.map((o) => <label class:list={['chip', c.type]}><input type={c.type} name={c.name} value={o} /><span>{o}</span></label>)}
-            </div>
-          </fieldset>
-        ))}
-
         <div class="field">
-          <label for="project">What is the project or problem? <small>(required)</small></label>
-          <textarea id={project.id} name={project.name} rows="5" maxlength={MAX_PROJECT} required aria-describedby={`${project.id}-error`} data-error={project.error}></textarea>
-          <p class="error" id="project-error" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 16.5v.5" /></svg><span></span></p>
+          <label for="message">Message <small>(required)</small></label>
+          <div class="in"><textarea id={message.id} data-key={message.id} name={message.name} rows="5" maxlength={MAX_PROJECT} required placeholder={message.placeholder} aria-describedby={`${message.id}-error`} data-error={message.error}></textarea><i aria-hidden="true"><StrokeIcon name="chat" /></i></div>
+          <p class="error" id={`${message.id}-error`} hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 16.5v.5" /></svg><span></span></p>
         </div>
-
-        <fieldset>
-          <legend>{nda.label}</legend>
-          <div class="chips">
-            {nda.options.map((o) => <label class="chip radio"><input type="radio" name={nda.name} value={o} /><span>{o}</span></label>)}
-          </div>
-        </fieldset>
 
         {/* A trap for robots: people never see or reach this box */}
         <div class="trap" aria-hidden="true"><label>{TRAP}<input type="text" name={TRAP} tabindex="-1" autocomplete="off" /></label></div>
@@ -84,7 +74,7 @@ const faqs = [
           <button class="btn cta" type="submit" data-cta>
             <span class="cta-in">
               <span class="cta-flood" aria-hidden="true"></span>
-              <span class="cta-words"><span class="cta-a">Send my request</span><span class="cta-b" aria-hidden="true">Let’s talk</span></span>
+              <span class="cta-words"><span class="cta-a" data-label>Send my message</span><span class="cta-b" aria-hidden="true">Let’s talk</span></span>
               <span class="cta-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
             </span>
           </button>
@@ -92,6 +82,8 @@ const faqs = [
           <p class="status" data-status="sent" tabindex="-1" hidden></p>
           <p class="status bad" data-status="failed" tabindex="-1" hidden><span data-why></span> Your answers are still in the form. You can try again, or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
         </div>
+
+        <Sending />
       </form>
     </div>
   </section>
@@ -126,7 +118,7 @@ const faqs = [
 
 <script>
   import '../scripts/titles.ts';
-  import '../scripts/partner-form.ts';
+  import '../scripts/forms.ts';
 </script>
 
 <style>
@@ -143,35 +135,30 @@ const faqs = [
     .ask-grid { grid-template-columns: 1fr 1.7fr; column-gap: 4rem; align-items: start; }
     .ask h2 { position: sticky; top: calc(var(--header-h) + 2rem); }
   }
-  .field, fieldset { min-width: 0; }
-  .field label, legend { display: block; padding: 0; margin-bottom: .6rem; font-weight: 800; font-size: 1.0625rem; line-height: 1.3; }
+  .field { min-width: 0; }
+  .field label { display: block; padding: 0; margin-bottom: .6rem; font-weight: 800; font-size: 1.0625rem; line-height: 1.3; }
   small { font-weight: 500; font-size: .9375rem; color: var(--muted-dark); }
   .field input, textarea {
     display: block; width: 100%; min-height: 3.25rem; padding: .75rem 1rem; border: 2px solid #8a8a8a; border-radius: 4px;
     background: var(--navy); color: var(--white); font: 500 1.0625rem/1.5 var(--font-body);
   }
+  .field :is(input, textarea)::placeholder { color: #9a9a9a; opacity: 1; } /* dimmer than a typed answer */
   textarea { resize: vertical; }
+  .in { position: relative; }
+  .in :is(input, textarea) { padding-left: 3.1rem; }
+  .in i { position: absolute; left: 1rem; top: 1.625rem; /* the middle of the first line */ width: 1.4rem; height: 1.4rem; translate: 0 -50%; pointer-events: none; color: var(--violet-soft); --icon: var(--muted-dark); transition: color .15s ease; }
+  .in i :global(svg) { display: block; stroke-width: 3.2; }
+  .in:focus-within i, .in:has(:is(input, textarea):not(:placeholder-shown):valid) i { color: var(--lime); --icon: var(--white); }
   .field :is(input, textarea):hover { border-color: var(--white); }
   [aria-invalid="true"] { border-color: #ff9d92 !important; }
   .error { display: flex; align-items: flex-start; gap: .5rem; margin: .5rem 0 0; color: #ff9d92; font-weight: 600; line-height: 1.4; }
   .error[hidden] { display: none; }
   .error svg { flex: none; width: 1.25rem; margin-top: .1rem; fill: none; stroke: currentColor; stroke-width: 2.2; }
 
-  fieldset { border: 0; margin: 0; padding: 0; }
-  .chips { display: flex; flex-wrap: wrap; gap: .6rem; }
-  .chip { position: relative; display: inline-flex; align-items: center; gap: .65rem; min-height: 3rem; padding: .5rem 1.1rem .5rem .9rem; border: 2px solid #8a8a8a; border-radius: 4px; font-weight: 600; line-height: 1.25; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
-  .chip:hover { border-color: var(--white); }
-  .chip:has(:checked) { background: var(--lime); border-color: var(--lime); color: var(--navy); }
-  .chip:has(:focus-visible) { outline: 3px solid var(--white); outline-offset: 3px; }
-  .chip input { flex: none; appearance: none; width: 1.15rem; height: 1.15rem; margin: 0; color: inherit; border: 2px solid currentColor; border-radius: 2px; background: transparent; outline: none; }
-  .chip.radio input { border-radius: 99px; }
-  .chip input:checked { background: var(--navy); box-shadow: inset 0 0 0 3px var(--lime); }
-
   .send { display: grid; justify-items: start; gap: 1rem; }
   .send p { margin: 0; }
   .fine { font-size: .9375rem; color: var(--muted-dark); }
   .trap { position: absolute; left: -200vw; width: 1px; height: 1px; overflow: hidden; }
-  [aria-busy="true"] .cta { opacity: .6; cursor: progress; }
   .status.bad { background: none; border: 2px solid #ff9d92; color: var(--white); --ring: var(--lime); }
   .status.bad a { color: var(--lime); }
   .status { padding: 1rem 1.25rem; background: var(--lime); color: var(--navy); --ring: var(--white); font-weight: 600; }

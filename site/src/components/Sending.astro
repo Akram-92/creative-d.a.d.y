@@ -1,0 +1,24 @@
+---
+// Covers a form while it is being sent: the form goes out of focus behind it. Shown and hidden by scripts/forms.ts.
+---
+<div class="veil" data-veil hidden>
+  <div class="note" role="status">
+    <span class="squares" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+    <strong data-veil-text></strong>
+    <span>Please keep this page open.</span>
+  </div>
+</div>
+
+<style>
+  .veil { grid-area: auto !important; /* covers the whole form, also where the form is a grid */ position: absolute; inset: 0; z-index: 5; padding: 2rem 1rem; background: rgb(11 11 11 / .45); cursor: progress; animation: veil .3s ease both; }
+  .veil[hidden] { display: none; }
+  /* stays in the middle of the screen while the form behind it is taller than the screen */
+  .note { position: sticky; top: calc(50vh - 5.5rem); display: grid; justify-items: center; gap: .6rem; width: fit-content; max-width: 24rem; margin-inline: auto; padding: 1.75rem 1.75rem 1.5rem; border: 2px solid var(--lime); border-radius: 12px; background: var(--navy); color: var(--muted-dark); font-size: 1rem; line-height: 1.45; text-align: center; text-wrap: balance; }
+  strong { color: var(--white); font-size: 1.25rem; line-height: 1.3; }
+  .squares { display: flex; gap: 8px; margin-bottom: .5rem; }
+  b { width: 14px; height: 14px; background: var(--lime); animation: hop 1.2s ease-in-out infinite; }
+  b:nth-child(even) { background: var(--violet-soft); }
+  b:nth-child(2) { animation-delay: .15s; } b:nth-child(3) { animation-delay: .3s; } b:nth-child(4) { animation-delay: .45s; }
+  @keyframes hop { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-10px); opacity: 1; } }
+  @keyframes veil { from { opacity: 0; } }
+</style>

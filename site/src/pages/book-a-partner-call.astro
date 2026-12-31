@@ -1,0 +1,295 @@
+---
+// The partner call form, with every question. All "partner call" buttons lead here; the contact page has a shorter form.
+import '../styles/pages.css';
+import Layout from '../layouts/Layout.astro';
+import Cta from '../components/Cta.astro';
+import Sending from '../components/Sending.astro';
+import StrokeIcon from '../components/StrokeIcon.astro';
+import { choices, MAX_PROJECT, MAX_TEXT, nda, project, text, TRAP } from '../data/forms';
+
+const [kind, need, way] = choices;
+// one icon for each answer to "What do you need?", in the same order
+const needIcons = ['design', 'landing', 'portal', 'chatbot', 'calendar', 'search', 'answer'] as const;
+const facts = [['phone', 'The call is free'], ['nda', 'NDA first, if you need one'], ['form', 'A fixed price in writing']] as const;
+
+// The icons that float behind the page, in level pairs. `out` is how far from the form towards the screen's edge (0 to 1), `top` how far down the page.
+const drift = [
+  { icon: 'calendar', side: 'l', top: 22, out: .42, size: 92 }, { icon: 'chat', side: 'r', top: 22, out: .42, size: 92 },
+  { icon: 'landing', side: 'l', top: 41, out: .28, size: 76 }, { icon: 'chatbot', side: 'r', top: 41, out: .28, size: 76 },
+  { icon: 'search', side: 'l', top: 58, out: .46, size: 92 }, { icon: 'nda', side: 'r', top: 58, out: .46, size: 92 },
+  { icon: 'phone', side: 'l', top: 75, out: .28, size: 76 }, { icon: 'smile', side: 'r', top: 75, out: .28, size: 76 },
+] as const;
+// single pixels that blink between them: side, top, out
+const pixels = [['l', 30.5, .8], ['l', 36, .16], ['l', 50, .74], ['l', 54, .18], ['l', 68, .76], ['l', 71, .5], ['r', 30.5, .8], ['r', 36, .16], ['r', 50, .74], ['r', 54, .18], ['r', 68, .76], ['r', 71, .5]] as const;
+// one icon for each text field, in the same order
+const fieldIcons = ['person', 'mail', 'phone', 'office'] as const;
+// on phones and tablets, where the form fills the width: a few small ones around the introduction
+const few = ['calendar', 'spark', 'chat', 'phone'] as const;
+
+// The two pipes, along their middles: across, round the bend and down. They start far to the left so they reach the edge of any screen.
+const outer = 'M-1000 21H850A129 129 0 0 1 979 150V480', inner = 'M-1000 63H850A87 87 0 0 1 937 150V480';
+
+const EMAIL = 'info@thecreativedady.com', URL = 'https://www.thecreativedady.com/book-a-partner-call';
+const title = 'Book a Partner Call | Creative D.A.D.Y';
+const description = "Book a free partner call with Creative D.A.D.Y. Tell us about your agency and your client's project, and a person from our team will reply by email.";
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': `${URL}#webpage`, url: URL, name: title, description, inLanguage: 'en-US', isPartOf: { '@id': 'https://www.thecreativedady.com/#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.thecreativedady.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Book a Partner Call', item: URL },
+    ] },
+  ],
+};
+---
+
+<Layout title={title} description={description} canonical={URL} schema={[schema]}>
+  <section class="on-navy pg-hero page" data-hero>
+    <div class="ground pg-slab pg-slab--end on-lime" aria-hidden="true"></div>
+    <div class="rail" aria-hidden="true"><svg viewBox="0 0 1000 480"><path class="pipe" d={outer} /><path class="pipe in-pipe" d={inner} /><path class="flow" d={outer} /><path class="flow in-flow" d={inner} /></svg></div>
+    <div class="rail right" aria-hidden="true"><svg viewBox="0 0 1000 480"><path class="pipe" d={outer} /><path class="pipe in-pipe" d={inner} /><path class="flow" d={outer} /><path class="flow in-flow" d={inner} /></svg></div>
+    <div class="sky" aria-hidden="true">
+      {drift.map((d, i) => <span class:list={['bit', 'frame', 'stepped', d.side]} style={`--top:${d.top}%;--out:${d.out};--size:${d.size}px;--i:${i}`}><i><StrokeIcon name={d.icon} /></i></span>)}
+      {pixels.map(([side, top, out], i) => <span class:list={['dot', side, { high: top < 32 }]} style={`--top:${top}%;--out:${out};--i:${i}`}></span>)}
+    </div>
+
+    <div class="top">
+      <div class="few" aria-hidden="true">{few.map((n, i) => <span class="frame stepped" style={`--i:${i}`}><i><StrokeIcon name={n} /></i></span>)}</div>
+      <h1>Book a <span>Partner Call</span></h1>
+      <p class="pg-lead">Tell us about your agency and the project. A person from our team will read it and reply by email.</p>
+      <ul class="facts">{facts.map(([icon, words]) => <li><i><StrokeIcon name={icon} /></i>{words}</li>)}</ul>
+    </div>
+
+    <div class="plate stepped">
+    <form class="sheet stepped" data-form action="/api/contact" method="post" aria-label="Book a partner call">
+      <input type="hidden" name="Form" value="partner" />
+
+      <div class="part" role="group" aria-labelledby="part-you">
+        <h2 id="part-you">About <span>you</span></h2>
+        <div class="two">
+          {text.map((f, i) => (
+            <div class="field">
+              <label for={f.id}>{f.label} {f.optional && <small>(optional)</small>}</label>
+              <div class="in"><input id={f.id} data-key={f.id} name={f.name} type={f.type} autocomplete={f.autocomplete} maxlength={MAX_TEXT} required={!f.optional} placeholder={f.placeholder} aria-describedby={`${f.id}-error`} data-error={f.error} /><i aria-hidden="true"><StrokeIcon name={fieldIcons[i]} /></i></div>
+              <p class="error" id={`${f.id}-error`} hidden><span></span></p>
+            </div>
+          ))}
+        </div>
+        <fieldset>
+          <legend>{kind.label}</legend>
+          <div class="picks five">{kind.options.map((o) => <label class="pick"><input type="radio" name={kind.name} value={o} /><span>{o}</span></label>)}</div>
+        </fieldset>
+      </div>
+
+      <div class="part" role="group" aria-labelledby="part-need">
+        <h2 id="part-need">The <span>work</span></h2>
+        <fieldset>
+          <legend>{need.label} <small>Choose any that fit</small></legend>
+          <div class="picks tiles">{need.options.map((o, i) => <label class="pick tile"><input type="checkbox" name={need.name} value={o} /><i><StrokeIcon name={needIcons[i]} /></i><span>{o}</span></label>)}</div>
+        </fieldset>
+        <fieldset>
+          <legend>{way.label}</legend>
+          <div class="picks four">{way.options.map((o) => <label class="pick"><input type="radio" name={way.name} value={o} /><span>{o}</span></label>)}</div>
+        </fieldset>
+      </div>
+
+      <div class="part" role="group" aria-labelledby="part-project">
+        <h2 id="part-project">The <span>project</span></h2>
+        <div class="field">
+          <label for={project.id}>What is the project or problem?</label>
+          <textarea id={project.id} data-key={project.id} name={project.name} rows="4" maxlength={MAX_PROJECT} required placeholder={project.placeholder} aria-describedby={`${project.id}-error project-note`} data-error={project.error}></textarea>
+          <p class="error" id={`${project.id}-error`} hidden><span></span></p>
+          <p class="fine" id="project-note">A few lines are enough. You do not need to name your client.</p>
+        </div>
+        <fieldset>
+          <legend>{nda.label}</legend>
+          <div class="picks yesno">{nda.options.map((o) => <label class="pick"><input type="radio" name={nda.name} value={o} /><span>{o}</span></label>)}</div>
+        </fieldset>
+      </div>
+
+      {/* A trap for robots: people never see or reach this box */}
+      <div class="trap" aria-hidden="true"><label>{TRAP}<input type="text" name={TRAP} tabindex="-1" autocomplete="off" /></label></div>
+
+      <div class="send">
+        <button class="btn cta" type="submit" data-cta>
+          <span class="cta-in">
+            <span class="cta-flood" aria-hidden="true"></span>
+            <span class="cta-words"><span class="cta-a" data-label>Send my request</span><span class="cta-b" aria-hidden="true">Let’s talk</span></span>
+            <span class="cta-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </span>
+        </button>
+        <p class="fine">We use your details only to reply to you.</p>
+        <p class="status bad" data-status="failed" tabindex="-1" hidden><span data-why></span> Your answers are still in the form. You can try again, or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+      </div>
+
+      {/* Takes the form's place once the request is sent */}
+      <div class="thanks" data-thanks tabindex="-1" hidden>
+        <div class="burst" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <b style={`--i:${i}`}></b>)}<span class="frame stepped"><svg viewBox="0 0 48 48"><path d="M12 25l8.5 8.5L36.5 15" /></svg></span></div>
+        <h2>Thank <span>you!</span></h2>
+        <p class="said" data-status="sent"></p>
+        <div class="btn-row">
+          <Cta href="/" label="Back to the homepage" hover="See you soon" />
+          <button class="again" type="button" data-again>Send another request</button>
+        </div>
+      </div>
+
+      <Sending />
+    </form>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/titles.ts';
+  import '../scripts/cta.ts';
+  import '../scripts/forms.ts';
+</script>
+
+<style>
+  .page.page { overflow: clip; } /* not hidden: that would stop the sending note from staying in view */
+  .page { padding-inline: var(--pad); padding-bottom: calc(var(--space-section) + 6rem); text-align: center; --quiet: #707070; /* the edge of a box nobody has touched */ --half: 28rem; /* half the form's width */ }
+
+  /* A lime section with the site's rows of pixels along both edges, starting partway down the form */
+  .ground { position: absolute; z-index: -3; left: 0; right: 0; top: max(34%, 34rem); bottom: calc(3 * var(--sq) + 1.5rem); }
+
+  /* The site's two broad lines as pipes, one pair from each side. Each is a thick stroke that grows along its own path:
+     in from the edge, round the bend and down behind the form. Then a stream keeps running through it the same way. */
+  .rail { display: none; }
+  @media (min-width: 1000px) { .rail { --long: calc(50vw - var(--half) + 112px); /* what shows of the straight part */ display: block; position: absolute; z-index: -1; left: -1px; top: calc(var(--header-h) + 3.5rem); width: calc(50% - var(--half) + 112px); height: 480px; } }
+  .rail.right { left: auto; right: -1px; scale: -1 1; }
+  .rail svg { position: absolute; right: 0; top: 0; width: 1000px; max-width: none; height: 480px; overflow: visible; fill: none; }
+  .pipe { stroke: var(--violet); stroke-width: 43; stroke-dasharray: 2400; animation: pour 1.7s cubic-bezier(.5, 0, .3, 1) .1s both; }
+  .in-pipe { stroke: var(--lime); stroke-width: 42; animation-delay: .3s; }
+  @keyframes pour { from { stroke-dashoffset: calc(400px + var(--long)); } to { stroke-dashoffset: 0; } }
+  .flow { stroke: var(--lime); stroke-width: 10; stroke-dasharray: 64 14 10 412; animation: flow 4s linear infinite, show .6s ease 1.7s both; }
+  .in-flow { stroke: var(--violet); animation-duration: 4.8s, .6s; }
+  @keyframes flow { from { stroke-dashoffset: 500; } to { stroke-dashoffset: 0; } }
+  @keyframes show { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .flow { display: none; } }
+
+  /* The drifting icons, in the strips beside the form */
+  .sky { display: none; position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+  @media (min-width: 1240px) { .sky { display: block; } }
+  .bit, .dot { --away: calc(50% + var(--half) + var(--out) * (50% - var(--half))); position: absolute; top: var(--top); }
+  .l { right: var(--away); } .r { left: var(--away); }
+  .bit.bit { position: absolute; width: var(--size); height: var(--size); display: grid; place-items: center; color: var(--lime); --icon: var(--white); animation: arrive .7s var(--ease) calc(.5s + var(--i) * .08s) both, drift calc(7s + mod(var(--i), 4) * 1.3s) ease-in-out calc(var(--i) * -1.7s) infinite; }
+  @media (max-width: 1359px) { .bit.bit { width: calc(var(--size) * .78); height: calc(var(--size) * .78); } } /* narrower strips */
+  .bit:nth-child(even) { color: var(--violet-soft); }
+  .bit:nth-child(n + 3) { --edge: var(--navy); } /* on lime */
+  .bit i { width: 100%; }
+  .frame { --px: 4px; position: relative; display: grid; place-items: center; isolation: isolate; clip-path: var(--steps); background: var(--edge, currentColor); }
+  .frame::before { content: ""; position: absolute; inset: 2px; z-index: -1; clip-path: var(--steps); background: var(--navy); }
+  .frame i { width: 52%; }
+  .bit :global(.detail) { animation: glow 4.5s ease-in-out calc(var(--i) * -.9s) infinite; }
+  .dot { width: 8px; height: 8px; background: var(--violet); animation: blink 3.6s steps(4) calc(var(--i) * -.83s) infinite; }
+  .dot:nth-child(odd) { background: var(--navy); }
+  .dot.high { background: var(--lime); } /* the two on black */
+  @keyframes arrive { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+  @keyframes drift { 0%, 100% { transform: translateY(-9px); } 50% { transform: translateY(9px); } }
+  @keyframes glow { 50% { opacity: .35; } }
+  @keyframes blink { 0%, 100% { opacity: .1; } 50% { opacity: .9; } }
+
+  .few { display: flex; justify-content: center; gap: .9rem; margin-bottom: 1.75rem; color: var(--lime); --icon: var(--white); }
+  .few span { --px: 3px; width: 3.25rem; height: 3.25rem; animation: drift 6s ease-in-out calc(var(--i) * -1.5s) infinite; }
+  .few span:nth-child(even) { color: var(--violet-soft); }
+  @media (min-width: 1000px) { .few { display: none; } }
+
+  .top { max-width: 40rem; margin: 0 auto clamp(1.75rem, 3vw, 2.75rem); }
+  .top .pg-lead { margin: 1rem auto 0; max-width: 32rem; text-wrap: balance; }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.5rem; margin: 1.4rem 0 0; padding: 0; color: var(--white); font-weight: 600; font-size: .9375rem; line-height: 1.3; }
+  .facts li { display: flex; align-items: center; gap: .5rem; }
+  .facts i { flex: none; width: 1.4rem; color: var(--lime); }
+  .facts svg { stroke-width: 3.5; }
+
+  /* The form, in a violet frame that carries on from the lines above it */
+  .plate { --px: 9px; --rim: 5px; position: relative; isolation: isolate; max-width: calc(2 * var(--half)); margin-inline: auto; animation: rise .8s var(--ease) .15s both; }
+  .plate::before { content: ""; position: absolute; inset: calc(-1 * var(--rim)); z-index: -1; clip-path: var(--steps); background: var(--violet); }
+  @media (min-width: 760px) { .plate { --rim: 12px; } }
+  @keyframes rise { from { opacity: 0; translate: 0 28px; } }
+  .sheet { --px: 9px; color-scheme: dark; position: relative; isolation: isolate; background: var(--lime); clip-path: var(--steps); padding: clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem) clamp(2.5rem, 4.5vw, 3.5rem); color: var(--white); }
+  .sheet::before { content: ""; position: absolute; inset: 3px; z-index: -1; clip-path: var(--steps); background: radial-gradient(36rem 22rem at 50% 0, #20222c, transparent) var(--navy-2); }
+  .part { position: relative; display: grid; gap: 1.9rem; padding-bottom: clamp(2.5rem, 4.5vw, 3.25rem); margin-bottom: clamp(2.25rem, 4vw, 3rem); }
+  /* between the groups: a fine line that fades out, with three pixels in its middle */
+  .part::before { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, transparent, #4a4a4a 25%, #4a4a4a 75%, transparent); }
+  .part::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; margin-left: -4px; background: var(--lime); box-shadow: -14px 0 var(--violet-soft), 14px 0 var(--violet-soft), 0 0 0 14px var(--navy-2), -14px 0 0 7px var(--navy-2), 14px 0 0 7px var(--navy-2); }
+  h2 { margin: 0; color: var(--white); font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; letter-spacing: .005em; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); line-height: 1.1; }
+  h2 span { color: var(--lime); }
+
+  .two { display: grid; gap: 1.5rem 1.25rem; }
+  @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+  .field, fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .field label, legend { display: block; width: 100%; padding: 0; margin-bottom: .6rem; font-weight: 700; font-size: 1.0625rem; line-height: 1.3; }
+  small { font-weight: 500; font-size: .9375rem; color: var(--muted-dark); }
+  legend small { display: block; margin-top: .15rem; }
+  .field :is(input, textarea) {
+    display: block; width: 100%; min-height: 3.5rem; padding: .8rem 1rem; border: 1.5px solid var(--quiet); border-radius: 10px;
+    background: var(--navy); color: var(--white); font: 500 1.0625rem/1.5 var(--font-body); text-align: center; transition: border-color .15s ease, background-color .15s ease;
+  }
+  .in { position: relative; }
+  .in input { padding-inline: 3.25rem; }
+  .in i { position: absolute; left: 1.05rem; top: 50%; width: 1.5rem; height: 1.5rem; translate: 0 -50%; pointer-events: none; color: var(--violet-soft); --icon: var(--muted-dark); transition: color .15s ease; }
+  .in i :global(svg) { display: block; stroke-width: 3.2; }
+  @media (max-width: 859px) { .field .in input { padding-inline: 2.6rem .5rem; font-size: 1rem; } .in i { left: .75rem; width: 1.3rem; height: 1.3rem; } } /* room for the example text */
+  .in:focus-within i, .in:has(input:not(:placeholder-shown):valid) i { color: var(--lime); --icon: var(--white); }
+  .field textarea { resize: vertical; min-height: 8.5rem; }
+  .field :is(input, textarea)::placeholder { color: #9a9a9a; opacity: 1; } /* dimmer than a typed answer */
+  .field :is(input, textarea):hover { border-color: var(--white); }
+  .field :is(input, textarea):focus-visible { border-color: var(--lime); outline: 2px solid var(--lime); outline-offset: 0; border-radius: 10px; }
+  [aria-invalid="true"] { border-color: #ff9d92 !important; }
+  .error { margin: .5rem 0 0; color: #ff9d92; font-weight: 600; line-height: 1.4; }
+  .fine { margin: .6rem 0 0; font-size: .9375rem; line-height: 1.45; color: var(--muted-dark); }
+
+  /* Answers: even boxes, so no row looks ragged. A chosen one gets a lime edge, a tint and a tick in its corner. */
+  .picks { --n: 2; --g: .75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); }
+  .pick {
+    position: relative; flex: none; width: calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); display: grid; place-items: center; align-content: center; gap: .6rem; min-height: 3.5rem; padding: .6rem .75rem;
+    border: 1.5px solid var(--quiet); border-radius: 10px; background: var(--navy); font-weight: 600; font-size: 1rem; line-height: 1.25; text-wrap: balance; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, translate .2s var(--ease);
+  }
+  @media (hover: hover) { .pick:hover { border-color: var(--white); background: #1d1d1d; translate: 0 -2px; } }
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .pick:has(:focus-visible) { outline: 3px solid var(--white); outline-offset: 2px; }
+  .pick:has(:checked) { border-color: var(--lime); background: #252b0c; box-shadow: inset 0 0 0 1.5px var(--lime); }
+  .pick::after {
+    content: ""; position: absolute; right: -1px; top: -1px; width: 1.35rem; height: 1.35rem; border-radius: 0 10px 0 8px; opacity: 0; scale: .5; transform-origin: 100% 0; transition: opacity .15s ease, scale .2s var(--ease);
+    background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%230b0b0b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.5 5 9l4.5-6'/%3E%3C/svg%3E") center / .8rem no-repeat;
+  }
+  .pick:has(:checked)::after { opacity: 1; scale: 1; }
+  .pick:not(.tile) { padding-inline: 1.4rem; } /* keeps the words clear of the tick */
+  .tile { min-height: 8.25rem; padding-block: 1.1rem; gap: .8rem; }
+  .tile i { width: 2.6rem; color: var(--lime); transition: scale .25s var(--ease); }
+  .tile:has(:checked) i { scale: 1.1; }
+  .tile:nth-child(even) i { color: var(--violet-soft); }
+  .yesno { max-width: 20rem; margin-inline: auto; }
+  @media (min-width: 640px) { .tiles, .four { --n: 4; } .five { --n: 3; } }
+  @media (min-width: 860px) { .five { --n: 5; } .five .pick, .four .pick { font-size: .9375rem; } }
+  @media (max-width: 479px) { .pick { font-size: .9375rem; } .tile { min-height: 6.5rem; } }
+
+  .send { display: grid; justify-items: center; gap: 1rem; }
+  .send p { margin: 0; }
+  .send .btn { --h: 4.25rem; font-size: 1.25rem; }
+  @media (max-width: 379px) { .send .btn { --h: 3.75rem; font-size: 1.0625rem; } }
+
+  /* Sent: only the thank-you stays */
+  .sheet[data-done] > :not(.thanks) { display: none; }
+  .page:has([data-done]) :is(.sky, .top > p, .facts) { display: none; }
+  .thanks { display: grid; justify-items: center; gap: 1.1rem; padding: clamp(1rem, 3vw, 2rem) 0; outline: 0; }
+  .thanks[hidden] { display: none; }
+  .thanks h2 { font-size: clamp(3rem, 2rem + 4vw, 5rem); }
+  .said { margin: 0 auto; max-width: 30rem; font-weight: 500; font-size: clamp(1.125rem, 1rem + .5vw, 1.3125rem); line-height: 1.5; text-wrap: balance; }
+  .thanks .btn-row { justify-content: center; align-items: center; gap: .75rem 1.5rem; margin-top: .75rem; }
+  .again { min-height: 3rem; padding: 0 .5rem; border: 0; background: none; color: var(--white); font: 700 1rem/1.2 var(--font-body); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+  .again:hover { color: var(--lime); }
+  .burst { position: relative; display: grid; place-items: center; margin-bottom: .5rem; }
+  .burst span { --px: 6px; width: 7rem; height: 7rem; color: var(--lime); animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+  .burst svg { width: 58%; fill: none; stroke: var(--lime); stroke-width: 5; stroke-linecap: square; stroke-dasharray: 48; animation: tick .45s ease-out .3s both; }
+  .burst b { position: absolute; width: 10px; height: 10px; background: var(--lime); rotate: calc(var(--i) * 25.7deg); animation: fly 1s cubic-bezier(.1, .7, .3, 1) .2s both; }
+  .burst b:nth-child(3n) { background: var(--violet-soft); } .burst b:nth-child(3n + 1) { background: var(--white); width: 7px; height: 7px; }
+  @keyframes pop { from { scale: 0; } }
+  @keyframes tick { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+  @keyframes fly { from { transform: translateY(0); opacity: 1; } to { transform: translateY(calc(-105px - mod(var(--i), 3) * 22px)); opacity: 0; } }
+
+  .trap { position: absolute; left: -200vw; width: 1px; height: 1px; overflow: hidden; }
+  .status.bad { padding: 1rem 1.25rem; border-radius: 8px; font-weight: 600; border: 2px solid #ff9d92; color: var(--white); --ring: var(--lime); }
+  .status.bad a { color: var(--lime); }
+</style>

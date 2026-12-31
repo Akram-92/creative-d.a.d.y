@@ -9,7 +9,6 @@ import Tiles from '../components/Tiles.astro';
 import homeSchema from '../data/schema/home.json';
 
 const SITE = 'https://www.thecreativedady.com';
-const CONTACT = '/contact-us';
 
 const services = [
   {
@@ -414,7 +413,7 @@ const plates = [
         <div class="final-side">
           <p class="def">Send us one landing page or one lead tool. Judge the build, the speed and the communication before you commit to anything more.</p>
           <div class="btn-row">
-            <Cta href={CONTACT} label="Book a partner call" hover="Let’s talk" />
+            <Cta href="/book-a-partner-call" label="Book a partner call" hover="Let’s talk" />
             <Cta quiet href="mailto:info@thecreativedady.com" label="Email info@thecreativedady.com" hover="Say hello" />
             <Cta quiet href="https://wa.me/923061109291" target="_blank" rel="noopener" aria-label="WhatsApp +92 306 1109291 (opens in a new tab)" label="WhatsApp +92 306 1109291" hover="Chat with us" />
           </div>
