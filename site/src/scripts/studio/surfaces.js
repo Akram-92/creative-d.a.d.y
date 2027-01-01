@@ -1,18 +1,22 @@
 // Real-looking materials, built from the textures in public/3d (made by tools/make-textures.mjs).
 import { loadPeople } from './people.js';
-import { TextureLoader, RepeatWrapping, SRGBColorSpace, NoColorSpace, MeshStandardMaterial, Vector2, BufferAttribute } from 'three';
+import { Texture, ImageBitmapLoader, RepeatWrapping, SRGBColorSpace, NoColorSpace, MeshStandardMaterial, Vector2, BufferAttribute } from 'three';
 
 const TILED = ['concrete', 'plaster', 'oak', 'whitebrick', 'ash']; // the street version also used brick, paving, asphalt, grass and bark
 
+// A picture as a texture, decoded in the background: decoding on upload would freeze the page
+const bitmaps = new ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none' });
+export async function loadTexture(url) { const t = new Texture(await bitmaps.loadAsync(url)); t.flipY = false; t.needsUpdate = true; return t; } // already flipped above
+
 export async function loadSurfaces() {
-  const loader = new TextureLoader(), tex = {};
+  const tex = {};
   const get = async (name, colour) => {
-    const t = await loader.loadAsync(`/3d/${name}.webp`);
+    const t = await loadTexture(`/3d/${name}.webp`);
     t.colorSpace = colour ? SRGBColorSpace : NoColorSpace; t.anisotropy = 8; tex[name] = t;
     return t;
   };
   const [people] = await Promise.all([
-    loadPeople(),
+    loadPeople(loadTexture),
     ...TILED.flatMap((n) => [get(n, true), get(`${n}-n`, false)]),
     get('garden', true),
   ]);

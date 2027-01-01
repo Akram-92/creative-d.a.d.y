@@ -167,9 +167,11 @@ const words = ['Design', 'Art', 'Development', 'Yield'];
     addEventListener('keydown', key);
     box.querySelector('[data-skip]')!.addEventListener('click', () => open(true));
 
-    // leave once the name has had its moment; the studio is built after the page is shown (Studio.astro)
+    // leave once the name has had its moment and the picture of the studio is in place (Studio.astro); it nearly always is.
+    // The 3D studio takes over from the picture in its own time, and the opening never waits for that.
     await new Promise<void>((res) => (landed ? res() : document.addEventListener('intro:landed', () => res(), { once: true })));
     await wait(450);
+    if (!(window as any).roomPictured) await Promise.race([wait(1000), new Promise((res) => document.addEventListener('room:pictured', res, { once: true }))]);
     open();
   }
 

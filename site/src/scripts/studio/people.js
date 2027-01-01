@@ -1,13 +1,13 @@
 // The studio's employees: Microsoft Rocketbox people (MIT licence, see public/3d/team/LICENSE.txt),
 // posed and packed by tools/make-team.mjs. Returns a function that makes one person by name, facing -z.
-import { BufferGeometry, BufferAttribute, Group, Mesh, MeshStandardMaterial, TextureLoader, SRGBColorSpace, NoColorSpace, DoubleSide, FrontSide } from 'three';
+import { BufferGeometry, BufferAttribute, Group, Mesh, MeshStandardMaterial, SRGBColorSpace, NoColorSpace, DoubleSide, FrontSide } from 'three';
 
-export async function loadPeople() {
-  const loader = new TextureLoader(), [meta, bin] = await Promise.all([
+export async function loadPeople(loadTexture) {
+  const [meta, bin] = await Promise.all([
     fetch('/3d/team.json').then((r) => r.json()),
     fetch('/3d/team.pack').then((r) => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),
   ]);
-  const image = async (name, colour) => { const t = await loader.loadAsync(`/3d/team/${name}.webp`); t.colorSpace = colour ? SRGBColorSpace : NoColorSpace; t.anisotropy = 4; return t; };
+  const image = async (name, colour) => { const t = await loadTexture(`/3d/team/${name}.webp`); t.colorSpace = colour ? SRGBColorSpace : NoColorSpace; t.anisotropy = 4; return t; };
   const textures = [], looks = new Map();
   await Promise.all(meta.flatMap((m) => m.parts.map(async (p) => {
     const seeThrough = p.kind === 'opacity' || p.kind === 'glasses', [map, normalMap] = await Promise.all([image(`${m.name}-${p.kind === 'glasses' ? 'glasses_opacity' : p.kind}_color`, true), seeThrough ? null : image(`${m.name}-${p.kind}_normal`, false)]);

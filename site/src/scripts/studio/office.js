@@ -1,15 +1,16 @@
 // The studio as a cutaway office: two walls and a floor seen from above, a complete room once the camera is inside.
 // The near walls and ceiling are one-sided, so they vanish from outside and appear from within.
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Color, Group, Mesh, InstancedMesh, Object3D, Vector3, Matrix4, Vector2, Shape, Path, CatmullRomCurve3,
+  WebGLRenderer, Scene, PerspectiveCamera, Color, Group, Mesh, Object3D, Vector3, Matrix4, Vector2, Shape, Path, CatmullRomCurve3,
   MeshStandardMaterial, MeshBasicMaterial, PlaneGeometry, CylinderGeometry, SphereGeometry, CircleGeometry, TorusGeometry, LatheGeometry, TubeGeometry, ExtrudeGeometry, ShapeGeometry, RingGeometry, BufferGeometry, BufferAttribute,
-  HemisphereLight, DirectionalLight, CanvasTexture, SRGBColorSpace, NeutralToneMapping, PCFShadowMap, PMREMGenerator, DoubleSide,
+  HemisphereLight, DirectionalLight, CanvasTexture, SRGBColorSpace, NeutralToneMapping, PCFShadowMap, PMREMGenerator, DoubleSide, WebGLRenderTarget, HalfFloatType, NoToneMapping,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { makeScreen } from './screens.js';
 import { wrapUV } from './surfaces.js';
+import { breathe, gently, atOnce } from './gently.js';
 import { outline } from '../cd-glasses.ts';
 
 const LIME = '#cdff1a', VIOLET = '#4338ca', WHITE = '#ffffff', CORAL = '#ff6246', YELLOW = '#f2b90f', INK = '#15161a', NAVY = '#222222', GREEN = '#1f7a5a';
@@ -26,25 +27,29 @@ const box = (w, h, d, r = 0.01) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r
 const cyl = (a, b, h, n = 24) => new CylinderGeometry(a, b, h, n);
 const tube = (pts, r, n = 20, closed = false) => new TubeGeometry(new CatmullRomCurve3(pts.map((p) => new Vector3(...p)), closed), n, r, 8, closed);
 const canvasOf = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+// Every new mix of material features is one more program for the graphics card to compile, up to half a second each on a first visit.
+// So materials share a mix where it looks the same: a plain white picture lets a plain material use the program of a pictured one.
+let whitePic; const plainWhite = () => { if (!whitePic) { const [c, x] = canvasOf(1, 1); x.fillStyle = '#fff'; x.fillRect(0, 0, 1, 1); whitePic = toTex(c); } return whitePic; };
 const toTex = (c) => { const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t; };
 
 // Join still parts that share a material, so the office takes dozens of draw calls instead of a thousand
-function bake(root, keep = []) {
+const bake = (root, keep) => atOnce(baking(root, keep)), bakeGently = (root, keep) => gently(baking(root, keep));
+function* baking(root, keep = []) {
   const sets = new Map(), old = [], inv = new Matrix4();
   root.updateWorldMatrix(true, true); inv.copy(root.matrixWorld).invert();
-  (function walk(o) {
+  yield* (function* walk(o) {
     if (keep.includes(o)) return;
     if (o.isMesh && !o.isInstancedMesh && !o.material.transparent && (!o.material.map || o.material.userData.tile)) {
       const id = o.material.uuid + o.castShadow, geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
       for (const n of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv', ...(o.material.vertexColors ? ['color'] : [])].includes(n)) geo.deleteAttribute(n);
       geo.applyMatrix4(new Matrix4().multiplyMatrices(inv, o.matrixWorld)); geo.clearGroups();
       if (!sets.has(id)) sets.set(id, { material: o.material, cast: o.castShadow, geos: [] });
-      sets.get(id).geos.push(geo); old.push(o);
+      sets.get(id).geos.push(geo); old.push(o); yield;
     }
-    o.children.forEach(walk);
+    for (const child of o.children) yield* walk(child);
   })(root);
   old.forEach((o) => o.removeFromParent());
-  sets.forEach(({ material, cast, geos }) => { const all = mergeGeometries(geos); if (material.userData.tile) wrapUV(all, material.userData.tile); add(root, all, material, 0, 0, 0, cast); });
+  for (const { material, cast, geos } of sets.values()) { const all = mergeGeometries(geos); if (material.userData.tile) wrapUV(all, material.userData.tile); add(root, all, material, 0, 0, 0, cast); yield; }
 }
 
 // ---- furniture ----
@@ -66,7 +71,7 @@ function meshChair() {
   const [c, x] = canvasOf(64, 64); x.fillStyle = 'rgba(22,23,27,.74)'; x.fillRect(0, 0, 64, 64); x.fillStyle = 'rgba(12,13,16,.95)'; for (let i = 0; i < 8; i++) x.fillRect(0, i * 8, 64, 3.5);
   const net = new PlaneGeometry(2, 2, 12, 10), p = net.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, ...at(p.getX(i) * 0.98, p.getY(i) * 0.98)); net.computeVertexNormals();
   const weave = toTex(c); weave.wrapS = weave.wrapT = 1000; weave.repeat.set(1, 5);
-  const m = new Mesh(net, new MeshStandardMaterial({ map: weave, transparent: true, side: DoubleSide, roughness: 0.9 })); m.castShadow = true; g.add(m);
+  const m = new Mesh(net, new MeshStandardMaterial({ map: weave, transparent: true, side: DoubleSide, forceSinglePass: true, roughness: 0.9 })); m.castShadow = true; g.add(m);
   return g;
 }
 function desk(w, d) { // white top on splayed chrome legs
@@ -82,9 +87,9 @@ function desk(w, d) { // white top on splayed chrome legs
 function mug(g, x, z, color) { add(g, cyl(0.038, 0.034, 0.095), mat(color, 0.35), x, 0.81, z); add(g, new TorusGeometry(0.026, 0.007, 8, 20), mat(color, 0.35), x + 0.043, 0.81, z); add(g, new CircleGeometry(0.033, 20), mat('#2c150d', 0.2), x, 0.859, z, false).rotation.x = -Math.PI / 2; }
 function keyboard(g, x, z, base, key, accent) {
   add(g, box(0.46, 0.018, 0.16, 0.008), mat(base, 0.4, 0.2), x, 0.772, z);
-  const n = 52, keys = new InstancedMesh(box(0.028, 0.012, 0.028, 0.004), new MeshStandardMaterial({ roughness: 0.6 }), n), o = new Object3D();
-  for (let i = 0; i < n; i++) { o.position.set(x - 0.204 + (i % 13) * 0.034, 0.786, z - 0.052 + Math.floor(i / 13) * 0.034); o.updateMatrix(); keys.setMatrixAt(i, o.matrix); keys.setColorAt(i, new Color([0, 51].includes(i) ? accent : key)); }
-  keys.receiveShadow = true; g.add(keys); add(g, box(0.06, 0.028, 0.1, 0.014), mat(key, 0.35), x + 0.34, 0.778, z);
+  const cap = box(0.028, 0.012, 0.028, 0.004); // the keys are joined into one mesh later, by bake
+  for (let i = 0; i < 52; i++) add(g, cap, mat([0, 51].includes(i) ? accent : key), x - 0.204 + (i % 13) * 0.034, 0.786, z - 0.052 + Math.floor(i / 13) * 0.034, false);
+  add(g, box(0.06, 0.028, 0.1, 0.014), mat(key, 0.35), x + 0.34, 0.778, z);
 }
 // Blank monitor: w and h are the panel's size
 // All-in-one computer: w and h are the panel's size, y its centre
@@ -129,13 +134,25 @@ function potted(parent, x, y, z, k, geo, pot = '#f6f5f2') { // y: the surface it
   return g;
 }
 
-export function createStudio(canvas, { small = false, tex, surf, person }) {
+export async function createStudio(canvas, { small = false, surfaces }) { // surfaces: a promise, so the first steps need not wait for the downloads
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.debug.checkShaderErrors = import.meta.env.DEV; // the check holds everything up while the graphics card compiles
   renderer.toneMapping = NeutralToneMapping; renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new Scene(); // no background: the page's shapes and bands show behind the cutaway
   const reflections = () => { const pm = new PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; pm.dispose(); };
-  reflections(); scene.environmentIntensity = 0.5;
+  // While the graphics card compiles, every question to it waits in line and freezes the page. So whatever asks or uploads goes before the big batch of compiling.
+  renderer.capabilities.getMaxAnisotropy();
+  { // the little room the reflections come from, compiled in the background the way PMREMGenerator will draw it
+    const little = new RoomEnvironment(), target = new WebGLRenderTarget(1, 1, { type: HalfFloatType }), tone = renderer.toneMapping;
+    renderer.toneMapping = NoToneMapping; renderer.setRenderTarget(target); renderer.compile(little, new PerspectiveCamera()); renderer.setRenderTarget(null); renderer.toneMapping = tone;
+    while (!renderer.info.programs.every((p) => p.isReady())) await breathe();
+    reflections(); target.dispose(); little.dispose();
+  }
+  scene.environmentIntensity = 0.5;
+  const { tex, surf, person } = await surfaces;
+  await gently((function* () { for (const t of Object.values(tex)) { renderer.initTexture(t); yield; } })(), 10);
+  await breathe();
   const camera = new PerspectiveCamera(34, 1, 0.1, 400);
   scene.add(new HemisphereLight('#eef4ff', '#cfc9bd', 0.72));
   // daylight through the left-hand windows
@@ -178,6 +195,9 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
   dim(edgeTex, broad, 0.9, midX, 0.45, B + 0.075, 0, 0, 0.16); dim(edgeTex, deep, 0.9, L + 0.075, 0.45, midZ, 0, Math.PI / 2, 0.18);
   dim(edgeTex, broad, 1.3, midX, 0.008, B + 0.65, -Math.PI / 2, 0, 0.26, Math.PI); dim(edgeTex, deep, 1.3, L + 0.65, 0.009, midZ, -Math.PI / 2, 0, 0.3, -Math.PI / 2);
 
+  // The graphics card compiles in the background: it is handed each batch of materials as soon as they exist, and works on them while the building goes on.
+  const compileSoFar = () => renderer.compile(scene, camera);
+  compileSoFar(); await breathe();
   // ---- black steel windows, deep set, onto the garden ----
   const garden = new MeshBasicMaterial({ map: tex.garden, color: new Color(1.32, 1.3, 1.26), toneMapped: false }), iron = mat('#1c1d1f', 0.5, 0.5);
   const windowIn = (w, cx, cz, turn, shift) => {
@@ -197,6 +217,7 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
   };
   const winA = windowIn(2.7, L, 3.35, Math.PI / 2, 0.05), winB = windowIn(2.7, L, 7.85, Math.PI / 2, 0.5), winC = windowIn(backWin[1] - backWin[0], (backWin[0] + backWin[1]) / 2, B, 0, 0.32);
 
+  await breathe();
   // ---- the logo's CD glasses on the wall, as solid letters: lime faces, violet sides ----
   const specs = new Group(), glints = new Group();
   {
@@ -207,16 +228,17 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
     add(specs, box(0.7, 0.18, 0.1, 0.02), mat('#6366f1', 0.45), -0.2, 0.62, 0.07);
     // the C's glass clears towards its opening
     const [gc, gx] = canvasOf(64, 4), fade = gx.createLinearGradient(0, 0, 64, 0); fade.addColorStop(0.35, 'rgba(50,22,196,1)'); fade.addColorStop(1, 'rgba(50,22,196,0)'); gx.fillStyle = fade; gx.fillRect(0, 0, 64, 4);
-    const glass = [new MeshStandardMaterial({ map: toTex(gc), transparent: true, roughness: 0.2 }), new MeshStandardMaterial({ color: '#3216c4', roughness: 0.2 })];
+    const glass = [new MeshStandardMaterial({ map: toTex(gc), transparent: true, side: DoubleSide, forceSinglePass: true, roughness: 0.2 }), new MeshStandardMaterial({ color: '#3216c4', roughness: 0.2 })];
     outline.lenses.forEach((pts, n) => {
       const g = new ShapeGeometry(shape(pts)), xs = pts.map((q) => q[0]), from = Math.min(...xs), wide = Math.max(...xs) - from, { position, uv } = g.attributes;
       for (let k = 0; k < position.count; k++) uv.setXY(k, (position.getX(k) - from) / wide, 0.5);
       add(specs, g, glass[n], 0, 0, 0.06, false);
     });
-    for (const [x, y, a] of outline.glints) add(glints, new PlaneGeometry(outline.cell, outline.cell), new MeshBasicMaterial({ color: WHITE, transparent: true, opacity: a }), x, -y, 0.075, false);
+    for (const [x, y, a] of outline.glints) add(glints, new PlaneGeometry(outline.cell, outline.cell), new MeshBasicMaterial({ map: plainWhite(), transparent: true, opacity: a }), x, -y, 0.075, false);
     specs.add(glints);
   }
 
+  await breathe();
   // ---- the three desks the walk visits ----
   const q = small ? 0.8 : 1.25, stations = [], chair = meshChair(), spider = blades(30, { len: 0.34, wide: 0.011, lift: 1.05, droop: 0.95, dark: '#4f8a35', light: '#c6dc8d', edge: 0.5 }), snake = blades(15, { len: 0.36, wide: 0.026, lift: 1.36, droop: 0.06, dark: '#24502c', light: '#6f9a4c', edge: 0.6 });
   const screenMesh = (parent, name, w, h, x, y, z, quality) => {
@@ -232,6 +254,7 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
     return s;
   };
   const silver = mat('#dfe1e5', 0.28, 0.75), dark = mat('#17181c', 0.4, 0.4);
+  await breathe();
   { // designer
     const { g } = station(0, 'design', silver); deskPad(g, 0.95, 0.42, 0.14);
     add(g, box(0.42, 0.012, 0.27, 0.006), dark, 0.03, 0.77, 0.17).rotation.y = -0.06; add(g, box(0.33, 0.003, 0.2, 0.001), mat('#2a2c33', 0.25), 0.03, 0.777, 0.17).rotation.y = -0.06;
@@ -240,12 +263,13 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
     add(g, cyl(0.042, 0.038, 0.11), mat('#f3f1ec', 0.5), 0.64, 0.82, -0.12); [CORAL, INK, YELLOW, VIOLET].forEach((c, i) => add(g, cyl(0.0045, 0.0045, 0.2, 8), mat(c), 0.625 + i * 0.011, 0.89, -0.13 + (i % 2) * 0.025).rotation.set((i % 2 ? 1 : -1) * 0.14, 0, (i - 1.5) * -0.14));
     mug(g, 0.78, 0.1, '#f3f1ec');
     add(g, cyl(0.08, 0.085, 0.02), dark, -0.84, 0.773, -0.22); add(g, tube([[-0.84, 0.78, -0.22], [-0.96, 1.08, -0.24]], 0.009, 2), dark); add(g, tube([[-0.96, 1.08, -0.24], [-0.74, 1.36, -0.14]], 0.009, 2), dark);
-    add(g, new CylinderGeometry(0.035, 0.1, 0.13, 28, 1, true), new MeshStandardMaterial({ color: LIME, roughness: 0.4, side: DoubleSide }), -0.71, 1.33, -0.12).rotation.z = 0.35;
+    add(g, new CylinderGeometry(0.035, 0.1, 0.13, 28, 1, true), new MeshStandardMaterial({ map: plainWhite(), color: LIME, roughness: 0.4, side: DoubleSide }), -0.71, 1.33, -0.12).rotation.z = 0.35;
     [[-0.94, 1.38, YELLOW], [-0.9, 1.04, WHITE], [0.86, 1.36, WHITE], [0.94, 1.02, CORAL]].forEach(([x, y, c], i) => { // pinned sketches
       const p = add(g, box(0.22, 0.28, 0.004, 0.001), mat(c, 0.9), x, y, -0.952), ink = mat(c === WHITE ? VIOLET : INK, 0.8); p.rotation.z = (i % 2 ? 1 : -1) * 0.03;
       add(p, [new CircleGeometry(0.055, 28), new RingGeometry(0.03, 0.055, 28), new CircleGeometry(0.06, 28, 0, Math.PI)][i % 3], ink, 0, 0.03, 0.004, false); for (const k of [0, 1]) add(p, box(0.14 - k * 0.05, 0.01, 0.002, 0.0005), ink, -k * 0.025, -0.07 - k * 0.025, 0.003, false);
     });
   }
+  compileSoFar(); await breathe();
   { // developer
     const { g } = station(1, 'code', silver); deskPad(g, 0.95, 0.42, 0.14); keyboard(g, 0, 0.17, '#1d1e23', '#33353d', LIME);
     const v = new Group(); v.position.set(0.74, 0, -0.16); v.rotation.y = -0.42; g.add(v);
@@ -261,6 +285,7 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
     // headphones resting on the books
     add(g, new TorusGeometry(0.085, 0.009, 10, 30, Math.PI), dark, -0.74, 0.885, -0.24); for (const x of [-1, 1]) add(g, cyl(0.036, 0.036, 0.03), dark, -0.74 + x * 0.085, 0.882, -0.24).rotation.z = Math.PI / 2;
   }
+  await breathe();
   { // social
     const s = station(2, 'social', silver), { g } = s; deskPad(g, 0.95, 0.42, 0.14); keyboard(g, -0.02, 0.17, '#dfe1e6', '#f7f7f8', CORAL); mug(g, -0.8, 0.14, CORAL);
     add(g, box(0.16, 0.1, 0.07, 0.012), dark, -0.68, 0.815, -0.14); add(g, box(0.06, 0.03, 0.05, 0.006), dark, -0.68, 0.875, -0.14); add(g, cyl(0.036, 0.038, 0.085), dark, -0.68, 0.812, -0.07).rotation.x = Math.PI / 2; add(g, new CircleGeometry(0.029, 24), mat('#2a2a2a', 0.05, 0.6), -0.68, 0.812, -0.026, false);
@@ -273,6 +298,7 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
     s.hearts = Array.from({ length: 7 }, (_, i) => { const h = add(r, hg, mat([CORAL, VIOLET, WHITE][i % 3], 0.35)); h.visible = false; return h; });
   }
 
+  await breathe();
   // ---- drawings, used on the big tables ----
   const planTex = (() => {
     const [c, x] = canvasOf(1024, 720); x.fillStyle = '#f7f6f2'; x.fillRect(0, 0, 1024, 720); x.strokeStyle = '#3a3d44'; x.lineWidth = 3; x.strokeRect(24, 24, 976, 672);
@@ -284,6 +310,7 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
   const books = (g, x, z, set) => set.forEach(([w, h, c], i) => { add(g, box(w, h, 0.24, 0.003), mat(c, 0.85), x, 0.765 + h / 2 + set.slice(0, i).reduce((a, b) => a + b[1], 0), z).rotation.y = i * 0.14 - 0.1; });
   const cabinet = (g, x, z, turn = 0) => { const c = new Group(); c.position.set(x, 0, z); c.rotation.y = turn; g.add(c); add(c, box(0.42, 0.56, 0.56, 0.01), mat('#f5f5f3', 0.4), 0, 0.34, 0); for (let i = 0; i < 3; i++) { add(c, box(0.4, 0.004, 0.004, 0.001), mat('#b9b9b6'), 0, 0.2 + i * 0.17, 0.281, false); } for (const a of [-0.16, 0.16]) for (const b of [-0.22, 0.22]) add(c, cyl(0.025, 0.025, 0.06, 12), black(), a, 0.03, b); };
 
+  await breathe();
   // ---- shared bench: four desks back to back ----
   const bench = new Group(); bench.position.set(1.5, 0, 7.3); bench.scale.setScalar(S); scene.add(bench); under(1.5, 7.3, 7.2, 5, 0.42);
   for (const x of [-0.98, 0.98]) for (const z of [-1, 1]) {
@@ -294,6 +321,7 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
   }
   potted(bench, 0, 0.765, 0.02, 0.95, spider); mug(bench, -1.55, 0.62, WHITE); mug(bench, 1.6, -0.55, VIOLET);
 
+  await breathe();
   // ---- project table with plans ----
   const table = new Group(); table.position.set(4.75, 0, 1.55); table.scale.setScalar(S); scene.add(table); table.add(desk(2.5, 1.15)); under(4.75, 1.55, 5.4, 4, 0.42);
   sheetOn(table, -0.35, 0.05, 0.15); sheetOn(table, -0.2, -0.12, -0.08); sheetOn(table, 0.62, 0.2, -0.3, 0.6, 0.42); rollOn(table, 0.3, -0.36, 0.12); rollOn(table, 0.1, 0.42, -0.2, 0.9); rollOn(table, 0.34, -0.43, 0.05, 0.7);
@@ -303,6 +331,7 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
   planner('planner1', -0.25, 0.86, 0.08, [0.5]); const p2 = planner('planner2', 0.62, -0.92, Math.PI - 0.15, [0.2]);
   { const t = new Group(); t.position.set(0, 1.07, -0.29); t.rotation.x = 0.7; p2.add(t); add(t, box(0.25, 0.012, 0.18, 0.006), mat('#17181c', 0.4, 0.4), 0, 0, 0); add(t, new PlaneGeometry(0.23, 0.16), mat('#e8ecff', 0.2), 0, 0.0065, 0, false).rotation.x = -Math.PI / 2; } // tablet
 
+  await breathe();
   // ---- binder shelf by the window wall ----
   const shelf = new Group(); shelf.position.set(L + 0.45, 0, 0.35); shelf.rotation.y = Math.PI / 2; scene.add(shelf); under(L + 0.5, 0.35, 1.7, 2.8, 0.42); const white = mat('#f8f8f6', 0.35);
   for (const y of [0.05, 0.62, 1.22]) add(shelf, box(1.9, 0.045, 0.5), white, 0, y, 0); for (let i = 0; i < 4; i++) add(shelf, box(0.045, 1.2, 0.5), white, -0.93 + i * 0.62, 0.62, 0); add(shelf, box(1.86, 1.15, 0.02), white, 0, 0.62, -0.23);
@@ -316,6 +345,7 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
   add(copy, box(0.66, 0.56, 0.62, 0.015), pale, 0, 0.34, 0); for (let i = 0; i < 3; i++) { add(copy, box(0.6, 0.006, 0.01, 0.002), grey, 0, 0.2 + i * 0.16, 0.311, false); add(copy, box(0.18, 0.022, 0.015, 0.005), grey, 0, 0.28 + i * 0.16, 0.315, false); } add(copy, box(0.6, 0.16, 0.5, 0.01), mat('#2a2c30', 0.5), 0, 0.7, -0.04); add(copy, box(0.68, 0.18, 0.62, 0.02), grey, 0, 0.86, 0); add(copy, box(0.6, 0.07, 0.52, 0.02), pale, 0, 0.985, -0.03); add(copy, box(0.3, 0.02, 0.16, 0.006), mat('#17181c', 0.15, 0.3), -0.12, 0.965, 0.3).rotation.x = 0.5;
   for (let i = 0; i < 3; i++) add(copy, box(0.3, 0.012, 0.4, 0.004), grey, 0.46, 0.5 + i * 0.13, 0).rotation.z = 0.35; for (const x of [-0.25, 0.25]) for (const z of [-0.22, 0.22]) add(copy, cyl(0.03, 0.03, 0.06, 12), black(), x, 0.03, z);
 
+  await breathe();
   // ---- fig plants ----
   const sway = [], fig = (x, z, k2, tallness, n) => {
     const g = new Group(); g.position.set(x, 0, z); g.scale.setScalar(k2); scene.add(g); under(x, z, 1.6 * k2, 1.6 * k2, 0.45);
@@ -327,13 +357,14 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
   };
   const tall = [fig(-2.28, -0.72, 1.15, 1.15, 8), fig(2.22, -0.72, 1.05, 1.05, 8), fig(7.1, 5.5, 1.45, 1.35, 10), fig(-6.7, 4.9, 1.2, 1.25, 10)];
 
+  compileSoFar(); await breathe();
   // ---- ceiling beams: only there once you are under them ----
   const over = new Group(); scene.add(over);
   for (const x of [-4.9, 0, 4.82]) add(over, box(0.22, 0.22, deep, 0.012), timber, x, H - 0.12, midZ, false); for (const z of [1.45, 5.6, 9.75]) add(over, box(broad, 0.24, 0.22, 0.012), timber, midX, H - 0.13, z, false);
   bake(over);
 
-  stations.forEach((s) => bake(s.g, [s.seat, ...(s.hearts || [])])); tall.forEach((t) => bake(t, sway));
-  bake(scene, [...stations.map((s) => s.g), over, specs, ...tall, ...staff]);
+  for (const s of stations) await bakeGently(s.g, [s.seat, ...(s.hearts || [])]); for (const t of tall) await bakeGently(t, sway);
+  await bakeGently(scene, [...stations.map((s) => s.g), over, specs, ...tall, ...staff]);
 
   // ---- driven by scroll ----
   // p*: camera position, t*: camera target, sx/sy: shift of the picture, r*: how far each chair has rolled aside
@@ -389,7 +420,7 @@ export function createStudio(canvas, { small = false, tex, surf, person }) {
   // Get everything onto the graphics card in small steps, so the opening animation never freezes
   async function prepare() {
     await renderer.compileAsync(scene, camera);
-    for (const t of Object.values(tex)) { renderer.initTexture(t); await new Promise((done) => setTimeout(done, 0)); }
+    for (const p of renderer.info.programs) { p.getUniforms(); await breathe(); } // the first look at each one takes a moment
   }
   // Camera pose that fits a screen into the free part of the stage (fw, fh: shares of width and height)
   function frame(obj, fw, fh, fov = 34) {

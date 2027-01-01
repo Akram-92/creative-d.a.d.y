@@ -34,6 +34,11 @@ const desks = [
       <div class="backdrop" data-backdrop aria-hidden="true">
         <svg class="lines"><path data-band /><path data-band /><path data-band /></svg>
       </div>
+      <!-- The room as a picture, there from the start; the 3D room fades in over it. Made by tools/make-room-picture.mjs: run that again after changing the room. -->
+      <picture>
+        <source media="(max-aspect-ratio: 9/10)" srcset="/3d/room-phone.webp" />
+        <img class="room" data-room src="/3d/room.webp" alt="" decoding="async" />
+      </picture>
       <canvas class="gl" aria-hidden="true"></canvas>
 
       <div class="hero" data-hero>
@@ -86,17 +91,11 @@ const desks = [
     const intro = document.documentElement.classList.contains('intro-on');
     if (document.documentElement.classList.contains('live')) {
       // First paint is text on brand colour; the 3D code arrives after it.
-      // During the opening it only downloads. The page is shown without waiting for the room, which is built straight after
-    // and fades in: building it takes seconds on slower computers and would freeze the opening.
-      const load = () => import('../scripts/studio/walk.js');
-      const start = () => load().then((m) => m.startWalk(root, intro)).catch((e) => { console.error(e); return stills(); }).then(ready);
-      const once = (flag: string, event: string, fn: () => void) => (w[flag] ? fn() : document.addEventListener(event, fn, { once: true }));
-      if (intro && !w.introDone) {
-        // nothing of the studio may compete with the opening for the connection: its code waits until the opening moves, its pictures until the name has landed
-        once('introPlaying', 'intro:playing', () => { load().then((m) => m.prepareWalk(root)).catch(() => {}); });
-        once('introLanded', 'intro:landed', () => { load().then((m) => m.warm()).catch(() => {}); });
-        document.addEventListener('intro:done', () => setTimeout(start, 60), { once: true });
-      }
+      // The room is fetched and built, in small pieces, while the opening plays, but nobody waits for it:
+      // a picture of the room is there when the page opens, and the 3D room takes its place when it is done.
+      const start = () => import('../scripts/studio/walk.js').then((m) => { m.prepareWalk(root); m.warm(); return m.startWalk(root); }).catch((e) => { console.error(e); return stills(); }).then(ready);
+      // the opening's own code goes first; once it moves, it needs nothing more from the connection
+      if (intro && !w.introDone && !w.introPlaying) { let begun = false; for (const event of ['intro:playing', 'intro:done']) document.addEventListener(event, () => { if (!begun) { begun = true; start(); } }, { once: true }); }
       else requestAnimationFrame(() => setTimeout(start, 0));
     } else stills().then(ready);
   </script>
@@ -104,7 +103,7 @@ const desks = [
 <style>
   /* ---- plain version: no JavaScript, no WebGL, or reduced motion ---- */
   .stage { width: min(100% - 2 * var(--pad), 64rem); margin-inline: auto; padding-block: calc(var(--space-section) + var(--header-h)) var(--space-section); display: grid; gap: 2rem; }
-  .gl, .tabs, .bar, .backdrop { display: none; }
+  .gl, .room, .tabs, .bar, .backdrop { display: none; }
   .hero, .end { color: var(--white); --ring: var(--lime); }
   /* the titles share section 2's poster type: tall condensed capitals */
   .hero h1, .end h2 { font-family: var(--font-shout); font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
@@ -148,6 +147,8 @@ const desks = [
   .lines path:nth-child(3) { stroke: var(--lime); }
   :global(.live) .gl { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s ease; }
   :global(.live) .ready .gl { opacity: 1; }
+  :global(.live) .room { display: block; position: absolute; max-width: none; visibility: hidden; pointer-events: none; }
+  :global(.live) .ready .room { opacity: 0; transition: opacity 0s .7s; } /* only once the 3D room covers it */
   :global(.live) .still { display: none; }
   /* the words hold the left, the studio the right */
   :global(.live) :is(.hero, .end) {
